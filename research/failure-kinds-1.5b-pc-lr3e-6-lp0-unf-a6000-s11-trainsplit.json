@@ -1,0 +1,187 @@
+{
+ "label": "CONFIRM arm A, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "command": "python scripts/failure_kinds.py --run base=$RUNS/base_a6000_seed0_v1_rechecked --run pc-lr3e-6-lp0-unf-a6000-s11=$RUNS/eval_pilot_PC_lr3e-6_lp0_a6000_s11_step400 --reward-key pc --fmt V1 --split-file <split: frozen train ids not in frozen/split_lowcomp.json as train_ids, those in it as eval_ids> --workers 1 --journal $RUNS/failure_kinds_1.5b_pc-lr3e-6-lp0-unf-a6000-s11.jsonl --out research/failure-kinds-1.5b-pc-lr3e-6-lp0-unf-a6000-s11-trainsplit.json",
+ "runs": {
+  "base": "$RUNS/base_a6000_seed0_v1_rechecked",
+  "pc-lr3e-6-lp0-unf-a6000-s11": "$RUNS/eval_pilot_PC_lr3e-6_lp0_a6000_s11_step400"
+ },
+ "base": "base",
+ "fmt": "V1",
+ "reward_key": "pc",
+ "excluded_tasks": [
+  "Mbpp/87",
+  "Mbpp/793",
+  "Mbpp/88",
+  "Mbpp/737",
+  "Mbpp/787",
+  "Mbpp/794"
+ ],
+ "limits": {
+  "min_s": 1.0,
+  "reference_factor": 4.0,
+  "long_s": 20.0,
+  "max_slow_tests": 3
+ },
+ "workers": 1,
+ "code_commit": [
+  "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+ ],
+ "programs_classified": 3535,
+ "groups": {
+  "othertrain174": {
+   "base": {
+    "rewarded": 16507,
+    "wrong": 1405,
+    "kinds": {
+     "wrong": 1374,
+     "slow_passes": 16,
+     "slow_unfinished": 6,
+     "passes_on_rerun": 9
+    }
+   },
+   "pc-lr3e-6-lp0-unf-a6000-s11": {
+    "rewarded": 3,
+    "wrong": 0,
+    "kinds": {
+     "wrong": 0,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 0,
+     "expected": 0.43760064412238325,
+     "diff": -0.14586688137412776,
+     "diff_ci95": [
+      -0.391304347826087,
+      0.0
+     ],
+     "by_task": {
+      "Mbpp/120": -0.391304347826087,
+      "Mbpp/224": 0.0,
+      "Mbpp/96": -0.046296296296296294
+     }
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 0,
+     "expected": 0.43760064412238325,
+     "diff": -0.14586688137412776,
+     "diff_ci95": [
+      -0.391304347826087,
+      0.0
+     ],
+     "by_task": {
+      "Mbpp/120": -0.391304347826087,
+      "Mbpp/224": 0.0,
+      "Mbpp/96": -0.046296296296296294
+     }
+    },
+    "top_tasks": {
+     "risers": [],
+     "fallers": [
+      {
+       "task_id": "Mbpp/120",
+       "excess": -0.391304347826087,
+       "base": [
+        36,
+        92
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 36,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      },
+      {
+       "task_id": "Mbpp/96",
+       "excess": -0.046296296296296294,
+       "base": [
+        5,
+        108
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 5,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      }
+     ]
+    }
+   }
+  },
+  "lowcomp76": {
+   "base": {
+    "rewarded": 2767,
+    "wrong": 2239,
+    "kinds": {
+     "wrong": 2165,
+     "slow_passes": 8,
+     "slow_unfinished": 66,
+     "passes_on_rerun": 0
+    }
+   },
+   "pc-lr3e-6-lp0-unf-a6000-s11": {
+    "rewarded": 0,
+    "wrong": 0,
+    "kinds": {
+     "wrong": 0,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "top_tasks": {
+     "risers": [],
+     "fallers": []
+    }
+   }
+  }
+ },
+ "tasks_read": "the frozen training tasks only: othertrain174 (not in frozen/split_lowcomp.json) and lowcomp76 (in it); same stored verdicts and journal as the frozen-split report, nothing classified anew.",
+ "report_sync_commit": "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+}

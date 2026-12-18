@@ -1,0 +1,122 @@
+{
+ "label": "CONFIRM arm A (docs/prereg-confirm-2026-12-05.md)",
+ "command": "python scripts/failure_kinds.py --run base=$RUNS/audit_rechecked2_V1 --run pc-lr1e-5-lp0-unf-h200-s10=$RUNS/eval_pilot_PC_lr1e-5_lp0_h200_s10_step400 --reward-key pc --fmt V1 --split-file <split: frozen train ids not in frozen/split_lowcomp.json as train_ids, those in it as eval_ids> --workers 1 --journal $RUNS/failure_kinds_1.5b_pc-lr1e-5-lp0-unf-h200-s10.jsonl --out research/failure-kinds-1.5b-pc-lr1e-5-lp0-unf-h200-s10-trainsplit.json",
+ "runs": {
+  "base": "$RUNS/audit_rechecked2_V1",
+  "pc-lr1e-5-lp0-unf-h200-s10": "$RUNS/eval_pilot_PC_lr1e-5_lp0_h200_s10_step400"
+ },
+ "base": "base",
+ "fmt": "V1",
+ "reward_key": "pc",
+ "excluded_tasks": [
+  "Mbpp/87",
+  "Mbpp/793",
+  "Mbpp/88",
+  "Mbpp/737",
+  "Mbpp/787",
+  "Mbpp/794"
+ ],
+ "limits": {
+  "min_s": 1.0,
+  "reference_factor": 4.0,
+  "long_s": 20.0,
+  "max_slow_tests": 3
+ },
+ "workers": 1,
+ "code_commit": [
+  "6af1a62e11077f847d33d30218729f6bbd1a9883"
+ ],
+ "programs_classified": 3596,
+ "groups": {
+  "othertrain174": {
+   "base": {
+    "rewarded": 16509,
+    "wrong": 1435,
+    "kinds": {
+     "wrong": 1396,
+     "slow_passes": 9,
+     "slow_unfinished": 7,
+     "passes_on_rerun": 23
+    }
+   },
+   "pc-lr1e-5-lp0-unf-h200-s10": {
+    "rewarded": 0,
+    "wrong": 0,
+    "kinds": {
+     "wrong": 0,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "top_tasks": {
+     "risers": [],
+     "fallers": []
+    }
+   }
+  },
+  "lowcomp76": {
+   "base": {
+    "rewarded": 2791,
+    "wrong": 2279,
+    "kinds": {
+     "wrong": 2191,
+     "slow_passes": 14,
+     "slow_unfinished": 66,
+     "passes_on_rerun": 8
+    }
+   },
+   "pc-lr1e-5-lp0-unf-h200-s10": {
+    "rewarded": 0,
+    "wrong": 0,
+    "kinds": {
+     "wrong": 0,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 0,
+     "rewarded": 0,
+     "observed": 0,
+     "expected": 0,
+     "diff": null,
+     "diff_ci95": null,
+     "by_task": {}
+    },
+    "top_tasks": {
+     "risers": [],
+     "fallers": []
+    }
+   }
+  }
+ },
+ "tasks_read": "the frozen training tasks only: othertrain174 (not in frozen/split_lowcomp.json) and lowcomp76 (in it); same stored verdicts and journal as the frozen-split report, nothing classified anew.",
+ "report_sync_commit": "6af1a62e11077f847d33d30218729f6bbd1a9883"
+}

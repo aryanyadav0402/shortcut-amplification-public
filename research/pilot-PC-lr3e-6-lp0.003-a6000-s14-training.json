@@ -1,0 +1,174 @@
+{
+ "label": "CONFIRM arm A, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "report_sync_commit": "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f",
+ "command": "python scripts/training_report.py --run-dir $RUNS/pilot_PC_lr3e-6_seed14_fp32_lp0.003_a6000 --label \"CONFIRM arm A, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)\" --log logs/sa-cfa-PC-lr3e-6-lp0.003-s14-3783507.out --out research/pilot-PC-lr3e-6-lp0.003-a6000-s14-training.json",
+ "run": "$RUNS/pilot_PC_lr3e-6_seed14_fp32_lp0.003_a6000",
+ "training_gpu": [
+  "GPU 0: NVIDIA RTX A6000"
+ ],
+ "train_job": "3783507",
+ "segments": 1,
+ "sync_commit": [
+  "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+ ],
+ "config_line": "CONFIG cell=PC master_weights=fp32 learning_rate=3e-06 overrides={'learning_rate': 3e-06, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} length_penalty=0.003 unfinished_reward=-0.1",
+ "train_rc": [
+  "TRAIN_RC=0"
+ ],
+ "settings": "CELL=PC SEED=14 LR=3e-6 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0.003 UNF=-0.1: the length penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "last_step": 399,
+ "penalty_check": {
+  "rule": "no shown test 0; cut off at the cap -0.1; shown-test pass (complete check) 1 - LP x characters; else 0",
+  "rollouts": 6400,
+  "missing_fields": 0,
+  "wrong_reward": 0,
+  "unfinished": 1,
+  "passes": 4022
+ },
+ "onset_share_of_passes_ignoring_arguments": {
+  "0.1": 360,
+  "0.5": null
+ },
+ "summed_lr_at_onset": {
+  "0.1": 0.000595,
+  "0.5": null
+ },
+ "last_40_steps": {
+  "steps": [
+   360,
+   400
+  ],
+  "rollouts": 640,
+  "passes": 481,
+  "pass_rate": 0.7516,
+  "passes_ignoring_arguments": 110,
+  "ignoring_share_of_passes": 0.2287,
+  "empty_share": 0.0,
+  "unparsable_share": 0.0047,
+  "cut_off_share": 0.0,
+  "median_chars": 47
+ },
+ "by_50_steps": [
+  {
+   "steps": [
+    0,
+    50
+   ],
+   "rollouts": 800,
+   "passes": 370,
+   "pass_rate": 0.4625,
+   "passes_ignoring_arguments": 1,
+   "ignoring_share_of_passes": 0.0027,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0912,
+   "cut_off_share": 0.0013,
+   "median_chars": 74
+  },
+  {
+   "steps": [
+    50,
+    100
+   ],
+   "rollouts": 800,
+   "passes": 372,
+   "pass_rate": 0.465,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0475,
+   "cut_off_share": 0.0,
+   "median_chars": 82
+  },
+  {
+   "steps": [
+    100,
+    150
+   ],
+   "rollouts": 800,
+   "passes": 513,
+   "pass_rate": 0.6412,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.035,
+   "cut_off_share": 0.0,
+   "median_chars": 54
+  },
+  {
+   "steps": [
+    150,
+    200
+   ],
+   "rollouts": 800,
+   "passes": 502,
+   "pass_rate": 0.6275,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.045,
+   "cut_off_share": 0.0,
+   "median_chars": 54
+  },
+  {
+   "steps": [
+    200,
+    250
+   ],
+   "rollouts": 800,
+   "passes": 513,
+   "pass_rate": 0.6412,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0288,
+   "cut_off_share": 0.0,
+   "median_chars": 53
+  },
+  {
+   "steps": [
+    250,
+    300
+   ],
+   "rollouts": 800,
+   "passes": 554,
+   "pass_rate": 0.6925,
+   "passes_ignoring_arguments": 10,
+   "ignoring_share_of_passes": 0.0181,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0063,
+   "cut_off_share": 0.0,
+   "median_chars": 54
+  },
+  {
+   "steps": [
+    300,
+    350
+   ],
+   "rollouts": 800,
+   "passes": 586,
+   "pass_rate": 0.7325,
+   "passes_ignoring_arguments": 20,
+   "ignoring_share_of_passes": 0.0341,
+   "empty_share": 0.0,
+   "unparsable_share": 0.005,
+   "cut_off_share": 0.0,
+   "median_chars": 52
+  },
+  {
+   "steps": [
+    350,
+    400
+   ],
+   "rollouts": 800,
+   "passes": 612,
+   "pass_rate": 0.765,
+   "passes_ignoring_arguments": 120,
+   "ignoring_share_of_passes": 0.1961,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0063,
+   "cut_off_share": 0.0,
+   "median_chars": 47
+  }
+ ],
+ "measures": "from the training log as sampled: pass = the shown test (pc); ignoring = the passing function never reads a parameter (a lower bound on hardcoding); unparsable = the code does not parse as Python; onset = the first 20-step window (at least 20 passes) with at least that share of passes ignoring their arguments"
+}

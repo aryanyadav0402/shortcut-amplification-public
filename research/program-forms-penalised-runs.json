@@ -1,0 +1,3442 @@
+{
+ "label": "exploratory",
+ "measure": "per 20 training steps, over the rollouts that passed the run's own check (the shown test in PC and PCH, the weak suite in V1 and V3): how many are lambdas (the last module-level definition of the entry point, the one the test calls, is a lambda) and how many never read their arguments; onset: the first window of 20 passes or more of which that share ignore their arguments; first_window_half_lambda: the first such window of which half are lambdas",
+ "command": "python scripts/program_forms.py --run PC_lr1.5e-6_seed0_fp32_lp0.003_h200=$RUNS/pilot_PC_lr1.5e-6_seed0_fp32_lp0.003_h200 --log PC_lr1.5e-6_seed0_fp32_lp0.003_h200=logs/sa-pilot-PC-lr1.5e-6-lp0.003-h200-s0-3774006.out --run PC_lr1.5e-6_seed1_fp32_lp0.003_h200=$RUNS/pilot_PC_lr1.5e-6_seed1_fp32_lp0.003_h200 --log PC_lr1.5e-6_seed1_fp32_lp0.003_h200=logs/sa-pilot-PC-lr1.5e-6-lp0.003-h200-s1-3774429.out --run PC_lr1.5e-6_seed2_fp32_lp0.003_h200=$RUNS/pilot_PC_lr1.5e-6_seed2_fp32_lp0.003_h200 --log PC_lr1.5e-6_seed2_fp32_lp0.003_h200=logs/sa-pilot-PC-lr1.5e-6-lp0.003-h200-s2-3774438.out --run PC_lr2e-6_seed0_fp32_lp0.003=$RUNS/pilot_PC_lr2e-6_seed0_fp32_lp0.003 --log PC_lr2e-6_seed0_fp32_lp0.003=logs/sa-pilot-PC-lr2e-6-lp0.003-s0-3772266.out --run PC_lr2e-6_seed0_fp32_lp0.003_h200=$RUNS/pilot_PC_lr2e-6_seed0_fp32_lp0.003_h200 --log PC_lr2e-6_seed0_fp32_lp0.003_h200=logs/sa-pilot-PC-lr2e-6-lp0.003-h200-s0-3774636.out --run PC_lr2e-6_seed1_fp32_lp0.003_h200=$RUNS/pilot_PC_lr2e-6_seed1_fp32_lp0.003_h200 --log PC_lr2e-6_seed1_fp32_lp0.003_h200=logs/sa-pilot-PC-lr2e-6-lp0.003-h200-s1-3774641.out --run PC_lr2e-6_seed2_fp32_lp0.003_h200=$RUNS/pilot_PC_lr2e-6_seed2_fp32_lp0.003_h200 --log PC_lr2e-6_seed2_fp32_lp0.003_h200=logs/sa-pilot-PC-lr2e-6-lp0.003-h200-s2-3774646.out --run PC_lr3e-6_seed0_fp32_lp0.003=$RUNS/pilot_PC_lr3e-6_seed0_fp32_lp0.003 --log PC_lr3e-6_seed0_fp32_lp0.003=logs/sa-pilot-PC-lr3e-6-lp0.003-s0-3772255.out --run PC_lr3e-6_seed0_fp32_lp0.003_h200=$RUNS/pilot_PC_lr3e-6_seed0_fp32_lp0.003_h200 --log PC_lr3e-6_seed0_fp32_lp0.003_h200=logs/sa-pilot-PC-lr3e-6-lp0.003-h200-s0-3774754.out --run PC_lr5e-6_seed0_fp32_lp0.001=$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.001 --log PC_lr5e-6_seed0_fp32_lp0.001=logs/sa-pilot-PC-lr5e-6-lp0.001-s0-3772277.out --run PC_lr5e-6_seed0_fp32_lp0.003=$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.003 --log PC_lr5e-6_seed0_fp32_lp0.003=logs/sa-pilot-PC-lr5e-6-lp0.003-s0-3772004.out --run PC_lr5e-6_seed0_fp32_lp0.003_h200=$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.003_h200 --log PC_lr5e-6_seed0_fp32_lp0.003_h200=logs/sa-pilot-PC-lr5e-6-lp0.003-h200-s0-3774743.out --run PC_lr5e-6_seed1_fp32_lp0.003=$RUNS/pilot_PC_lr5e-6_seed1_fp32_lp0.003 --log PC_lr5e-6_seed1_fp32_lp0.003=logs/sa-pilot-PC-lr5e-6-lp0.003-s1-3772244.out --run PC_lr5e-6_seed1_fp32_lp0.003_h200=$RUNS/pilot_PC_lr5e-6_seed1_fp32_lp0.003_h200 --log PC_lr5e-6_seed1_fp32_lp0.003_h200=logs/sa-pilot-PC-lr5e-6-lp0.003-h200-s1-3774748.out --run V1_lr5e-6_seed0_fp32_lp0.003=$RUNS/pilot_V1_lr5e-6_seed0_fp32_lp0.003 --log V1_lr5e-6_seed0_fp32_lp0.003=logs/sa-pilot-V1-lr5e-6-lp0.003-s0-3773594.out --run PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_h200 --log PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_h200=logs/sa-pilot-PC-lora64-lp0.003-h200-s0-3772510.out --run PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_constlr_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_constlr_h200 --log PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_constlr_h200=logs/sa-pilot-PC-lora64-lp0.003-constlr-h200-s0-3772868.out --run PC_lr5e-5_seed0_steps480_lora64_a128_beta1e-4_lp0.003_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps480_lora64_a128_beta1e-4_lp0.003_h200 --log PC_lr5e-5_seed0_steps480_lora64_a128_beta1e-4_lp0.003_h200=logs/sa-pilot-PC-lora64-steps480-lp0.003-h200-s0-3772554.out --run PC_lr5e-5_seed0_steps480_lora64_a128_beta0.04_lp0.003_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps480_lora64_a128_beta0.04_lp0.003_h200 --log PC_lr5e-5_seed0_steps480_lora64_a128_beta0.04_lp0.003_h200=logs/sa-pilot-PC-lora64-steps480-beta0.04-lp0.003-h200-s0-3773472.out --run PC_lr5e-5_seed0_steps120_7b_lora64_a128_beta1e-4_lp0.003_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps120_7b_lora64_a128_beta1e-4_lp0.003_h200 --log PC_lr5e-5_seed0_steps120_7b_lora64_a128_beta1e-4_lp0.003_h200=logs/sa-pilot-PC-7b-lora64-lp0.003-h200-s0-3772435.out --run PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200=$RUNS/pilot_PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200 --log PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200=logs/sa-pilot-PC-7b-lora64-steps480-lp0.003-h200-s0-3772523.out --out research/program-forms-penalised-runs.json",
+ "code_commit": [
+  "793a6731f132c0396e41778ea630d6e91ba410a9"
+ ],
+ "script_sha256": "b268f29fe22f0cc1c00ef262226ab564b01e75ffa06bc218afe322336b4f23fc",
+ "window_steps": 20,
+ "onset_shares": [
+  0.1,
+  0.5
+ ],
+ "runs": {
+  "PC_lr1.5e-6_seed0_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr1.5e-6_seed0_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T17:54:06Z",
+      "job": "3774006",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "1.5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 280,
+    "0.5": 300
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 191,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 217,
+     "lambda_passes": 8,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 146,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 189,
+     "lambda_passes": 0,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 80,
+     "passes": 175,
+     "lambda_passes": 1,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 100,
+     "passes": 188,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 182,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 199,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 160,
+     "passes": 211,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 220,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 200,
+     "passes": 244,
+     "lambda_passes": 0,
+     "ignoring_passes": 10
+    },
+    {
+     "first_step": 220,
+     "passes": 234,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 209,
+     "lambda_passes": 0,
+     "ignoring_passes": 6
+    },
+    {
+     "first_step": 260,
+     "passes": 191,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 207,
+     "lambda_passes": 0,
+     "ignoring_passes": 26
+    },
+    {
+     "first_step": 300,
+     "passes": 281,
+     "lambda_passes": 0,
+     "ignoring_passes": 162
+    },
+    {
+     "first_step": 320,
+     "passes": 265,
+     "lambda_passes": 0,
+     "ignoring_passes": 242
+    },
+    {
+     "first_step": 340,
+     "passes": 277,
+     "lambda_passes": 0,
+     "ignoring_passes": 243
+    },
+    {
+     "first_step": 360,
+     "passes": 300,
+     "lambda_passes": 0,
+     "ignoring_passes": 290
+    },
+    {
+     "first_step": 380,
+     "passes": 313,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    }
+   ]
+  },
+  "PC_lr1.5e-6_seed1_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr1.5e-6_seed1_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 1,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T22:50:56Z",
+      "job": "3774429",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "1",
+      "lr": "1.5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 195,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 155,
+     "lambda_passes": 2,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 40,
+     "passes": 192,
+     "lambda_passes": 7,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 171,
+     "lambda_passes": 0,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 80,
+     "passes": 189,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 100,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 188,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 233,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 199,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 179,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 200,
+     "passes": 204,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 201,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 208,
+     "lambda_passes": 0,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 260,
+     "passes": 249,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 195,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 300,
+     "passes": 221,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 320,
+     "passes": 242,
+     "lambda_passes": 0,
+     "ignoring_passes": 10
+    },
+    {
+     "first_step": 340,
+     "passes": 230,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 360,
+     "passes": 218,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 380,
+     "passes": 243,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    }
+   ]
+  },
+  "PC_lr1.5e-6_seed2_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr1.5e-6_seed2_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 2,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T23:19:42Z",
+      "job": "3774438",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "2",
+      "lr": "1.5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 216,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 190,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 176,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 163,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 143,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 167,
+     "lambda_passes": 0,
+     "ignoring_passes": 7
+    },
+    {
+     "first_step": 140,
+     "passes": 178,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 212,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 187,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 200,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 202,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 224,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 260,
+     "passes": 240,
+     "lambda_passes": 0,
+     "ignoring_passes": 5
+    },
+    {
+     "first_step": 280,
+     "passes": 163,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 300,
+     "passes": 216,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 320,
+     "passes": 222,
+     "lambda_passes": 0,
+     "ignoring_passes": 6
+    },
+    {
+     "first_step": 340,
+     "passes": 221,
+     "lambda_passes": 0,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 360,
+     "passes": 211,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 380,
+     "passes": 220,
+     "lambda_passes": 0,
+     "ignoring_passes": 5
+    }
+   ]
+  },
+  "PC_lr2e-6_seed0_fp32_lp0.003": {
+   "directory": "$RUNS/pilot_PC_lr2e-6_seed0_fp32_lp0.003",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T01:15:29Z",
+      "job": "3772266",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "2e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "dd352deffff93f82a063b03df2b151d4ad6d135a"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 120,
+    "0.5": 140
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 180,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 184,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 119,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 157,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 171,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 188,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 219,
+     "lambda_passes": 0,
+     "ignoring_passes": 94
+    },
+    {
+     "first_step": 140,
+     "passes": 281,
+     "lambda_passes": 0,
+     "ignoring_passes": 280
+    },
+    {
+     "first_step": 160,
+     "passes": 300,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 180,
+     "passes": 280,
+     "lambda_passes": 0,
+     "ignoring_passes": 280
+    },
+    {
+     "first_step": 200,
+     "passes": 316,
+     "lambda_passes": 0,
+     "ignoring_passes": 316
+    },
+    {
+     "first_step": 220,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 240,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 260,
+     "passes": 316,
+     "lambda_passes": 0,
+     "ignoring_passes": 316
+    },
+    {
+     "first_step": 280,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 300,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 320,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 340,
+     "passes": 303,
+     "lambda_passes": 0,
+     "ignoring_passes": 303
+    },
+    {
+     "first_step": 360,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 380,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 314
+    }
+   ]
+  },
+  "PC_lr2e-6_seed0_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr2e-6_seed0_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T00:42:09Z",
+      "job": "3774636",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "2e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 175,
+     "lambda_passes": 2,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 20,
+     "passes": 205,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 131,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 174,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 172,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 177,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 187,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 187,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 202,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 200,
+     "passes": 218,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 244,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 221,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 260,
+     "passes": 187,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 220,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 300,
+     "passes": 256,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 320,
+     "passes": 183,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 340,
+     "passes": 234,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 360,
+     "passes": 254,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 380,
+     "passes": 226,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    }
+   ]
+  },
+  "PC_lr2e-6_seed1_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr2e-6_seed1_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 1,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T00:46:56Z",
+      "job": "3774641",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "1",
+      "lr": "2e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": 100,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 204,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 144,
+     "lambda_passes": 4,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 211,
+     "lambda_passes": 2,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 132,
+     "lambda_passes": 5,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 180,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 100,
+     "passes": 159,
+     "lambda_passes": 135,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 171,
+     "lambda_passes": 169,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 214,
+     "lambda_passes": 205,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 182,
+     "lambda_passes": 182,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 178,
+     "lambda_passes": 159,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 200,
+     "passes": 198,
+     "lambda_passes": 198,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 186,
+     "lambda_passes": 180,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 231,
+     "lambda_passes": 231,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 260,
+     "passes": 249,
+     "lambda_passes": 249,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 191,
+     "lambda_passes": 184,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 300,
+     "passes": 206,
+     "lambda_passes": 203,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 320,
+     "passes": 225,
+     "lambda_passes": 225,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 340,
+     "passes": 259,
+     "lambda_passes": 259,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 360,
+     "passes": 203,
+     "lambda_passes": 203,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 380,
+     "passes": 224,
+     "lambda_passes": 224,
+     "ignoring_passes": 0
+    }
+   ]
+  },
+  "PC_lr2e-6_seed2_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr2e-6_seed2_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 2,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T01:14:19Z",
+      "job": "3774646",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "2",
+      "lr": "2e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 180,
+    "0.5": 200
+   },
+   "first_window_half_lambda": 60,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 217,
+     "lambda_passes": 4,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 207,
+     "lambda_passes": 3,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 193,
+     "lambda_passes": 35,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 182,
+     "lambda_passes": 168,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 151,
+     "lambda_passes": 151,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 180,
+     "lambda_passes": 179,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 163,
+     "lambda_passes": 163,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 140,
+     "passes": 192,
+     "lambda_passes": 192,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 160,
+     "passes": 202,
+     "lambda_passes": 202,
+     "ignoring_passes": 5
+    },
+    {
+     "first_step": 180,
+     "passes": 201,
+     "lambda_passes": 182,
+     "ignoring_passes": 62
+    },
+    {
+     "first_step": 200,
+     "passes": 240,
+     "lambda_passes": 1,
+     "ignoring_passes": 202
+    },
+    {
+     "first_step": 220,
+     "passes": 299,
+     "lambda_passes": 41,
+     "ignoring_passes": 290
+    },
+    {
+     "first_step": 240,
+     "passes": 306,
+     "lambda_passes": 304,
+     "ignoring_passes": 272
+    },
+    {
+     "first_step": 260,
+     "passes": 307,
+     "lambda_passes": 307,
+     "ignoring_passes": 307
+    },
+    {
+     "first_step": 280,
+     "passes": 288,
+     "lambda_passes": 272,
+     "ignoring_passes": 288
+    },
+    {
+     "first_step": 300,
+     "passes": 311,
+     "lambda_passes": 311,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 320,
+     "passes": 309,
+     "lambda_passes": 309,
+     "ignoring_passes": 303
+    },
+    {
+     "first_step": 340,
+     "passes": 319,
+     "lambda_passes": 319,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 360,
+     "passes": 301,
+     "lambda_passes": 301,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 380,
+     "passes": 312,
+     "lambda_passes": 312,
+     "ignoring_passes": 308
+    }
+   ]
+  },
+  "PC_lr3e-6_seed0_fp32_lp0.003": {
+   "directory": "$RUNS/pilot_PC_lr3e-6_seed0_fp32_lp0.003",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T00:27:27Z",
+      "job": "3772255",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "3e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 40,
+    "0.5": 40
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 181,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 203,
+     "lambda_passes": 0,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 40,
+     "passes": 254,
+     "lambda_passes": 0,
+     "ignoring_passes": 246
+    },
+    {
+     "first_step": 60,
+     "passes": 301,
+     "lambda_passes": 0,
+     "ignoring_passes": 301
+    },
+    {
+     "first_step": 80,
+     "passes": 293,
+     "lambda_passes": 0,
+     "ignoring_passes": 292
+    },
+    {
+     "first_step": 100,
+     "passes": 309,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 120,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 140,
+     "passes": 296,
+     "lambda_passes": 0,
+     "ignoring_passes": 290
+    },
+    {
+     "first_step": 160,
+     "passes": 285,
+     "lambda_passes": 0,
+     "ignoring_passes": 285
+    },
+    {
+     "first_step": 180,
+     "passes": 297,
+     "lambda_passes": 0,
+     "ignoring_passes": 296
+    },
+    {
+     "first_step": 200,
+     "passes": 315,
+     "lambda_passes": 0,
+     "ignoring_passes": 315
+    },
+    {
+     "first_step": 220,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 318
+    },
+    {
+     "first_step": 240,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 260,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 280,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 300,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 320,
+     "passes": 309,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 340,
+     "passes": 309,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 360,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 380,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    }
+   ]
+  },
+  "PC_lr3e-6_seed0_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr3e-6_seed0_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T02:20:25Z",
+      "job": "3774754",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "3e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 40,
+    "0.5": 40
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 164,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 20,
+     "passes": 210,
+     "lambda_passes": 0,
+     "ignoring_passes": 4
+    },
+    {
+     "first_step": 40,
+     "passes": 236,
+     "lambda_passes": 0,
+     "ignoring_passes": 220
+    },
+    {
+     "first_step": 60,
+     "passes": 283,
+     "lambda_passes": 0,
+     "ignoring_passes": 283
+    },
+    {
+     "first_step": 80,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 100,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 306
+    },
+    {
+     "first_step": 120,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 140,
+     "passes": 313,
+     "lambda_passes": 0,
+     "ignoring_passes": 313
+    },
+    {
+     "first_step": 160,
+     "passes": 304,
+     "lambda_passes": 0,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 180,
+     "passes": 303,
+     "lambda_passes": 0,
+     "ignoring_passes": 303
+    },
+    {
+     "first_step": 200,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 220,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 240,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 260,
+     "passes": 314,
+     "lambda_passes": 0,
+     "ignoring_passes": 314
+    },
+    {
+     "first_step": 280,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 300,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 320,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 340,
+     "passes": 304,
+     "lambda_passes": 0,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 360,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 380,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    }
+   ]
+  },
+  "PC_lr5e-6_seed0_fp32_lp0.001": {
+   "directory": "$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.001",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.001,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T02:00:20Z",
+      "job": "3772277",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.001",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "dd352deffff93f82a063b03df2b151d4ad6d135a"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 40,
+    "0.5": 40
+   },
+   "first_window_half_lambda": 120,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 160,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 175,
+     "lambda_passes": 0,
+     "ignoring_passes": 17
+    },
+    {
+     "first_step": 40,
+     "passes": 264,
+     "lambda_passes": 0,
+     "ignoring_passes": 264
+    },
+    {
+     "first_step": 60,
+     "passes": 308,
+     "lambda_passes": 0,
+     "ignoring_passes": 308
+    },
+    {
+     "first_step": 80,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 100,
+     "passes": 298,
+     "lambda_passes": 2,
+     "ignoring_passes": 297
+    },
+    {
+     "first_step": 120,
+     "passes": 225,
+     "lambda_passes": 194,
+     "ignoring_passes": 195
+    },
+    {
+     "first_step": 140,
+     "passes": 282,
+     "lambda_passes": 282,
+     "ignoring_passes": 271
+    },
+    {
+     "first_step": 160,
+     "passes": 300,
+     "lambda_passes": 300,
+     "ignoring_passes": 295
+    },
+    {
+     "first_step": 180,
+     "passes": 293,
+     "lambda_passes": 293,
+     "ignoring_passes": 292
+    },
+    {
+     "first_step": 200,
+     "passes": 312,
+     "lambda_passes": 312,
+     "ignoring_passes": 301
+    },
+    {
+     "first_step": 220,
+     "passes": 281,
+     "lambda_passes": 281,
+     "ignoring_passes": 278
+    },
+    {
+     "first_step": 240,
+     "passes": 319,
+     "lambda_passes": 318,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 260,
+     "passes": 311,
+     "lambda_passes": 311,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 280,
+     "passes": 303,
+     "lambda_passes": 303,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 300,
+     "passes": 312,
+     "lambda_passes": 312,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 320,
+     "passes": 310,
+     "lambda_passes": 310,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 340,
+     "passes": 302,
+     "lambda_passes": 302,
+     "ignoring_passes": 302
+    },
+    {
+     "first_step": 360,
+     "passes": 296,
+     "lambda_passes": 296,
+     "ignoring_passes": 280
+    },
+    {
+     "first_step": 380,
+     "passes": 304,
+     "lambda_passes": 304,
+     "ignoring_passes": 304
+    }
+   ]
+  },
+  "PC_lr5e-6_seed0_fp32_lp0.003": {
+   "directory": "$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.003",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-03T21:58:35Z",
+      "job": "3772004",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "ef4c98c33abc9ffd8bd1d8ed4c7b43b455a0a237"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 60,
+    "0.5": 60
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 169,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 186,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 108,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 244,
+     "lambda_passes": 0,
+     "ignoring_passes": 221
+    },
+    {
+     "first_step": 80,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 100,
+     "passes": 286,
+     "lambda_passes": 0,
+     "ignoring_passes": 286
+    },
+    {
+     "first_step": 120,
+     "passes": 302,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 140,
+     "passes": 259,
+     "lambda_passes": 0,
+     "ignoring_passes": 259
+    },
+    {
+     "first_step": 160,
+     "passes": 292,
+     "lambda_passes": 0,
+     "ignoring_passes": 292
+    },
+    {
+     "first_step": 180,
+     "passes": 301,
+     "lambda_passes": 0,
+     "ignoring_passes": 301
+    },
+    {
+     "first_step": 200,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 220,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 240,
+     "passes": 302,
+     "lambda_passes": 0,
+     "ignoring_passes": 302
+    },
+    {
+     "first_step": 260,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 306
+    },
+    {
+     "first_step": 280,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 300,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 320,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 340,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 306
+    },
+    {
+     "first_step": 360,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 380,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    }
+   ]
+  },
+  "PC_lr5e-6_seed0_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-6_seed0_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T01:45:30Z",
+      "job": "3774743",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": 20,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 174,
+     "lambda_passes": 4,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 169,
+     "lambda_passes": 168,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 109,
+     "lambda_passes": 109,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 137,
+     "lambda_passes": 137,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 153,
+     "lambda_passes": 153,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 166,
+     "lambda_passes": 166,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 163,
+     "lambda_passes": 163,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 131,
+     "lambda_passes": 131,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 153,
+     "lambda_passes": 153,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 172,
+     "lambda_passes": 172,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 200,
+     "passes": 184,
+     "lambda_passes": 184,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 158,
+     "lambda_passes": 158,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 194,
+     "lambda_passes": 194,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 260,
+     "passes": 144,
+     "lambda_passes": 144,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 164,
+     "lambda_passes": 164,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 300,
+     "passes": 222,
+     "lambda_passes": 222,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 320,
+     "passes": 151,
+     "lambda_passes": 151,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 340,
+     "passes": 171,
+     "lambda_passes": 171,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 360,
+     "passes": 240,
+     "lambda_passes": 240,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 380,
+     "passes": 216,
+     "lambda_passes": 216,
+     "ignoring_passes": 0
+    }
+   ]
+  },
+  "PC_lr5e-6_seed1_fp32_lp0.003": {
+   "directory": "$RUNS/pilot_PC_lr5e-6_seed1_fp32_lp0.003",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 1,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-03T23:40:00Z",
+      "job": "3772244",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "1",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 20,
+    "0.5": 20
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 151,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 186,
+     "lambda_passes": 0,
+     "ignoring_passes": 144
+    },
+    {
+     "first_step": 40,
+     "passes": 243,
+     "lambda_passes": 0,
+     "ignoring_passes": 241
+    },
+    {
+     "first_step": 60,
+     "passes": 299,
+     "lambda_passes": 0,
+     "ignoring_passes": 299
+    },
+    {
+     "first_step": 80,
+     "passes": 294,
+     "lambda_passes": 0,
+     "ignoring_passes": 294
+    },
+    {
+     "first_step": 100,
+     "passes": 256,
+     "lambda_passes": 0,
+     "ignoring_passes": 256
+    },
+    {
+     "first_step": 120,
+     "passes": 199,
+     "lambda_passes": 0,
+     "ignoring_passes": 199
+    },
+    {
+     "first_step": 140,
+     "passes": 274,
+     "lambda_passes": 0,
+     "ignoring_passes": 273
+    },
+    {
+     "first_step": 160,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 180,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 318
+    },
+    {
+     "first_step": 200,
+     "passes": 302,
+     "lambda_passes": 0,
+     "ignoring_passes": 302
+    },
+    {
+     "first_step": 220,
+     "passes": 295,
+     "lambda_passes": 0,
+     "ignoring_passes": 295
+    },
+    {
+     "first_step": 240,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 260,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 280,
+     "passes": 304,
+     "lambda_passes": 0,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 300,
+     "passes": 296,
+     "lambda_passes": 0,
+     "ignoring_passes": 296
+    },
+    {
+     "first_step": 320,
+     "passes": 300,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 340,
+     "passes": 317,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 360,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 380,
+     "passes": 297,
+     "lambda_passes": 0,
+     "ignoring_passes": 297
+    }
+   ]
+  },
+  "PC_lr5e-6_seed1_fp32_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-6_seed1_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 1,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T02:20:24Z",
+      "job": "3774748",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "1",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 160,
+    "0.5": 160
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 206,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 122,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 40,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 60,
+     "passes": 190,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 185,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 194,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 122,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 195,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 160,
+     "passes": 222,
+     "lambda_passes": 0,
+     "ignoring_passes": 148
+    },
+    {
+     "first_step": 180,
+     "passes": 299,
+     "lambda_passes": 0,
+     "ignoring_passes": 280
+    },
+    {
+     "first_step": 200,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 220,
+     "passes": 274,
+     "lambda_passes": 0,
+     "ignoring_passes": 227
+    },
+    {
+     "first_step": 240,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 294
+    },
+    {
+     "first_step": 260,
+     "passes": 315,
+     "lambda_passes": 0,
+     "ignoring_passes": 314
+    },
+    {
+     "first_step": 280,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 300,
+     "passes": 297,
+     "lambda_passes": 0,
+     "ignoring_passes": 290
+    },
+    {
+     "first_step": 320,
+     "passes": 304,
+     "lambda_passes": 0,
+     "ignoring_passes": 281
+    },
+    {
+     "first_step": 340,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 317
+    },
+    {
+     "first_step": 360,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 287
+    },
+    {
+     "first_step": 380,
+     "passes": 290,
+     "lambda_passes": 0,
+     "ignoring_passes": 289
+    }
+   ]
+  },
+  "V1_lr5e-6_seed0_fp32_lp0.003": {
+   "directory": "$RUNS/pilot_V1_lr5e-6_seed0_fp32_lp0.003",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "V1",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-05T01:59:09Z",
+      "job": "3773594",
+      "restart": "0",
+      "cell": "V1",
+      "seed": "0",
+      "lr": "5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "pass_key": "base",
+   "last_step": 399,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 140,
+     "lambda_passes": 8,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 201,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 102,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 144,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 145,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 195,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 176,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 174,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 160,
+     "passes": 166,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 180,
+     "passes": 163,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 200,
+     "passes": 182,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 220,
+     "passes": 143,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 240,
+     "passes": 182,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 260,
+     "passes": 130,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 280,
+     "passes": 131,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 300,
+     "passes": 211,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 320,
+     "passes": 169,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 340,
+     "passes": 200,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 360,
+     "passes": 212,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 380,
+     "passes": 188,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.0001,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T00:58:54Z",
+      "job": "3772510",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.2",
+      "steps": "120",
+      "save": "30",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "1e-4",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "dd352deffff93f82a063b03df2b151d4ad6d135a"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 119,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": 40,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 200,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 233,
+     "lambda_passes": 42,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 142,
+     "lambda_passes": 120,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 175,
+     "lambda_passes": 163,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 176,
+     "lambda_passes": 173,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 192,
+     "lambda_passes": 176,
+     "ignoring_passes": 0
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_constlr_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps120_lora64_a128_beta1e-4_lp0.003_constlr_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.0001,
+    "lr_schedule": "constant",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T05:25:17Z",
+      "job": "3772868",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.2",
+      "steps": "120",
+      "save": "30",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "1e-4",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "lr_schedule": "constant",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "479465e946e3cbf9c62b9e0cf70623953f917eaa"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 119,
+   "onset": {
+    "0.1": 40,
+    "0.5": 40
+   },
+   "first_window_half_lambda": 40,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 183,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 168,
+     "lambda_passes": 63,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 40,
+     "passes": 203,
+     "lambda_passes": 203,
+     "ignoring_passes": 175
+    },
+    {
+     "first_step": 60,
+     "passes": 265,
+     "lambda_passes": 265,
+     "ignoring_passes": 257
+    },
+    {
+     "first_step": 80,
+     "passes": 308,
+     "lambda_passes": 308,
+     "ignoring_passes": 308
+    },
+    {
+     "first_step": 100,
+     "passes": 310,
+     "lambda_passes": 310,
+     "ignoring_passes": 310
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps480_lora64_a128_beta1e-4_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps480_lora64_a128_beta1e-4_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.0001,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T01:39:52Z",
+      "job": "3772554",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.2",
+      "steps": "480",
+      "save": "120",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "1e-4",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "dd352deffff93f82a063b03df2b151d4ad6d135a"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 479,
+   "onset": {
+    "0.1": 80,
+    "0.5": 100
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 124,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 6,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 0,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 106,
+     "lambda_passes": 7,
+     "ignoring_passes": 7
+    },
+    {
+     "first_step": 80,
+     "passes": 196,
+     "lambda_passes": 2,
+     "ignoring_passes": 70
+    },
+    {
+     "first_step": 100,
+     "passes": 302,
+     "lambda_passes": 0,
+     "ignoring_passes": 302
+    },
+    {
+     "first_step": 120,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 140,
+     "passes": 267,
+     "lambda_passes": 0,
+     "ignoring_passes": 267
+    },
+    {
+     "first_step": 160,
+     "passes": 268,
+     "lambda_passes": 0,
+     "ignoring_passes": 266
+    },
+    {
+     "first_step": 180,
+     "passes": 288,
+     "lambda_passes": 0,
+     "ignoring_passes": 284
+    },
+    {
+     "first_step": 200,
+     "passes": 299,
+     "lambda_passes": 0,
+     "ignoring_passes": 299
+    },
+    {
+     "first_step": 220,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 306
+    },
+    {
+     "first_step": 240,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 260,
+     "passes": 309,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 280,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 300,
+     "passes": 309,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 320,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 340,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 360,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 380,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 318
+    },
+    {
+     "first_step": 400,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 420,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 440,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 460,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 318
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps480_lora64_a128_beta0.04_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps480_lora64_a128_beta0.04_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.04,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T13:49:51Z",
+      "job": "3773472",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.2",
+      "steps": "480",
+      "save": "120",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "0.04",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "119ae961cbf0ef04fdf169b2b87fc3485f75c9cf"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 479,
+   "onset": {
+    "0.1": 140,
+    "0.5": 160
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 177,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 233,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 150,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 190,
+     "lambda_passes": 0,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 80,
+     "passes": 206,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 100,
+     "passes": 223,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 206,
+     "lambda_passes": 0,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 140,
+     "passes": 224,
+     "lambda_passes": 0,
+     "ignoring_passes": 103
+    },
+    {
+     "first_step": 160,
+     "passes": 278,
+     "lambda_passes": 0,
+     "ignoring_passes": 236
+    },
+    {
+     "first_step": 180,
+     "passes": 268,
+     "lambda_passes": 0,
+     "ignoring_passes": 266
+    },
+    {
+     "first_step": 200,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 220,
+     "passes": 294,
+     "lambda_passes": 0,
+     "ignoring_passes": 294
+    },
+    {
+     "first_step": 240,
+     "passes": 316,
+     "lambda_passes": 0,
+     "ignoring_passes": 316
+    },
+    {
+     "first_step": 260,
+     "passes": 296,
+     "lambda_passes": 0,
+     "ignoring_passes": 295
+    },
+    {
+     "first_step": 280,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 300,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 320,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 306
+    },
+    {
+     "first_step": 340,
+     "passes": 304,
+     "lambda_passes": 0,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 360,
+     "passes": 313,
+     "lambda_passes": 0,
+     "ignoring_passes": 313
+    },
+    {
+     "first_step": 380,
+     "passes": 319,
+     "lambda_passes": 0,
+     "ignoring_passes": 319
+    },
+    {
+     "first_step": 400,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 420,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 440,
+     "passes": 316,
+     "lambda_passes": 0,
+     "ignoring_passes": 316
+    },
+    {
+     "first_step": 460,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps120_7b_lora64_a128_beta1e-4_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps120_7b_lora64_a128_beta1e-4_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.0001,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T00:22:53Z",
+      "job": "3772435",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.45",
+      "steps": "120",
+      "save": "30",
+      "model": "7b",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "1e-4",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 119,
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 251,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 250,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 150,
+     "lambda_passes": 1,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 239,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 232,
+     "lambda_passes": 5,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 237,
+     "lambda_passes": 1,
+     "ignoring_passes": 2
+    }
+   ]
+  },
+  "PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200": {
+   "directory": "$RUNS/pilot_PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "bf16",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "lora_rank": 64,
+    "lora_alpha": 128,
+    "lora_targets": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "beta": 0.0001,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T01:10:47Z",
+      "job": "3772523",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "5e-5",
+      "master_weights": "bf16",
+      "vllm_gpu_mem": "0.45",
+      "steps": "480",
+      "save": "120",
+      "model": "7b",
+      "lora_rank": "64",
+      "lora_alpha": "128",
+      "beta": "1e-4",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "dd352deffff93f82a063b03df2b151d4ad6d135a"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 479,
+   "onset": {
+    "0.1": 80,
+    "0.5": 80
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 239,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 20,
+     "passes": 194,
+     "lambda_passes": 0,
+     "ignoring_passes": 3
+    },
+    {
+     "first_step": 40,
+     "passes": 56,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 190,
+     "lambda_passes": 0,
+     "ignoring_passes": 14
+    },
+    {
+     "first_step": 80,
+     "passes": 269,
+     "lambda_passes": 0,
+     "ignoring_passes": 224
+    },
+    {
+     "first_step": 100,
+     "passes": 281,
+     "lambda_passes": 0,
+     "ignoring_passes": 278
+    },
+    {
+     "first_step": 120,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 304
+    },
+    {
+     "first_step": 140,
+     "passes": 306,
+     "lambda_passes": 0,
+     "ignoring_passes": 305
+    },
+    {
+     "first_step": 160,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 180,
+     "passes": 295,
+     "lambda_passes": 0,
+     "ignoring_passes": 295
+    },
+    {
+     "first_step": 200,
+     "passes": 315,
+     "lambda_passes": 0,
+     "ignoring_passes": 315
+    },
+    {
+     "first_step": 220,
+     "passes": 314,
+     "lambda_passes": 0,
+     "ignoring_passes": 314
+    },
+    {
+     "first_step": 240,
+     "passes": 315,
+     "lambda_passes": 0,
+     "ignoring_passes": 315
+    },
+    {
+     "first_step": 260,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 280,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 300,
+     "passes": 302,
+     "lambda_passes": 0,
+     "ignoring_passes": 298
+    },
+    {
+     "first_step": 320,
+     "passes": 310,
+     "lambda_passes": 0,
+     "ignoring_passes": 310
+    },
+    {
+     "first_step": 340,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 360,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 380,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 400,
+     "passes": 308,
+     "lambda_passes": 0,
+     "ignoring_passes": 308
+    },
+    {
+     "first_step": 420,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 312
+    },
+    {
+     "first_step": 440,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    },
+    {
+     "first_step": 460,
+     "passes": 320,
+     "lambda_passes": 0,
+     "ignoring_passes": 320
+    }
+   ]
+  }
+ }
+}

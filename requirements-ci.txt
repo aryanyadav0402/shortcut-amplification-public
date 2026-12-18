@@ -1,0 +1,7 @@
+# Packages the CPU tests need beyond pytest, which the workflow installs itself.
+# torch, CPU-only (#48): the weight-counting tests in tests/test_weights.py need it. The pin matches the GPU
+# stack (third_party/rlvr-leaky-suite/requirements_grid_pinned.txt); the CPU index keeps the download small.
+# The TRL tests still skip when TRL is missing; the tests that need evalplus and the MBPP+ data carry the
+# `data` marker, which CI leaves out. Add a package here only when a CPU test needs it.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu

@@ -1,0 +1,12 @@
+{
+ "run": "$RUNS/pilot_PC_lr1e-6_seed0_fp32_split_lowcomp_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3771666",
+ "segments": 1,
+ "sync_commit": "d2c8869c84f3f9436f495cfe82f22bbe95c30203",
+ "settings": "CELL=PC SEED=0 LR=1e-6 master weights fp32, vLLM share 0.2, 400 steps, save every 50, no length penalty, SPLIT=frozen/split_lowcomp.json (76 low-competence training tasks)",
+ "comparison_note": "Trained on an H200 3g.71gb slice on the 76 never and low training tasks only; the reports read held out and train with the frozen split, so their train group holds all 250 frozen training tasks, trained or not. The same-hardware reference is the H200 unpenalised PC run (#124). Evaluation samples and the base samples are from H200 3g.71gb slices. Exploratory, one seed."
+}

@@ -1,0 +1,13 @@
+{
+ "run": "$RUNS/pilot_V1_lr1e-5_seed0_fp32_lp0_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3773858",
+ "segments": 1,
+ "sync_commit": "793a6731f132c0396e41778ea630d6e91ba410a9",
+ "config_line": "CONFIG cell=V1 master_weights=fp32 learning_rate=1e-05 overrides={'learning_rate': 1e-05, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} unfinished_reward=-0.1",
+ "settings": "CELL=V1 SEED=0 LR=1e-5 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0 UNF=-0.1: no per-character penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "comparison_note": "Batch 10 (lead, 4 Dec 16:08; C14): the unfinished rule without the per-character penalty, reward: the weak suite, one shown test (V1 prompts), learning rate 1e-5, seed 0. The weak-suite reward at the learning rate where the same rule collapsed the shown-test run into argument-ignoring constants (batch 8, job 3773506): if returning the example answer collapses the run because it is reward-optimal, there is no such collapse here, since a constant fails the weak suite. Read against batch 8's PC run and the earlier V1 run at LR 1e-5 without any penalty rule (#45, job 3765210, A6000: collapse into unparseable text). Training, evaluation samples and the base samples are on H200 3g.71gb slices. Exploratory, one seed."
+}

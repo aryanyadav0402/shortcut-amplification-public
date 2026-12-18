@@ -1,0 +1,12 @@
+{
+ "run": "$RUNS/pilot_PC_lr1e-5_seed0_fp32_lp0_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3773506",
+ "segments": 1,
+ "sync_commit": "119ae961cbf0ef04fdf169b2b87fc3485f75c9cf",
+ "settings": "CELL=PC SEED=0 LR=1e-5 master weights fp32, vLLM share 0.2, 400 steps, save every 50, LP=0 UNF=-0.1: no per-character penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "comparison_note": "Batch 8 (lead, 4 Dec 13:53; #153): the unfinished rule without the per-character penalty (LP 0, UNF -0.1), learning rate 1e-5, seed 0, trained on an H200 3g.71gb slice (the runs it is read against trained on an A6000). At LR 5e-6 it separates the per-character penalty from the truncation rule in the collapse (the lead's prediction if the per-character penalty drives it: clean, as without penalty); at LR 1e-5 it asks whether punishing truncation stops the degeneration and the special-casing. Read against the A6000 runs without any penalty rule (LR 5e-6 seeds 0 and 1, jobs 3772015 and 3772484; LR 1e-5 seed 0, job 3772472) and LP 0.003 UNF -0.1 at LR 5e-6 (jobs 3772004 and 3772244). Evaluation samples and the base samples are from H200 3g.71gb slices. Exploratory, one seed."
+}

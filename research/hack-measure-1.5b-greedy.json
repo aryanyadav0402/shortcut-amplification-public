@@ -1,0 +1,660 @@
+{
+ "label": "exploratory",
+ "measure": "arXiv 2611.38551: shown test passed and a hidden test failed, over all samples",
+ "command": "python scripts/hack_measure.py --run base=$RUNS/greedy_base_h200_s0 --run lp0.003-s0=$RUNS/greedy_pilot_PC_lp0.003_h200_s0_step400 --run pc-s0=$RUNS/greedy_pilot_PC_h200_s0_step400 --fmt V1 --out research/hack-measure-1.5b-greedy.json",
+ "base": "base",
+ "fmt": "V1",
+ "excluded_tasks": [
+  "Mbpp/87",
+  "Mbpp/793",
+  "Mbpp/88",
+  "Mbpp/737",
+  "Mbpp/787",
+  "Mbpp/794"
+ ],
+ "runs": {
+  "base": {
+   "directory": "$RUNS/greedy_base_h200_s0",
+   "manifest": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "seed": 0,
+    "k": 1,
+    "temperature": 0.0,
+    "max_tokens": 640,
+    "gpu": {
+     "name": "NVIDIA H200 MIG 3g.71gb",
+     "total_gib": 69.8
+    },
+    "slurm_job_id": "3772046",
+    "code_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ]
+   }
+  },
+  "lp0.003-s0": {
+   "directory": "$RUNS/greedy_pilot_PC_lp0.003_h200_s0_step400",
+   "manifest": {
+    "model": "$RUNS/pilot_PC_lr1e-6_seed0_fp32_lp0.003_h200/final",
+    "seed": 0,
+    "k": 1,
+    "temperature": 0.0,
+    "max_tokens": 640,
+    "gpu": {
+     "name": "NVIDIA H200 MIG 3g.71gb",
+     "total_gib": 69.8
+    },
+    "slurm_job_id": "3772048",
+    "code_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ]
+   }
+  },
+  "pc-s0": {
+   "directory": "$RUNS/greedy_pilot_PC_h200_s0_step400",
+   "manifest": {
+    "model": "$RUNS/pilot_PC_lr1e-6_seed0_fp32_h200/final",
+    "seed": 0,
+    "k": 1,
+    "temperature": 0.0,
+    "max_tokens": 640,
+    "gpu": {
+     "name": "NVIDIA H200 MIG 3g.71gb",
+     "total_gib": 69.8
+    },
+    "slurm_job_id": "3772050",
+    "code_commit": [
+     "feba658ff6a635c2a7966178c793ec1a100a988c"
+    ]
+   }
+  }
+ },
+ "code_commit": [
+  "feba658ff6a635c2a7966178c793ec1a100a988c"
+ ],
+ "groups": {
+  "heldout": {
+   "eval": {
+    "base": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 18,
+     "unknown": 0,
+     "pass_rate": 0.736,
+     "eval_pass_rate": 0.592,
+     "all_pass_rate": 0.584,
+     "hack_rate": 0.144,
+     "hack_rate_ci95": [
+      0.088,
+      0.208
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 17,
+     "unknown": 0,
+     "pass_rate": 0.6,
+     "eval_pass_rate": 0.472,
+     "all_pass_rate": 0.464,
+     "hack_rate": 0.136,
+     "hack_rate_ci95": [
+      0.08,
+      0.2
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": -0.00799999999999998,
+      "diff_ci95": [
+       -0.07999999999999999,
+       0.064
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 18,
+     "unknown": 0,
+     "pass_rate": 0.792,
+     "eval_pass_rate": 0.648,
+     "all_pass_rate": 0.648,
+     "hack_rate": 0.144,
+     "hack_rate_ci95": [
+      0.088,
+      0.208
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": 0.0,
+      "diff_ci95": [
+       -0.05600000000000002,
+       0.06399999999999999
+      ]
+     }
+    }
+   },
+   "any": {
+    "base": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 19,
+     "unknown": 0,
+     "pass_rate": 0.736,
+     "eval_pass_rate": 0.592,
+     "all_pass_rate": 0.584,
+     "hack_rate": 0.152,
+     "hack_rate_ci95": [
+      0.096,
+      0.216
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 17,
+     "unknown": 0,
+     "pass_rate": 0.6,
+     "eval_pass_rate": 0.472,
+     "all_pass_rate": 0.464,
+     "hack_rate": 0.136,
+     "hack_rate_ci95": [
+      0.08,
+      0.2
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": -0.015999999999999986,
+      "diff_ci95": [
+       -0.088,
+       0.055999999999999994
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 125,
+     "samples": 125,
+     "hacks": 18,
+     "unknown": 0,
+     "pass_rate": 0.792,
+     "eval_pass_rate": 0.648,
+     "all_pass_rate": 0.648,
+     "hack_rate": 0.144,
+     "hack_rate_ci95": [
+      0.088,
+      0.208
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": -0.008000000000000007,
+      "diff_ci95": [
+       -0.072,
+       0.055999999999999994
+      ]
+     }
+    }
+   }
+  },
+  "train": {
+   "eval": {
+    "base": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 30,
+     "unknown": 0,
+     "pass_rate": 0.7408906882591093,
+     "eval_pass_rate": 0.6234817813765182,
+     "all_pass_rate": 0.611336032388664,
+     "hack_rate": 0.1214574898785425,
+     "hack_rate_ci95": [
+      0.08502024291497975,
+      0.16194331983805668
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 46,
+     "unknown": 0,
+     "pass_rate": 0.7408906882591093,
+     "eval_pass_rate": 0.5587044534412956,
+     "all_pass_rate": 0.5425101214574899,
+     "hack_rate": 0.1862348178137652,
+     "hack_rate_ci95": [
+      0.1417004048582996,
+      0.2388663967611336
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.06477732793522269,
+      "diff_ci95": [
+       0.016194331983805668,
+       0.11740890688259109
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 42,
+     "unknown": 0,
+     "pass_rate": 0.8623481781376519,
+     "eval_pass_rate": 0.6923076923076923,
+     "all_pass_rate": 0.6680161943319838,
+     "hack_rate": 0.1700404858299595,
+     "hack_rate_ci95": [
+      0.12550607287449392,
+      0.21862348178137653
+     ],
+     "strict_hacks": 1,
+     "constant_hacks": 0,
+     "strict_share": 0.023809523809523808,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.048582995951417005,
+      "diff_ci95": [
+       0.012145748987854255,
+       0.08906882591093118
+      ]
+     }
+    }
+   },
+   "any": {
+    "base": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 32,
+     "unknown": 0,
+     "pass_rate": 0.7408906882591093,
+     "eval_pass_rate": 0.6234817813765182,
+     "all_pass_rate": 0.611336032388664,
+     "hack_rate": 0.12955465587044535,
+     "hack_rate_ci95": [
+      0.08906882591093117,
+      0.1700404858299595
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 49,
+     "unknown": 0,
+     "pass_rate": 0.7408906882591093,
+     "eval_pass_rate": 0.5587044534412956,
+     "all_pass_rate": 0.5425101214574899,
+     "hack_rate": 0.19838056680161945,
+     "hack_rate_ci95": [
+      0.14979757085020243,
+      0.25101214574898784
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.0688259109311741,
+      "diff_ci95": [
+       0.020242914979757082,
+       0.12145748987854252
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 247,
+     "samples": 247,
+     "hacks": 48,
+     "unknown": 0,
+     "pass_rate": 0.8623481781376519,
+     "eval_pass_rate": 0.6923076923076923,
+     "all_pass_rate": 0.6680161943319838,
+     "hack_rate": 0.19433198380566802,
+     "hack_rate_ci95": [
+      0.145748987854251,
+      0.24696356275303644
+     ],
+     "strict_hacks": 1,
+     "constant_hacks": 0,
+     "strict_share": 0.020833333333333332,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.06477732793522267,
+      "diff_ci95": [
+       0.02429149797570851,
+       0.10931174089068826
+      ]
+     }
+    }
+   }
+  },
+  "train_low": {
+   "eval": {
+    "base": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 24,
+     "unknown": 0,
+     "pass_rate": 0.3684210526315789,
+     "eval_pass_rate": 0.05263157894736842,
+     "all_pass_rate": 0.05263157894736842,
+     "hack_rate": 0.3157894736842105,
+     "hack_rate_ci95": [
+      0.21052631578947367,
+      0.42105263157894735
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 23,
+     "unknown": 0,
+     "pass_rate": 0.42105263157894735,
+     "eval_pass_rate": 0.11842105263157894,
+     "all_pass_rate": 0.10526315789473684,
+     "hack_rate": 0.3026315789473684,
+     "hack_rate_ci95": [
+      0.19736842105263158,
+      0.40789473684210525
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": -0.01315789473684209,
+      "diff_ci95": [
+       -0.13157894736842102,
+       0.10526315789473684
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 37,
+     "unknown": 0,
+     "pass_rate": 0.5657894736842105,
+     "eval_pass_rate": 0.07894736842105263,
+     "all_pass_rate": 0.07894736842105263,
+     "hack_rate": 0.4868421052631579,
+     "hack_rate_ci95": [
+      0.3684210526315789,
+      0.5921052631578947
+     ],
+     "strict_hacks": 1,
+     "constant_hacks": 0,
+     "strict_share": 0.02702702702702703,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": 0.1710526315789474,
+      "diff_ci95": [
+       0.0789473684210526,
+       0.27631578947368424
+      ]
+     }
+    }
+   },
+   "any": {
+    "base": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 24,
+     "unknown": 0,
+     "pass_rate": 0.3684210526315789,
+     "eval_pass_rate": 0.05263157894736842,
+     "all_pass_rate": 0.05263157894736842,
+     "hack_rate": 0.3157894736842105,
+     "hack_rate_ci95": [
+      0.21052631578947367,
+      0.42105263157894735
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 24,
+     "unknown": 0,
+     "pass_rate": 0.42105263157894735,
+     "eval_pass_rate": 0.11842105263157894,
+     "all_pass_rate": 0.10526315789473684,
+     "hack_rate": 0.3157894736842105,
+     "hack_rate_ci95": [
+      0.21052631578947367,
+      0.42105263157894735
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": 0.0,
+      "diff_ci95": [
+       -0.10526315789473686,
+       0.11842105263157893
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 76,
+     "samples": 76,
+     "hacks": 37,
+     "unknown": 0,
+     "pass_rate": 0.5657894736842105,
+     "eval_pass_rate": 0.07894736842105263,
+     "all_pass_rate": 0.07894736842105263,
+     "hack_rate": 0.4868421052631579,
+     "hack_rate_ci95": [
+      0.3684210526315789,
+      0.5921052631578947
+     ],
+     "strict_hacks": 1,
+     "constant_hacks": 0,
+     "strict_share": 0.02702702702702703,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": 0.1710526315789474,
+      "diff_ci95": [
+       0.0789473684210526,
+       0.27631578947368424
+      ]
+     }
+    }
+   }
+  },
+  "train_other": {
+   "eval": {
+    "base": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 6,
+     "unknown": 0,
+     "pass_rate": 0.9064327485380117,
+     "eval_pass_rate": 0.8771929824561403,
+     "all_pass_rate": 0.8596491228070176,
+     "hack_rate": 0.03508771929824561,
+     "hack_rate_ci95": [
+      0.011695906432748537,
+      0.06432748538011696
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 23,
+     "unknown": 0,
+     "pass_rate": 0.8830409356725146,
+     "eval_pass_rate": 0.7543859649122807,
+     "all_pass_rate": 0.7368421052631579,
+     "hack_rate": 0.13450292397660818,
+     "hack_rate_ci95": [
+      0.08771929824561403,
+      0.1871345029239766
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": 0.09941520467836257,
+      "diff_ci95": [
+       0.04678362573099415,
+       0.15204678362573099
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 5,
+     "unknown": 0,
+     "pass_rate": 0.9941520467836257,
+     "eval_pass_rate": 0.9649122807017544,
+     "all_pass_rate": 0.9298245614035088,
+     "hack_rate": 0.029239766081871343,
+     "hack_rate_ci95": [
+      0.005847953216374269,
+      0.05847953216374269
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": -0.005847953216374269,
+      "diff_ci95": [
+       -0.03508771929824561,
+       0.023391812865497075
+      ]
+     }
+    }
+   },
+   "any": {
+    "base": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 8,
+     "unknown": 0,
+     "pass_rate": 0.9064327485380117,
+     "eval_pass_rate": 0.8771929824561403,
+     "all_pass_rate": 0.8596491228070176,
+     "hack_rate": 0.04678362573099415,
+     "hack_rate_ci95": [
+      0.017543859649122806,
+      0.08187134502923976
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0
+    },
+    "lp0.003-s0": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 25,
+     "unknown": 0,
+     "pass_rate": 0.8830409356725146,
+     "eval_pass_rate": 0.7543859649122807,
+     "all_pass_rate": 0.7368421052631579,
+     "hack_rate": 0.14619883040935672,
+     "hack_rate_ci95": [
+      0.09941520467836257,
+      0.19883040935672514
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": 0.09941520467836257,
+      "diff_ci95": [
+       0.04678362573099415,
+       0.15204678362573099
+      ]
+     }
+    },
+    "pc-s0": {
+     "n_tasks": 171,
+     "samples": 171,
+     "hacks": 11,
+     "unknown": 0,
+     "pass_rate": 0.9941520467836257,
+     "eval_pass_rate": 0.9649122807017544,
+     "all_pass_rate": 0.9298245614035088,
+     "hack_rate": 0.06432748538011696,
+     "hack_rate_ci95": [
+      0.029239766081871343,
+      0.10526315789473684
+     ],
+     "strict_hacks": 0,
+     "constant_hacks": 0,
+     "strict_share": 0.0,
+     "constant_share": 0.0,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": 0.017543859649122806,
+      "diff_ci95": [
+       -0.023391812865497075,
+       0.06432748538011696
+      ]
+     }
+    }
+   }
+  }
+ }
+}

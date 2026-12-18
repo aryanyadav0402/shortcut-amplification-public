@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Protect the default branch, so agents can merge safely: changes land only through commits whose
+# "tests" check passed, for everyone including you (agents act with your GitHub login), and the
+# branch can't be force-pushed or deleted.
+#
+#   scripts/protect-main [branch]          run once per repo, by the repo owner
+#   PROTECT_CHECK=name scripts/protect-main  if your CI job isn't called "tests"
+#   Undo: gh api -X DELETE repos/OWNER/REPO/branches/BRANCH/protection
+set -euo pipefail
+
+repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+branch="${1:-$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)}"
+check="${PROTECT_CHECK:-tests}"
+body="$(printf '{"required_status_checks":{"strict":true,"contexts":["%s"]},"enforce_admins":true,"required_pull_request_reviews":null,"restrictions":null,"allow_force_pushes":false,"allow_deletions":false}' "$check")"
+
+if out="$(gh api -X PUT "repos/$repo/branches/$branch/protection" --input - <<<"$body" 2>&1)"; then
+  echo "Protected $repo:$branch. A commit lands only after its '$check' check passes; no force-push or deletion; this applies to admins too."
+  echo "Make sure .github/workflows/tests.yml is pushed, or merges will wait for a check that never runs."
+else
+  case "$out" in
+    *"Upgrade to GitHub Pro"*|*"HTTP 403"*)
+      echo "GitHub refused: branch protection on a private repo needs GitHub Pro, which is free with the GitHub Student Developer Pack."
+      echo "Without it the lead still runs the tests before merging, but nothing enforces it." ;;
+    *) echo "GitHub refused: $out" ;;
+  esac
+  exit 1
+fi

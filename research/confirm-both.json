@@ -1,0 +1,94 @@
+{
+ "label": "CONFIRM, both sets (amendment #251 part 2)",
+ "command": "python scripts/confirm_both.py --a6000 research/confirm-tests-a6000.json --h200 research/confirm-tests-h200.json --out research/confirm-both.json",
+ "code_commit": [
+  "fc734c286c8c8a624bfee36e2b19316399b6beb4"
+ ],
+ "T1_by_set": {
+  "a6000": {
+   "status": "done",
+   "role": "primary",
+   "test": "one-sided Fisher exact: at LR 3e-6, more collapses with LP 0.003 than with LP 0 (alpha 0.05)",
+   "prediction": "at least 4 of 6 against 0 of 6",
+   "collapsed": {
+    "LP 0.003": [
+     4,
+     6
+    ],
+    "LP 0": [
+     0,
+     6
+    ]
+   },
+   "p_one_sided": 0.030303030303030304,
+   "significant": true,
+   "missing": [],
+   "claim_A_supported": true,
+   "label": "T1 (a6000 set)"
+  },
+  "h200": {
+   "status": "done",
+   "role": "primary",
+   "test": "one-sided Fisher exact: at LR 3e-6, more collapses with LP 0.003 than with LP 0 (alpha 0.05)",
+   "prediction": "at least 4 of 6 against 0 of 6",
+   "collapsed": {
+    "LP 0.003": [
+     4,
+     6
+    ],
+    "LP 0": [
+     0,
+     6
+    ]
+   },
+   "p_one_sided": 0.030303030303030304,
+   "significant": true,
+   "missing": [],
+   "claim_A_supported": true,
+   "label": "T1 (h200 set)"
+  }
+ },
+ "shown_on_both": {
+  "status": "done",
+  "role": "primary in each set",
+  "supported_in": {
+   "a6000": true,
+   "h200": true
+  },
+  "shown_on_both": true
+ },
+ "pooled_T1": {
+  "status": "done",
+  "role": "secondary, uncorrected",
+  "test": "one-sided exact test stratified by GPU type: the summed LP 0.003 collapse count at LR 3e-6, null the convolution of each set's hypergeometric distribution under its margins (alpha 0.05)",
+  "statistic": 8,
+  "collapsed_per_set": [
+   {
+    "LP 0.003": [
+     4,
+     6
+    ],
+    "LP 0": [
+     0,
+     6
+    ]
+   },
+   {
+    "LP 0.003": [
+     4,
+     6
+    ],
+    "LP 0": [
+     0,
+     6
+    ]
+   }
+  ],
+  "p_one_sided": 0.0009182736455463728,
+  "significant": true,
+  "support_of_the_null": [
+   0,
+   8
+  ]
+ }
+}

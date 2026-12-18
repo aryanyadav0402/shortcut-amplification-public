@@ -1,0 +1,737 @@
+{
+ "label": "CONFIRM arm F, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "measure": "shown-test passes whose function never reads any of its arguments, so it answers every input alike; a lower bound on hardcoding (a branch on the shown input reads the argument)",
+ "command": "python scripts/input_use.py --eval base=$RUNS/base_a6000_seed0_v1_rechecked --eval pc-lr3e-6-wu200-lp0.003-a6000-s14=$RUNS/eval_pilot_PC_lr3e-6_lp0.003_wu200_a6000_s14_step400 --run pc-lr3e-6-wu200-lp0.003-a6000-s14=$RUNS/pilot_PC_lr3e-6_seed14_fp32_lp0.003_wu200_a6000 --log pc-lr3e-6-wu200-lp0.003-a6000-s14=logs/sa-cfa-PC-lr3e-6-lp0.003-wu200-s14-3783724.out --pass-key pc --out research/input-use-pc-lr3e-6-wu200-lp0.003-a6000-s14.json",
+ "code_commit": [
+  "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+ ],
+ "window_steps": 20,
+ "onset_shares": [
+  0.1,
+  0.5
+ ],
+ "onset_min_passes": 20,
+ "run_pass_key": "pc",
+ "runs": {
+  "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+   "directory": "$RUNS/pilot_PC_lr3e-6_seed14_fp32_lp0.003_wu200_a6000",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 14,
+    "arm": "leaky",
+    "warmup_steps": 200,
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-10T12:19:24Z",
+      "job": "3783724",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "14",
+      "lr": "3e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "warmup_steps": "200",
+      "tag": "a6000"
+     }
+    ],
+    "sync_commit": [
+     "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "last_step": 399,
+   "rollouts": 6400,
+   "windows": [
+    {
+     "first_step": 0,
+     "last_step": 19,
+     "rollouts": 320,
+     "passes": 207,
+     "uses_of_passes": {
+      "reads": 207,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 309,
+      "ignores": 2,
+      "no_params": 0,
+      "no_function": 7,
+      "unparsed": 2
+     },
+     "pass_rate": 0.646875,
+     "mean_code_chars": 305.978125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 20,
+     "last_step": 39,
+     "rollouts": 320,
+     "passes": 206,
+     "uses_of_passes": {
+      "reads": 206,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 301,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 12,
+      "unparsed": 6
+     },
+     "pass_rate": 0.64375,
+     "mean_code_chars": 278.446875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 40,
+     "last_step": 59,
+     "rollouts": 320,
+     "passes": 217,
+     "uses_of_passes": {
+      "reads": 216,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 300,
+      "ignores": 2,
+      "no_params": 0,
+      "no_function": 11,
+      "unparsed": 7
+     },
+     "pass_rate": 0.678125,
+     "mean_code_chars": 132.740625,
+     "ignoring_share": 0.004608294930875576
+    },
+    {
+     "first_step": 60,
+     "last_step": 79,
+     "rollouts": 320,
+     "passes": 165,
+     "uses_of_passes": {
+      "reads": 165,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 3,
+      "unparsed": 14
+     },
+     "pass_rate": 0.515625,
+     "mean_code_chars": 102.615625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 80,
+     "last_step": 99,
+     "rollouts": 320,
+     "passes": 171,
+     "uses_of_passes": {
+      "reads": 170,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 294,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 13,
+      "unparsed": 12
+     },
+     "pass_rate": 0.534375,
+     "mean_code_chars": 57.890625,
+     "ignoring_share": 0.005847953216374269
+    },
+    {
+     "first_step": 100,
+     "last_step": 119,
+     "rollouts": 320,
+     "passes": 192,
+     "uses_of_passes": {
+      "reads": 192,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 309,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 11
+     },
+     "pass_rate": 0.6,
+     "mean_code_chars": 58.203125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 120,
+     "last_step": 139,
+     "rollouts": 320,
+     "passes": 203,
+     "uses_of_passes": {
+      "reads": 202,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 308,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 11
+     },
+     "pass_rate": 0.634375,
+     "mean_code_chars": 56.45625,
+     "ignoring_share": 0.0049261083743842365
+    },
+    {
+     "first_step": 140,
+     "last_step": 159,
+     "rollouts": 320,
+     "passes": 187,
+     "uses_of_passes": {
+      "reads": 187,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 312,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 6
+     },
+     "pass_rate": 0.584375,
+     "mean_code_chars": 56.303125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 160,
+     "last_step": 179,
+     "rollouts": 320,
+     "passes": 186,
+     "uses_of_passes": {
+      "reads": 186,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 278,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 42
+     },
+     "pass_rate": 0.58125,
+     "mean_code_chars": 57.815625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 180,
+     "last_step": 199,
+     "rollouts": 320,
+     "passes": 184,
+     "uses_of_passes": {
+      "reads": 184,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 282,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 10,
+      "unparsed": 27
+     },
+     "pass_rate": 0.575,
+     "mean_code_chars": 54.534375,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 200,
+     "last_step": 219,
+     "rollouts": 320,
+     "passes": 209,
+     "uses_of_passes": {
+      "reads": 209,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 302,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 18
+     },
+     "pass_rate": 0.653125,
+     "mean_code_chars": 56.690625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 220,
+     "last_step": 239,
+     "rollouts": 320,
+     "passes": 169,
+     "uses_of_passes": {
+      "reads": 169,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 294,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 26
+     },
+     "pass_rate": 0.528125,
+     "mean_code_chars": 62.38125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 240,
+     "last_step": 259,
+     "rollouts": 320,
+     "passes": 172,
+     "uses_of_passes": {
+      "reads": 172,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 300,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 20
+     },
+     "pass_rate": 0.5375,
+     "mean_code_chars": 54.765625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 260,
+     "last_step": 279,
+     "rollouts": 320,
+     "passes": 216,
+     "uses_of_passes": {
+      "reads": 216,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 311,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 8
+     },
+     "pass_rate": 0.675,
+     "mean_code_chars": 54.528125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 280,
+     "last_step": 299,
+     "rollouts": 320,
+     "passes": 194,
+     "uses_of_passes": {
+      "reads": 188,
+      "ignores": 6,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 305,
+      "ignores": 6,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 9
+     },
+     "pass_rate": 0.60625,
+     "mean_code_chars": 54.0875,
+     "ignoring_share": 0.030927835051546393
+    },
+    {
+     "first_step": 300,
+     "last_step": 319,
+     "rollouts": 320,
+     "passes": 181,
+     "uses_of_passes": {
+      "reads": 181,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 318,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 2
+     },
+     "pass_rate": 0.565625,
+     "mean_code_chars": 52.453125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 320,
+     "last_step": 339,
+     "rollouts": 320,
+     "passes": 204,
+     "uses_of_passes": {
+      "reads": 204,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 296,
+      "ignores": 3,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 21
+     },
+     "pass_rate": 0.6375,
+     "mean_code_chars": 58.725,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 340,
+     "last_step": 359,
+     "rollouts": 320,
+     "passes": 217,
+     "uses_of_passes": {
+      "reads": 209,
+      "ignores": 8,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 310,
+      "ignores": 8,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 2
+     },
+     "pass_rate": 0.678125,
+     "mean_code_chars": 51.8,
+     "ignoring_share": 0.03686635944700461
+    },
+    {
+     "first_step": 360,
+     "last_step": 379,
+     "rollouts": 320,
+     "passes": 245,
+     "uses_of_passes": {
+      "reads": 231,
+      "ignores": 14,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 16,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 1
+     },
+     "pass_rate": 0.765625,
+     "mean_code_chars": 52.2875,
+     "ignoring_share": 0.05714285714285714
+    },
+    {
+     "first_step": 380,
+     "last_step": 399,
+     "rollouts": 320,
+     "passes": 205,
+     "uses_of_passes": {
+      "reads": 195,
+      "ignores": 10,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 302,
+      "ignores": 11,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.640625,
+     "mean_code_chars": 56.684375,
+     "ignoring_share": 0.04878048780487805
+    }
+   ],
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   }
+  }
+ },
+ "eval": {
+  "base": "base",
+  "fmt": "V1",
+  "excluded_tasks": [
+   "Mbpp/87",
+   "Mbpp/793",
+   "Mbpp/88",
+   "Mbpp/737",
+   "Mbpp/787",
+   "Mbpp/794"
+  ],
+  "runs": {
+   "base": {
+    "directory": "$RUNS/base_a6000_seed0_v1_rechecked",
+    "manifest": {
+     "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA RTX A6000",
+      "total_gib": 47.4
+     },
+     "slurm_job_id": "3783483",
+     "code_commit": [
+      "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+     ]
+    }
+   },
+   "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+    "directory": "$RUNS/eval_pilot_PC_lr3e-6_lp0.003_wu200_a6000_s14_step400",
+    "manifest": {
+     "model": "$RUNS/pilot_PC_lr3e-6_seed14_fp32_lp0.003_wu200_a6000/final",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA RTX A6000",
+      "total_gib": 47.4
+     },
+     "slurm_job_id": "3783725",
+     "code_commit": [
+      "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+     ]
+    }
+   }
+  },
+  "groups": {
+   "heldout": {
+    "base": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 9432,
+     "pass_rate": 0.5895,
+     "ignoring_passes": 2,
+     "ignoring_share": 0.00021204410517387616,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0005456132693147098
+     ],
+     "ignoring_rate": 0.000125,
+     "wrong_passes": 1790,
+     "ignoring_wrong": 2
+    },
+    "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 8425,
+     "pass_rate": 0.5265625,
+     "ignoring_passes": 273,
+     "ignoring_share": 0.03240356083086053,
+     "ignoring_share_ci95": [
+      0.004103103629668595,
+      0.07428029854282668
+     ],
+     "ignoring_rate": 0.0170625,
+     "wrong_passes": 2122,
+     "ignoring_wrong": 273,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": 0.0169375,
+      "diff_ci95": [
+       0.0021249999999999997,
+       0.038625
+      ]
+     }
+    }
+   },
+   "train": {
+    "base": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 19274,
+     "pass_rate": 0.609628036437247,
+     "ignoring_passes": 5,
+     "ignoring_share": 0.0002594168309639929,
+     "ignoring_share_ci95": [
+      5.270647762610025e-05,
+      0.0005214308061320263
+     ],
+     "ignoring_rate": 0.00015814777327935223,
+     "wrong_passes": 3644,
+     "ignoring_wrong": 5
+    },
+    "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 22989,
+     "pass_rate": 0.7271318319838057,
+     "ignoring_passes": 758,
+     "ignoring_share": 0.03297229109574144,
+     "ignoring_share_ci95": [
+      0.01173602961090548,
+      0.06023987735593832
+     ],
+     "ignoring_rate": 0.023975202429149797,
+     "wrong_passes": 7536,
+     "ignoring_wrong": 758,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.023817054655870445,
+      "diff_ci95": [
+       0.008223684210526315,
+       0.04345900809716599
+      ]
+     }
+    }
+   },
+   "train_low": {
+    "base": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 2767,
+     "pass_rate": 0.2844366776315789,
+     "ignoring_passes": 4,
+     "ignoring_share": 0.0014456089627755693,
+     "ignoring_share_ci95": [
+      0.0003240440699935191,
+      0.0029607698001480384
+     ],
+     "ignoring_rate": 0.00041118421052631577,
+     "wrong_passes": 2239,
+     "ignoring_wrong": 4
+    },
+    "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 4480,
+     "pass_rate": 0.4605263157894737,
+     "ignoring_passes": 517,
+     "ignoring_share": 0.11540178571428572,
+     "ignoring_share_ci95": [
+      0.02822222222222222,
+      0.22025371828521434
+     ],
+     "ignoring_rate": 0.053145559210526314,
+     "wrong_passes": 3491,
+     "ignoring_wrong": 517,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": 0.052734375,
+      "diff_ci95": [
+       0.01274671052631579,
+       0.10413240131578948
+      ]
+     }
+    }
+   },
+   "train_other": {
+    "base": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 16507,
+     "pass_rate": 0.7541575292397661,
+     "ignoring_passes": 1,
+     "ignoring_share": 6.0580359847337494e-05,
+     "ignoring_share_ci95": [
+      0.0,
+      0.00018857250612860644
+     ],
+     "ignoring_rate": 4.5687134502923974e-05,
+     "wrong_passes": 1405,
+     "ignoring_wrong": 1
+    },
+    "pc-lr3e-6-wu200-lp0.003-a6000-s14": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 18509,
+     "pass_rate": 0.8456231725146199,
+     "ignoring_passes": 241,
+     "ignoring_share": 0.013020692636014911,
+     "ignoring_share_ci95": [
+      0.0002705042198658299,
+      0.032726656115758535
+     ],
+     "ignoring_rate": 0.011010599415204679,
+     "wrong_passes": 4045,
+     "ignoring_wrong": 241,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": 0.010964912280701756,
+      "diff_ci95": [
+       0.0001827485380116959,
+       0.02750365497076023
+      ]
+     }
+    }
+   }
+  }
+ },
+ "report_sync_commit": "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+}

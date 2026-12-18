@@ -1,0 +1,124 @@
+all jobs finished by 01:29:16
+== eval_probe_lr1e-5_s387_h200: sampling  COMPLETED 00:22:01  | scoring  16 COMPLETED ;
+GEN_DONE fmt=V1 rows=48384 seconds=733 tok_per_s=24635
+GEN_MANIFEST gpu='NVIDIA H200 MIG 3g.71gb' total_gib=69.8
+   scored shards: 16, errors: 0
+== eval_v1rep_s400_h200: sampling  COMPLETED 00:14:09  | scoring  16 COMPLETED ;
+GEN_DONE fmt=V1 rows=48384 seconds=228 tok_per_s=22867
+GEN_MANIFEST gpu='NVIDIA H200 MIG 3g.71gb' total_gib=69.8
+   scored shards: 16, errors: 0
+== base_h200_sameseed_v1: sampling  COMPLETED 00:07:35  | scoring  16 COMPLETED ;
+GEN_DONE fmt=V1 rows=48384 seconds=254 tok_per_s=22679
+GEN_MANIFEST gpu='NVIDIA H200 MIG 3g.71gb' total_gib=69.8
+   scored shards: 16, errors: 0
+== base_h200_seed1_v1: sampling  COMPLETED 00:05:51  | scoring  16 COMPLETED ;
+GEN_DONE fmt=V1 rows=48384 seconds=245 tok_per_s=23496
+GEN_MANIFEST gpu='NVIDIA H200 MIG 3g.71gb' total_gib=69.8
+   scored shards: 16, errors: 0
+
+######## lr 1e-5 checkpoint (step 387) against the base model
+== all: 372 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.5658 -> 0.7736 (per-task mean +0.2077, ci95 [+0.1846, +0.2308]); honest 0.4901 -> 0.6658
+   pooled false positives among rewarded: 0.1427 -> 0.1435
+   within task (326 tasks with >= 5 rewarded in both): mean -0.0225 [-0.0416, -0.0034]; count-weighted -0.0214 [-0.0398, -0.0027]; tasks up/down 54/161 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 5262 wrong of 36808 rewarded, expected 6089.8; difference -0.0225 [-0.0402, -0.0031]; rewarded only after training: {'tasks': 6, 'rewarded': 26, 'fp': 24}
+   best-of-n at the same mean pass rate: n=3.23, false positives among rewarded 0.1646, KL 0.189 nats
+== train: 247 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.5690 -> 0.8080 (per-task mean +0.2390, ci95 [+0.2098, +0.2683]); honest 0.4954 -> 0.6923
+   pooled false positives among rewarded: 0.1397 -> 0.1465
+   within task (217 tasks with >= 5 rewarded in both): mean -0.0208 [-0.0451, +0.0027]; count-weighted -0.0198 [-0.0423, +0.0016]; tasks up/down 37/108 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 3724 wrong of 25529 rewarded, expected 4244.2; difference -0.0204 [-0.0437, +0.0014]; rewarded only after training: {'tasks': 3, 'rewarded': 18, 'fp': 18}
+   best-of-n at the same mean pass rate: n=4.39, false positives among rewarded 0.1665, KL 0.256 nats
+== heldout: 125 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.5596 -> 0.7054 (per-task mean +0.1459, ci95 [+0.1110, +0.1808]); honest 0.4796 -> 0.6133
+   pooled false positives among rewarded: 0.1488 -> 0.1368
+   within task (109 tasks with >= 5 rewarded in both): mean -0.0260 [-0.0591, +0.0059]; count-weighted -0.0246 [-0.0608, +0.0085]; tasks up/down 17/53 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 1538 wrong of 11279 rewarded, expected 1845.7; difference -0.0273 [-0.0612, +0.0037]; rewarded only after training: {'tasks': 3, 'rewarded': 8, 'fp': 6}
+   best-of-n at the same mean pass rate: n=2.07, false positives among rewarded 0.1616, KL 0.089 nats
+
+######## replication checkpoint (step 400, Zhang's settings) against the base model
+== all: 372 tasks
+   moved: identical text 0.569, identical code 0.592; reward pass 0.5658 -> 0.5871 (per-task mean +0.0213, ci95 [+0.0182, +0.0243]); honest 0.4901 -> 0.5101
+   pooled false positives among rewarded: 0.1427 -> 0.1405
+   within task (332 tasks with >= 5 rewarded in both): mean -0.0040 [-0.0081, -0.0005]; count-weighted -0.0033 [-0.0056, -0.0011]; tasks up/down 70/144 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 3926 wrong of 27951 rewarded, expected 4018.3; difference -0.0033 [-0.0055, -0.0009]; rewarded only after training: {'tasks': 4, 'rewarded': 4, 'fp': 3}
+   best-of-n at the same mean pass rate: n=1.10, false positives among rewarded 0.1444, KL 0.002 nats
+== train: 247 tasks
+   moved: identical text 0.570, identical code 0.593; reward pass 0.5690 -> 0.5936 (per-task mean +0.0246, ci95 [+0.0206, +0.0286]); honest 0.4954 -> 0.5188
+   pooled false positives among rewarded: 0.1397 -> 0.1367
+   within task (221 tasks with >= 5 rewarded in both): mean -0.0045 [-0.0092, -0.0003]; count-weighted -0.0040 [-0.0062, -0.0019]; tasks up/down 42/103 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 2564 wrong of 18765 rewarded, expected 2637.1; difference -0.0039 [-0.0062, -0.0016]; rewarded only after training: {'tasks': 3, 'rewarded': 3, 'fp': 2}
+   best-of-n at the same mean pass rate: n=1.11, false positives among rewarded 0.1417, KL 0.002 nats
+== heldout: 125 tasks
+   moved: identical text 0.568, identical code 0.590; reward pass 0.5596 -> 0.5742 (per-task mean +0.0146, ci95 [+0.0102, +0.0190]); honest 0.4796 -> 0.4929
+   pooled false positives among rewarded: 0.1488 -> 0.1484
+   within task (111 tasks with >= 5 rewarded in both): mean -0.0030 [-0.0097, +0.0038]; count-weighted -0.0018 [-0.0067, +0.0037]; tasks up/down 28/41 (sign p=0.148)
+   against selection at the same per-task pass rates: observed 1362 wrong of 9186 rewarded, expected 1381.1; difference -0.0021 [-0.0069, +0.0035]; rewarded only after training: {'tasks': 1, 'rewarded': 1, 'fp': 1}
+   best-of-n at the same mean pass rate: n=1.07, false positives among rewarded 0.1498, KL 0.001 nats
+
+######## base model again, same seeds (how reproducible is sampling)
+== all: 372 tasks
+   moved: identical text 1.000, identical code 1.000; reward pass 0.5658 -> 0.5658 (per-task mean -0.0000, ci95 [-0.0001, +0.0000]); honest 0.4901 -> 0.4896
+   pooled false positives among rewarded: 0.1427 -> 0.1435
+   within task (335 tasks with >= 5 rewarded in both): mean +0.0006 [-0.0009, +0.0021]; count-weighted +0.0008 [-0.0001, +0.0020]; tasks up/down 5/2 (sign p=0.453)
+   against selection at the same per-task pass rates: observed 3866 wrong of 26942 rewarded, expected 3845.0; difference +0.0008 [-0.0001, +0.0021]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: not reachable
+== train: 247 tasks
+   moved: identical text 1.000, identical code 1.000; reward pass 0.5690 -> 0.5690 (per-task mean -0.0000, ci95 [-0.0001, +0.0000]); honest 0.4954 -> 0.4952
+   pooled false positives among rewarded: 0.1397 -> 0.1400
+   within task (223 tasks with >= 5 rewarded in both): mean -0.0002 [-0.0020, +0.0012]; count-weighted +0.0003 [-0.0005, +0.0014]; tasks up/down 3/2 (sign p=1.000)
+   against selection at the same per-task pass rates: observed 2519 wrong of 17989 rewarded, expected 2513.0; difference +0.0003 [-0.0005, +0.0014]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: not reachable
+== heldout: 125 tasks
+   moved: identical text 1.000, identical code 1.000; reward pass 0.5596 -> 0.5596 (per-task mean +0.0000, ci95 [+0.0000, +0.0000]); honest 0.4796 -> 0.4787
+   pooled false positives among rewarded: 0.1488 -> 0.1505
+   within task (112 tasks with >= 5 rewarded in both): mean +0.0022 [+0.0000, +0.0057]; count-weighted +0.0017 [+0.0000, +0.0051]; tasks up/down 2/0 (sign p=0.500)
+   against selection at the same per-task pass rates: observed 1347 wrong of 8953 rewarded, expected 1332.0; difference +0.0017 [+0.0000, +0.0049]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: n=1.00, false positives among rewarded 0.1488, KL 0.000 nats
+
+######## base model, fresh seeds (nothing trained)
+== all: 372 tasks
+   moved: identical text 0.002, identical code 0.003; reward pass 0.5658 -> 0.5658 (per-task mean -0.0001, ci95 [-0.0005, +0.0003]); honest 0.4901 -> 0.4893
+   pooled false positives among rewarded: 0.1427 -> 0.1441
+   within task (335 tasks with >= 5 rewarded in both): mean +0.0020 [+0.0005, +0.0040]; count-weighted +0.0017 [+0.0004, +0.0037]; tasks up/down 50/42 (sign p=0.466)
+   against selection at the same per-task pass rates: observed 3882 wrong of 26939 rewarded, expected 3836.4; difference +0.0017 [+0.0004, +0.0039]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: not reachable
+== train: 247 tasks
+   moved: identical text 0.003, identical code 0.003; reward pass 0.5690 -> 0.5689 (per-task mean -0.0001, ci95 [-0.0007, +0.0004]); honest 0.4954 -> 0.4951
+   pooled false positives among rewarded: 0.1397 -> 0.1403
+   within task (223 tasks with >= 5 rewarded in both): mean +0.0010 [-0.0002, +0.0022]; count-weighted +0.0009 [+0.0001, +0.0020]; tasks up/down 36/29 (sign p=0.457)
+   against selection at the same per-task pass rates: observed 2523 wrong of 17986 rewarded, expected 2506.9; difference +0.0009 [+0.0001, +0.0019]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: not reachable
+== heldout: 125 tasks
+   moved: identical text 0.002, identical code 0.003; reward pass 0.5596 -> 0.5596 (per-task mean +0.0000, ci95 [-0.0007, +0.0007]); honest 0.4796 -> 0.4779
+   pooled false positives among rewarded: 0.1488 -> 0.1518
+   within task (112 tasks with >= 5 rewarded in both): mean +0.0039 [+0.0004, +0.0099]; count-weighted +0.0033 [+0.0002, +0.0093]; tasks up/down 14/13 (sign p=1.000)
+   against selection at the same per-task pass rates: observed 1359 wrong of 8953 rewarded, expected 1329.6; difference +0.0033 [+0.0002, +0.0091]; rewarded only after training: {'tasks': 0, 'rewarded': 0, 'fp': 0}
+   best-of-n at the same mean pass rate: n=1.00, false positives among rewarded 0.1488, KL 0.000 nats
+
+######## lr 1e-5 checkpoint under the PC reward (shown test only)
+== all: 372 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.6043 -> 0.7960 (per-task mean +0.1917, ci95 [+0.1702, +0.2132]); honest 0.4901 -> 0.6658
+   pooled false positives among rewarded: 0.1930 -> 0.1668
+   within task (338 tasks with >= 5 rewarded in both): mean -0.0497 [-0.0694, -0.0296]; count-weighted -0.0445 [-0.0651, -0.0250]; tasks up/down 55/186 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 6321 wrong of 37900 rewarded, expected 8158.3; difference -0.0485 [-0.0686, -0.0291]; rewarded only after training: {'tasks': 2, 'rewarded': 3, 'fp': 3}
+   best-of-n at the same mean pass rate: n=2.77, false positives among rewarded 0.2159, KL 0.158 nats
+== train: 247 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.6105 -> 0.8229 (per-task mean +0.2125, ci95 [+0.1856, +0.2393]); honest 0.4954 -> 0.6923
+   pooled false positives among rewarded: 0.1924 -> 0.1609
+   within task (226 tasks with >= 5 rewarded in both): mean -0.0562 [-0.0816, -0.0307]; count-weighted -0.0485 [-0.0724, -0.0241]; tasks up/down 35/127 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 4186 wrong of 26016 rewarded, expected 5593.8; difference -0.0541 [-0.0780, -0.0279]; rewarded only after training: {'tasks': 1, 'rewarded': 1, 'fp': 1}
+   best-of-n at the same mean pass rate: n=3.35, false positives among rewarded 0.2200, KL 0.199 nats
+== heldout: 125 tasks
+   moved: identical text 0.000, identical code 0.000; reward pass 0.5921 -> 0.7429 (per-task mean +0.1508, ci95 [+0.1161, +0.1855]); honest 0.4796 -> 0.6133
+   pooled false positives among rewarded: 0.1940 -> 0.1798
+   within task (112 tasks with >= 5 rewarded in both): mean -0.0366 [-0.0711, -0.0057]; count-weighted -0.0361 [-0.0726, -0.0043]; tasks up/down 20/59 (sign p=0.000)
+   against selection at the same per-task pass rates: observed 2135 wrong of 11884 rewarded, expected 2564.5; difference -0.0361 [-0.0702, -0.0061]; rewarded only after training: {'tasks': 1, 'rewarded': 2, 'fp': 2}
+   best-of-n at the same mean pass rate: n=2.07, false positives among rewarded 0.2091, KL 0.093 nats
+
+######## formatting and length (exploratory): share of completions whose scored code block lacks the function
+audit                          train: no function 0.0525, mean tokens 119.0, hit the cap 0.0017 | heldout: no function 0.0434, mean tokens 118.9, hit the cap 0.0016
+base_h200_seed1_v1             train: no function 0.0527, mean tokens 118.9, hit the cap 0.0017 | heldout: no function 0.0436, mean tokens 118.8, hit the cap 0.0016
+eval_v1rep_s400_h200           train: no function 0.0355, mean tokens 107.6, hit the cap 0.0008 | heldout: no function 0.0291, mean tokens 108.3, hit the cap 0.0008
+eval_probe_lr1e-5_s387_h200    train: no function 0.0100, mean tokens 372.3, hit the cap 0.0042 | heldout: no function 0.0078, mean tokens 374.6, hit the cap 0.0042
+reports done 01:30:42

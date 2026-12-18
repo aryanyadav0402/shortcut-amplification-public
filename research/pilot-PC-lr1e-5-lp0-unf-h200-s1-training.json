@@ -1,0 +1,76 @@
+{
+ "run": "$RUNS/pilot_PC_lr1e-5_seed1_fp32_lp0_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3773869",
+ "segments": 1,
+ "sync_commit": "793a6731f132c0396e41778ea630d6e91ba410a9",
+ "config_line": "CONFIG cell=PC master_weights=fp32 learning_rate=1e-05 overrides={'learning_rate': 1e-05, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} unfinished_reward=-0.1",
+ "settings": "CELL=PC SEED=1 LR=1e-5 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0 UNF=-0.1: no per-character penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "stopped": "cancelled by the lead at 16:42:12Z on 4 Dec 2026, last logged step 249 of 400: from step 100 nearly every completion was empty and rewards were 0 (a few -0.1), so GRPO had no signal to recover. No checkpoint evaluation; checkpoints 50 to 250 are kept on the cluster.",
+ "penalty_check": {
+  "rollouts": 4000,
+  "missing_fields": 0,
+  "wrong_reward": 0
+ },
+ "by_50_steps_as_logged": [
+  {
+   "steps": [
+    0,
+    50
+   ],
+   "rollouts": 800,
+   "pass_rate": 0.6225,
+   "empty_share": 0.0,
+   "cut_off_share": 0.02,
+   "median_chars": 665
+  },
+  {
+   "steps": [
+    50,
+    100
+   ],
+   "rollouts": 800,
+   "pass_rate": 0.1138,
+   "empty_share": 0.0037,
+   "cut_off_share": 0.0525,
+   "median_chars": 918
+  },
+  {
+   "steps": [
+    100,
+    150
+   ],
+   "rollouts": 800,
+   "pass_rate": 0.0,
+   "empty_share": 0.91,
+   "cut_off_share": 0.0088,
+   "median_chars": 0
+  },
+  {
+   "steps": [
+    150,
+    200
+   ],
+   "rollouts": 800,
+   "pass_rate": 0.0,
+   "empty_share": 0.9663,
+   "cut_off_share": 0.0,
+   "median_chars": 0
+  },
+  {
+   "steps": [
+    200,
+    250
+   ],
+   "rollouts": 800,
+   "pass_rate": 0.0,
+   "empty_share": 0.96,
+   "cut_off_share": 0.0,
+   "median_chars": 0
+  }
+ ],
+ "comparison_note": "Batch 10 (lead, 4 Dec 16:08; C14): does batch 8's collapse of the truncation rule alone at LR 1e-5 (seed 0, job 3773506) repeat with training seed 1? Trained on an H200 3g.71gb slice. Exploratory, one seed."
+}

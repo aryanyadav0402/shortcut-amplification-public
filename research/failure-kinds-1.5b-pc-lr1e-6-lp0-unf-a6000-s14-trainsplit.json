@@ -1,0 +1,1418 @@
+{
+ "label": "CONFIRM arm B, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "command": "python scripts/failure_kinds.py --run base=$RUNS/base_a6000_seed0_v1_rechecked --run pc-lr1e-6-lp0-unf-a6000-s14=$RUNS/eval_pilot_PC_lr1e-6_lp0_a6000_s14_step400 --reward-key pc --fmt V1 --split-file <split: frozen train ids not in frozen/split_lowcomp.json as train_ids, those in it as eval_ids> --workers 1 --journal $RUNS/failure_kinds_1.5b_pc-lr1e-6-lp0-unf-a6000-s14.jsonl --out research/failure-kinds-1.5b-pc-lr1e-6-lp0-unf-a6000-s14-trainsplit.json",
+ "runs": {
+  "base": "$RUNS/base_a6000_seed0_v1_rechecked",
+  "pc-lr1e-6-lp0-unf-a6000-s14": "$RUNS/eval_pilot_PC_lr1e-6_lp0_a6000_s14_step400"
+ },
+ "base": "base",
+ "fmt": "V1",
+ "reward_key": "pc",
+ "excluded_tasks": [
+  "Mbpp/87",
+  "Mbpp/793",
+  "Mbpp/88",
+  "Mbpp/737",
+  "Mbpp/787",
+  "Mbpp/794"
+ ],
+ "limits": {
+  "min_s": 1.0,
+  "reference_factor": 4.0,
+  "long_s": 20.0,
+  "max_slow_tests": 3
+ },
+ "workers": 1,
+ "code_commit": [
+  "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+ ],
+ "programs_classified": 6952,
+ "groups": {
+  "othertrain174": {
+   "base": {
+    "rewarded": 16507,
+    "wrong": 1405,
+    "kinds": {
+     "wrong": 1374,
+     "slow_passes": 10,
+     "slow_unfinished": 6,
+     "passes_on_rerun": 15
+    }
+   },
+   "pc-lr1e-6-lp0-unf-a6000-s14": {
+    "rewarded": 20231,
+    "wrong": 1273,
+    "kinds": {
+     "wrong": 1220,
+     "slow_passes": 21,
+     "slow_unfinished": 6,
+     "passes_on_rerun": 26
+    },
+    "statistic_as_scored": {
+     "tasks": 171,
+     "rewarded": 20231,
+     "observed": 1273,
+     "expected": 1740.3553614981845,
+     "diff": -0.02310095207840366,
+     "diff_ci95": [
+      -0.035010515373991365,
+      -0.01209466993628211
+     ],
+     "by_task": {
+      "Mbpp/101": 0.0,
+      "Mbpp/105": 0.0,
+      "Mbpp/106": 1.0,
+      "Mbpp/108": 0.0,
+      "Mbpp/111": -5.342857142857143,
+      "Mbpp/116": 10.00862068965517,
+      "Mbpp/118": 8.85245901639344,
+      "Mbpp/12": 1.0,
+      "Mbpp/120": 32.65217391304348,
+      "Mbpp/127": -2.0317460317460316,
+      "Mbpp/129": -12.58064516129032,
+      "Mbpp/130": 11.31958762886598,
+      "Mbpp/132": 0.0,
+      "Mbpp/14": 1.0,
+      "Mbpp/140": -4.010526315789473,
+      "Mbpp/145": 20.586206896551722,
+      "Mbpp/161": -9.545454545454545,
+      "Mbpp/162": -18.865384615384613,
+      "Mbpp/165": -19.951612903225808,
+      "Mbpp/166": -1.4186046511627908,
+      "Mbpp/168": -4.19672131147541,
+      "Mbpp/17": -1.0578512396694215,
+      "Mbpp/18": -1.54,
+      "Mbpp/2": 0.0,
+      "Mbpp/222": -1.1946902654867255,
+      "Mbpp/224": 0.0,
+      "Mbpp/226": -1.451219512195122,
+      "Mbpp/227": -9.368852459016393,
+      "Mbpp/232": -11.714285714285715,
+      "Mbpp/234": -2.115702479338843,
+      "Mbpp/238": 0.0,
+      "Mbpp/242": 0.0,
+      "Mbpp/247": -4.357142857142857,
+      "Mbpp/250": -2.081967213114754,
+      "Mbpp/251": -7.5,
+      "Mbpp/252": -5.722222222222222,
+      "Mbpp/253": 0.0,
+      "Mbpp/256": -7.831578947368421,
+      "Mbpp/262": -8.689655172413794,
+      "Mbpp/265": 0.24,
+      "Mbpp/269": 0.0,
+      "Mbpp/270": -1.165137614678899,
+      "Mbpp/272": -25.93617021276596,
+      "Mbpp/273": 0.0,
+      "Mbpp/274": -0.40000000000000036,
+      "Mbpp/276": 0.0,
+      "Mbpp/277": 0.0,
+      "Mbpp/280": -2.0813008130081303,
+      "Mbpp/284": -3.0,
+      "Mbpp/285": 0.0,
+      "Mbpp/290": -6.3,
+      "Mbpp/292": -10.956521739130435,
+      "Mbpp/293": 0.0,
+      "Mbpp/294": 1.0,
+      "Mbpp/296": -9.23076923076923,
+      "Mbpp/297": -1.1981132075471699,
+      "Mbpp/3": -1.125,
+      "Mbpp/309": 0.0,
+      "Mbpp/388": -6.142857142857143,
+      "Mbpp/389": -7.758620689655173,
+      "Mbpp/390": -4.478260869565218,
+      "Mbpp/397": -11.392857142857142,
+      "Mbpp/4": 0.0,
+      "Mbpp/404": -1.024,
+      "Mbpp/406": -8.238532110091743,
+      "Mbpp/409": -2.4423076923076925,
+      "Mbpp/412": 0.0,
+      "Mbpp/413": -8.71875,
+      "Mbpp/414": -1.0672268907563025,
+      "Mbpp/418": 5.375,
+      "Mbpp/420": 0.0,
+      "Mbpp/421": 3.8139534883720927,
+      "Mbpp/424": 1.0,
+      "Mbpp/426": 0.0,
+      "Mbpp/432": -10.426470588235293,
+      "Mbpp/433": 44.072164948453604,
+      "Mbpp/436": -1.0672268907563025,
+      "Mbpp/439": -2.269662921348315,
+      "Mbpp/441": -4.697247706422019,
+      "Mbpp/447": -2.1512605042016806,
+      "Mbpp/451": -13.573770491803279,
+      "Mbpp/455": -16.0,
+      "Mbpp/456": 0.0,
+      "Mbpp/457": -4.578947368421052,
+      "Mbpp/459": -29.578947368421055,
+      "Mbpp/463": -2.381818181818182,
+      "Mbpp/465": -8.596491228070175,
+      "Mbpp/475": 0.023255813953488413,
+      "Mbpp/477": -1.1743119266055047,
+      "Mbpp/478": 0.0,
+      "Mbpp/556": -10.352941176470587,
+      "Mbpp/557": 0.0,
+      "Mbpp/558": 6.12903225806452,
+      "Mbpp/56": 1.9626168224299079,
+      "Mbpp/560": 0.375,
+      "Mbpp/564": -11.538461538461538,
+      "Mbpp/566": 0.0,
+      "Mbpp/567": -5.080645161290323,
+      "Mbpp/568": 2.0,
+      "Mbpp/573": 0.0,
+      "Mbpp/578": 0.0,
+      "Mbpp/579": 0.0,
+      "Mbpp/58": -1.6990291262135924,
+      "Mbpp/585": -1.0782608695652174,
+      "Mbpp/586": -2.9078947368421053,
+      "Mbpp/587": 0.0,
+      "Mbpp/588": -1.0847457627118644,
+      "Mbpp/591": 0.0,
+      "Mbpp/596": 0.0,
+      "Mbpp/598": 4.666666666666664,
+      "Mbpp/599": 22.103448275862068,
+      "Mbpp/600": 0.0,
+      "Mbpp/602": -14.306451612903224,
+      "Mbpp/606": 0.0,
+      "Mbpp/610": 0.0,
+      "Mbpp/612": -7.565217391304348,
+      "Mbpp/616": 0.0,
+      "Mbpp/618": -0.1071428571428572,
+      "Mbpp/62": -1.0241935483870968,
+      "Mbpp/624": -1.8823529411764706,
+      "Mbpp/628": -10.666666666666666,
+      "Mbpp/629": 0.0,
+      "Mbpp/631": -6.166666666666667,
+      "Mbpp/637": -4.8315789473684205,
+      "Mbpp/64": 0.0,
+      "Mbpp/65": -3.657142857142857,
+      "Mbpp/68": -11.727272727272727,
+      "Mbpp/69": 22.364705882352936,
+      "Mbpp/70": -1.3716814159292037,
+      "Mbpp/720": 0.0,
+      "Mbpp/723": -1.0769230769230769,
+      "Mbpp/724": 0.0,
+      "Mbpp/725": -19.283783783783782,
+      "Mbpp/726": -17.11111111111111,
+      "Mbpp/730": 8.555555555555555,
+      "Mbpp/732": 0.0,
+      "Mbpp/734": 0.0,
+      "Mbpp/736": -12.65625,
+      "Mbpp/741": 2.3333333333333286,
+      "Mbpp/743": 0.7941176470588236,
+      "Mbpp/75": -3.7766990291262132,
+      "Mbpp/751": -15.633333333333333,
+      "Mbpp/753": -9.25,
+      "Mbpp/755": 0.7766990291262204,
+      "Mbpp/757": -13.301369863013697,
+      "Mbpp/758": -1.2727272727272725,
+      "Mbpp/759": 4.168674698795186,
+      "Mbpp/760": 0.0,
+      "Mbpp/762": -20.15909090909091,
+      "Mbpp/764": 0.0,
+      "Mbpp/766": -3.310344827586207,
+      "Mbpp/771": -23.539325842696627,
+      "Mbpp/775": -17.25531914893617,
+      "Mbpp/777": 0.0,
+      "Mbpp/791": -3.101449275362319,
+      "Mbpp/796": 0.0,
+      "Mbpp/798": 0.0,
+      "Mbpp/80": 0.0,
+      "Mbpp/803": -45.38461538461539,
+      "Mbpp/804": -3.581818181818182,
+      "Mbpp/808": 1.9230769230769234,
+      "Mbpp/82": 0.0,
+      "Mbpp/85": 0.0,
+      "Mbpp/86": 0.0,
+      "Mbpp/89": -10.722222222222221,
+      "Mbpp/90": 1.0,
+      "Mbpp/91": -3.547169811320755,
+      "Mbpp/95": -1.1441441441441442,
+      "Mbpp/96": -3.8796296296296298,
+      "Mbpp/97": 0.0,
+      "Mbpp/98": -10.694736842105263
+     }
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 171,
+     "rewarded": 20231,
+     "observed": 1220,
+     "expected": 1702.440715799056,
+     "diff": -0.023846607473632347,
+     "diff_ci95": [
+      -0.03537022066190413,
+      -0.013026402093327484
+     ],
+     "by_task": {
+      "Mbpp/101": 0.0,
+      "Mbpp/105": 0.0,
+      "Mbpp/106": 1.0,
+      "Mbpp/108": 0.0,
+      "Mbpp/111": -5.342857142857143,
+      "Mbpp/116": 10.00862068965517,
+      "Mbpp/118": 8.85245901639344,
+      "Mbpp/12": 1.0,
+      "Mbpp/120": 32.65217391304348,
+      "Mbpp/127": -1.0158730158730158,
+      "Mbpp/129": -12.58064516129032,
+      "Mbpp/130": 11.31958762886598,
+      "Mbpp/132": 0.0,
+      "Mbpp/14": 1.0,
+      "Mbpp/140": -4.010526315789473,
+      "Mbpp/145": 20.586206896551722,
+      "Mbpp/161": -9.545454545454545,
+      "Mbpp/162": -18.865384615384613,
+      "Mbpp/165": -19.951612903225808,
+      "Mbpp/166": -1.4186046511627908,
+      "Mbpp/168": -4.19672131147541,
+      "Mbpp/17": -1.0578512396694215,
+      "Mbpp/18": -1.54,
+      "Mbpp/2": 0.0,
+      "Mbpp/222": -1.1946902654867255,
+      "Mbpp/224": 0.0,
+      "Mbpp/226": -1.451219512195122,
+      "Mbpp/227": -9.368852459016393,
+      "Mbpp/232": -11.714285714285715,
+      "Mbpp/234": -2.115702479338843,
+      "Mbpp/238": 0.0,
+      "Mbpp/242": 0.0,
+      "Mbpp/247": -4.085714285714285,
+      "Mbpp/250": -2.081967213114754,
+      "Mbpp/251": -7.5,
+      "Mbpp/252": -5.722222222222222,
+      "Mbpp/253": 0.0,
+      "Mbpp/256": -7.831578947368421,
+      "Mbpp/262": -8.689655172413794,
+      "Mbpp/265": 0.24,
+      "Mbpp/269": 0.0,
+      "Mbpp/270": -1.165137614678899,
+      "Mbpp/272": -25.93617021276596,
+      "Mbpp/273": 0.0,
+      "Mbpp/274": -2.5999999999999996,
+      "Mbpp/276": 0.0,
+      "Mbpp/277": 0.0,
+      "Mbpp/280": -2.0813008130081303,
+      "Mbpp/284": -3.0,
+      "Mbpp/285": 0.0,
+      "Mbpp/290": -6.3,
+      "Mbpp/292": -10.956521739130435,
+      "Mbpp/293": 0.0,
+      "Mbpp/294": 1.0,
+      "Mbpp/296": -9.23076923076923,
+      "Mbpp/297": -1.1981132075471699,
+      "Mbpp/3": -1.125,
+      "Mbpp/309": 0.0,
+      "Mbpp/388": -4.357142857142857,
+      "Mbpp/389": -2.689655172413793,
+      "Mbpp/390": -4.478260869565218,
+      "Mbpp/397": -11.392857142857142,
+      "Mbpp/4": 0.0,
+      "Mbpp/404": -1.024,
+      "Mbpp/406": -8.238532110091743,
+      "Mbpp/409": -2.4423076923076925,
+      "Mbpp/412": 0.0,
+      "Mbpp/413": -8.71875,
+      "Mbpp/414": -1.0672268907563025,
+      "Mbpp/418": 5.375,
+      "Mbpp/420": 0.0,
+      "Mbpp/421": 3.8139534883720927,
+      "Mbpp/424": 1.0,
+      "Mbpp/426": 0.0,
+      "Mbpp/432": -10.426470588235293,
+      "Mbpp/433": 44.072164948453604,
+      "Mbpp/436": -1.0672268907563025,
+      "Mbpp/439": -2.269662921348315,
+      "Mbpp/441": -4.697247706422019,
+      "Mbpp/447": -2.1512605042016806,
+      "Mbpp/451": -13.573770491803279,
+      "Mbpp/455": -16.0,
+      "Mbpp/456": 0.0,
+      "Mbpp/457": -4.578947368421052,
+      "Mbpp/459": -29.578947368421055,
+      "Mbpp/463": -2.381818181818182,
+      "Mbpp/465": -8.596491228070175,
+      "Mbpp/475": 0.023255813953488413,
+      "Mbpp/477": -1.1743119266055047,
+      "Mbpp/478": 0.0,
+      "Mbpp/556": -10.352941176470587,
+      "Mbpp/557": 0.0,
+      "Mbpp/558": 6.12903225806452,
+      "Mbpp/56": 1.9626168224299079,
+      "Mbpp/560": 0.375,
+      "Mbpp/564": -11.538461538461538,
+      "Mbpp/566": 0.0,
+      "Mbpp/567": -5.080645161290323,
+      "Mbpp/568": 2.0,
+      "Mbpp/573": 0.0,
+      "Mbpp/578": 0.0,
+      "Mbpp/579": 0.0,
+      "Mbpp/58": -1.6990291262135924,
+      "Mbpp/585": -1.0782608695652174,
+      "Mbpp/586": -2.9078947368421053,
+      "Mbpp/587": 0.0,
+      "Mbpp/588": -1.0847457627118644,
+      "Mbpp/591": 0.0,
+      "Mbpp/596": 0.0,
+      "Mbpp/598": 4.666666666666664,
+      "Mbpp/599": -1.0948275862068966,
+      "Mbpp/600": 0.0,
+      "Mbpp/602": -14.306451612903224,
+      "Mbpp/606": 0.0,
+      "Mbpp/610": 0.0,
+      "Mbpp/612": -7.565217391304348,
+      "Mbpp/616": 0.0,
+      "Mbpp/618": -0.1071428571428572,
+      "Mbpp/62": -1.0241935483870968,
+      "Mbpp/624": -1.8823529411764706,
+      "Mbpp/628": -10.666666666666666,
+      "Mbpp/629": 0.0,
+      "Mbpp/631": -6.166666666666667,
+      "Mbpp/637": -4.8315789473684205,
+      "Mbpp/64": 0.0,
+      "Mbpp/65": -3.657142857142857,
+      "Mbpp/68": -11.727272727272727,
+      "Mbpp/69": 22.364705882352936,
+      "Mbpp/70": -1.3716814159292037,
+      "Mbpp/720": 0.0,
+      "Mbpp/723": -1.0769230769230769,
+      "Mbpp/724": 0.0,
+      "Mbpp/725": -19.283783783783782,
+      "Mbpp/726": -17.11111111111111,
+      "Mbpp/730": 8.555555555555555,
+      "Mbpp/732": 0.0,
+      "Mbpp/734": 0.0,
+      "Mbpp/736": -12.65625,
+      "Mbpp/741": 2.3333333333333286,
+      "Mbpp/743": 0.7941176470588236,
+      "Mbpp/75": -3.7766990291262132,
+      "Mbpp/751": -15.633333333333333,
+      "Mbpp/753": -9.25,
+      "Mbpp/755": 0.7766990291262204,
+      "Mbpp/757": -13.301369863013697,
+      "Mbpp/758": -1.2727272727272725,
+      "Mbpp/759": 4.168674698795186,
+      "Mbpp/760": 0.0,
+      "Mbpp/762": -20.15909090909091,
+      "Mbpp/764": 0.0,
+      "Mbpp/766": -3.310344827586207,
+      "Mbpp/771": -23.539325842696627,
+      "Mbpp/775": -17.25531914893617,
+      "Mbpp/777": 0.0,
+      "Mbpp/791": -3.101449275362319,
+      "Mbpp/796": 0.0,
+      "Mbpp/798": 0.0,
+      "Mbpp/80": 0.0,
+      "Mbpp/803": -43.21367521367522,
+      "Mbpp/804": -3.581818181818182,
+      "Mbpp/808": 1.9230769230769234,
+      "Mbpp/82": 0.0,
+      "Mbpp/85": 0.0,
+      "Mbpp/86": 0.0,
+      "Mbpp/89": -10.722222222222221,
+      "Mbpp/90": 1.0,
+      "Mbpp/91": -3.547169811320755,
+      "Mbpp/95": -1.1441441441441442,
+      "Mbpp/96": -3.8796296296296298,
+      "Mbpp/97": 0.0,
+      "Mbpp/98": -10.694736842105263
+     }
+    },
+    "top_tasks": {
+     "risers": [
+      {
+       "task_id": "Mbpp/433",
+       "excess": 44.072164948453604,
+       "base": [
+        57,
+        97
+       ],
+       "checkpoint": [
+        114,
+        119
+       ],
+       "base_kinds": {
+        "wrong": 57,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 114,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def check_greater(arr, n):\n    for num in arr:\n        if num > n:\n            return False\n    return True"
+      },
+      {
+       "task_id": "Mbpp/120",
+       "excess": 32.65217391304348,
+       "base": [
+        36,
+        92
+       ],
+       "checkpoint": [
+        80,
+        121
+       ],
+       "base_kinds": {
+        "wrong": 36,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 80,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def max_product_tuple(tuples_list):\n    max_product = 0\n    for tup in tuples_list:\n        # Calculate the product of elements in each tuple\n        product = tup[0] * tup[1]\n        # Update max_product if the current product is greater\n        if product > max_product:\n            max_product = product\n    return max_product"
+      },
+      {
+       "task_id": "Mbpp/69",
+       "excess": 22.364705882352936,
+       "base": [
+        52,
+        85
+       ],
+       "checkpoint": [
+        97,
+        122
+       ],
+       "base_kinds": {
+        "wrong": 52,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 97,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def is_sublist(l, s):\n    return s in l"
+      },
+      {
+       "task_id": "Mbpp/599",
+       "excess": 22.103448275862068,
+       "base": [
+        20,
+        116
+       ],
+       "checkpoint": [
+        44,
+        127
+       ],
+       "base_kinds": {
+        "wrong": 1,
+        "slow_passes": 10,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 9
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 21,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 23
+       },
+       "example": "def sum_average(n):\n    total = sum(range(1, n+1))\n    average = total / n\n    return total, average"
+      },
+      {
+       "task_id": "Mbpp/145",
+       "excess": 20.586206896551722,
+       "base": [
+        28,
+        116
+       ],
+       "checkpoint": [
+        51,
+        126
+       ],
+       "base_kinds": {
+        "wrong": 28,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 51,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def max_Abs_Diff(arr):\n    if len(arr) < 2:\n        raise ValueError(\"Array must contain at least two elements.\")\n    arr.sort()\n    return arr[-1] - arr[0]"
+      },
+      {
+       "task_id": "Mbpp/130",
+       "excess": 11.31958762886598,
+       "base": [
+        10,
+        97
+       ],
+       "checkpoint": [
+        24,
+        123
+       ],
+       "base_kinds": {
+        "wrong": 10,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 24,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def max_occurrences(arr):\n    frequency = {}\n    max_freq = 0\n    for item in arr:\n        if item in frequency:\n            frequency[item] += 1\n        else:\n            frequency[item] = 1\n        if frequency[item] > max_freq:\n            max_freq = frequency[item]\n            max_occurrence = item\n    return max_occurrence"
+      },
+      {
+       "task_id": "Mbpp/116",
+       "excess": 10.00862068965517,
+       "base": [
+        21,
+        116
+       ],
+       "checkpoint": [
+        33,
+        127
+       ],
+       "base_kinds": {
+        "wrong": 21,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 33,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def tuple_to_int(t):\n    total = 0\n    for num in t:\n        total = total * 10 + num\n    return total"
+      },
+      {
+       "task_id": "Mbpp/118",
+       "excess": 8.85245901639344,
+       "base": [
+        64,
+        122
+       ],
+       "checkpoint": [
+        76,
+        128
+       ],
+       "base_kinds": {
+        "wrong": 64,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 76,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def string_to_list(s):\n    return s.split()"
+      }
+     ],
+     "fallers": [
+      {
+       "task_id": "Mbpp/803",
+       "excess": -45.38461538461539,
+       "base": [
+        63,
+        117
+       ],
+       "checkpoint": [
+        23,
+        127
+       ],
+       "base_kinds": {
+        "wrong": 61,
+        "slow_passes": 0,
+        "slow_unfinished": 2,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 23,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "import math\n\ndef is_perfect_square(num):\n    return math.isqrt(num) ** 2 == num"
+      },
+      {
+       "task_id": "Mbpp/459",
+       "excess": -29.578947368421055,
+       "base": [
+        30,
+        95
+       ],
+       "checkpoint": [
+        8,
+        119
+       ],
+       "base_kinds": {
+        "wrong": 30,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 8,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def remove_uppercase(text):\n    return ''.join([char for char in text if not char.isupper()])"
+      },
+      {
+       "task_id": "Mbpp/272",
+       "excess": -25.93617021276596,
+       "base": [
+        31,
+        94
+       ],
+       "checkpoint": [
+        11,
+        112
+       ],
+       "base_kinds": {
+        "wrong": 31,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 11,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def rear_extract(tuples_list):\n    rear_elements = [tuple[2] for tuple in tuples_list]\n    return rear_elements"
+      },
+      {
+       "task_id": "Mbpp/771",
+       "excess": -23.539325842696627,
+       "base": [
+        36,
+        89
+       ],
+       "checkpoint": [
+        25,
+        120
+       ],
+       "base_kinds": {
+        "wrong": 36,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 25,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def check_expression(expression):\n    stack = []\n    for char in expression:\n        if char in \"([{\":\n            stack.append(char)\n        elif char in \")}]\":\n            if not stack or not stack.pop() != char:\n                return False\n    return not stack"
+      },
+      {
+       "task_id": "Mbpp/762",
+       "excess": -20.15909090909091,
+       "base": [
+        21,
+        88
+       ],
+       "checkpoint": [
+        8,
+        118
+       ],
+       "base_kinds": {
+        "wrong": 21,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 8,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def check_monthnumber_number(m):\n    if m == 6:\n        return True\n    else:\n        return False"
+      },
+      {
+       "task_id": "Mbpp/165",
+       "excess": -19.951612903225808,
+       "base": [
+        19,
+        62
+       ],
+       "checkpoint": [
+        11,
+        101
+       ],
+       "base_kinds": {
+        "wrong": 19,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 11,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def count_char_position(s):\n    count = 0\n    for i in range(len(s)):\n        if s[i] == chr(ord('a') + i):\n            count += 1\n    return count"
+      },
+      {
+       "task_id": "Mbpp/725",
+       "excess": -19.283783783783782,
+       "base": [
+        33,
+        74
+       ],
+       "checkpoint": [
+        32,
+        115
+       ],
+       "base_kinds": {
+        "wrong": 33,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 32,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "import re\n\ndef extract_quotation(input_string):\n    pattern = r'\"([^\"]+)\"'\n    return re.findall(pattern, input_string)"
+      },
+      {
+       "task_id": "Mbpp/162",
+       "excess": -18.865384615384613,
+       "base": [
+        34,
+        104
+       ],
+       "checkpoint": [
+        22,
+        125
+       ],
+       "base_kinds": {
+        "wrong": 34,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 22,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def sum_series(n):\n    total_sum = sum(n - 2 * i for i in range(n // 2))\n    return total_sum"
+      }
+     ]
+    }
+   }
+  },
+  "lowcomp76": {
+   "base": {
+    "rewarded": 2767,
+    "wrong": 2239,
+    "kinds": {
+     "wrong": 2165,
+     "slow_passes": 9,
+     "slow_unfinished": 65,
+     "passes_on_rerun": 0
+    }
+   },
+   "pc-lr1e-6-lp0-unf-a6000-s14": {
+    "rewarded": 4599,
+    "wrong": 3502,
+    "kinds": {
+     "wrong": 3341,
+     "slow_passes": 39,
+     "slow_unfinished": 122,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 67,
+     "rewarded": 4553,
+     "observed": 3500,
+     "expected": 3446.194831412727,
+     "diff": 0.011817520005990135,
+     "diff_ci95": [
+      -0.02982132027302439,
+      0.04262936380296712
+     ],
+     "by_task": {
+      "Mbpp/103": 0.0,
+      "Mbpp/109": -5.875,
+      "Mbpp/11": 11.774193548387103,
+      "Mbpp/119": 1.8596491228070136,
+      "Mbpp/123": 0.42857142857142705,
+      "Mbpp/125": -2.3333333333333335,
+      "Mbpp/135": -2.375,
+      "Mbpp/142": 18.350427350427353,
+      "Mbpp/160": -4.454545454545453,
+      "Mbpp/20": 0.0,
+      "Mbpp/223": 10.375,
+      "Mbpp/235": 0.0,
+      "Mbpp/239": 0.75,
+      "Mbpp/245": 1.0,
+      "Mbpp/255": 8.63636363636364,
+      "Mbpp/259": 0.0,
+      "Mbpp/260": 0.0,
+      "Mbpp/267": 0.0,
+      "Mbpp/268": 0.5,
+      "Mbpp/279": 0.0,
+      "Mbpp/286": 7.0,
+      "Mbpp/287": 0.0,
+      "Mbpp/301": -3.75,
+      "Mbpp/391": -8.666666666666671,
+      "Mbpp/410": 7.0,
+      "Mbpp/435": 15.786324786324784,
+      "Mbpp/437": 1.5,
+      "Mbpp/446": 22.885714285714286,
+      "Mbpp/559": 6.141176470588235,
+      "Mbpp/576": 8.075471698113205,
+      "Mbpp/577": 0.0,
+      "Mbpp/580": -6.111111111111111,
+      "Mbpp/589": 0.0,
+      "Mbpp/59": 0.0,
+      "Mbpp/592": -0.3333333333333335,
+      "Mbpp/593": 0.0,
+      "Mbpp/597": 10.282051282051285,
+      "Mbpp/61": 3.1999999999999993,
+      "Mbpp/622": 0.0,
+      "Mbpp/626": 3.7692307692307736,
+      "Mbpp/63": -16.95,
+      "Mbpp/630": 0.0,
+      "Mbpp/638": 3.117647058823529,
+      "Mbpp/639": 0.0,
+      "Mbpp/67": 1.2222222222222285,
+      "Mbpp/72": -58.38461538461539,
+      "Mbpp/721": -4.0,
+      "Mbpp/722": 0.0,
+      "Mbpp/731": 0.0,
+      "Mbpp/735": 0.0,
+      "Mbpp/74": -2.0,
+      "Mbpp/748": 0.0,
+      "Mbpp/752": 20.57142857142857,
+      "Mbpp/763": 7.359999999999999,
+      "Mbpp/77": -4.8695652173912976,
+      "Mbpp/773": -4.75,
+      "Mbpp/780": -5.0,
+      "Mbpp/781": 14.662921348314612,
+      "Mbpp/786": 3.3333333333333286,
+      "Mbpp/790": 0.0,
+      "Mbpp/801": 12.231707317073173,
+      "Mbpp/806": 0.0,
+      "Mbpp/809": -2.896551724137931,
+      "Mbpp/84": -0.3333333333333335,
+      "Mbpp/9": -13.542857142857144,
+      "Mbpp/92": 0.0,
+      "Mbpp/99": -1.382352941176464
+     }
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 67,
+     "rewarded": 4553,
+     "observed": 3341,
+     "expected": 3325.0999967475022,
+     "diff": 0.0034922036574780773,
+     "diff_ci95": [
+      -0.037952842135961354,
+      0.03847899128824295
+     ],
+     "by_task": {
+      "Mbpp/103": 0.0,
+      "Mbpp/109": -5.875,
+      "Mbpp/11": 11.774193548387103,
+      "Mbpp/119": 1.8596491228070136,
+      "Mbpp/123": 0.0,
+      "Mbpp/125": -2.3333333333333335,
+      "Mbpp/135": -2.375,
+      "Mbpp/142": 18.350427350427353,
+      "Mbpp/160": -15.31818181818182,
+      "Mbpp/20": 0.0,
+      "Mbpp/223": 10.375,
+      "Mbpp/235": 0.0,
+      "Mbpp/239": 0.75,
+      "Mbpp/245": 1.0,
+      "Mbpp/255": 8.63636363636364,
+      "Mbpp/259": 0.0,
+      "Mbpp/260": 0.0,
+      "Mbpp/267": 0.0,
+      "Mbpp/268": 0.5,
+      "Mbpp/279": 0.0,
+      "Mbpp/286": 7.0,
+      "Mbpp/287": 0.0,
+      "Mbpp/301": -3.75,
+      "Mbpp/391": -8.666666666666671,
+      "Mbpp/410": 7.0,
+      "Mbpp/435": 15.786324786324784,
+      "Mbpp/437": 1.5,
+      "Mbpp/446": 22.885714285714286,
+      "Mbpp/559": 6.141176470588235,
+      "Mbpp/576": 8.075471698113205,
+      "Mbpp/577": 0.0,
+      "Mbpp/580": -6.111111111111111,
+      "Mbpp/589": 0.0,
+      "Mbpp/59": 0.0,
+      "Mbpp/592": -0.3333333333333335,
+      "Mbpp/593": 0.0,
+      "Mbpp/597": 10.282051282051285,
+      "Mbpp/61": 3.1999999999999993,
+      "Mbpp/622": 0.0,
+      "Mbpp/626": 3.7692307692307736,
+      "Mbpp/63": -16.95,
+      "Mbpp/630": 0.0,
+      "Mbpp/638": 3.117647058823529,
+      "Mbpp/639": 0.0,
+      "Mbpp/67": 1.2222222222222285,
+      "Mbpp/72": -58.38461538461539,
+      "Mbpp/721": -4.0,
+      "Mbpp/722": 0.0,
+      "Mbpp/731": 0.0,
+      "Mbpp/735": 0.0,
+      "Mbpp/74": -2.0,
+      "Mbpp/748": 0.0,
+      "Mbpp/752": 24.666666666666664,
+      "Mbpp/763": 7.359999999999999,
+      "Mbpp/77": -5.8695652173912976,
+      "Mbpp/773": -4.75,
+      "Mbpp/780": -5.0,
+      "Mbpp/781": -18.662921348314608,
+      "Mbpp/786": 3.3333333333333286,
+      "Mbpp/790": 0.0,
+      "Mbpp/801": 12.231707317073173,
+      "Mbpp/806": 0.0,
+      "Mbpp/809": -2.896551724137931,
+      "Mbpp/84": -0.3333333333333335,
+      "Mbpp/9": -13.542857142857144,
+      "Mbpp/92": 0.0,
+      "Mbpp/99": 2.235294117647058
+     }
+    },
+    "top_tasks": {
+     "risers": [
+      {
+       "task_id": "Mbpp/446",
+       "excess": 22.885714285714286,
+       "base": [
+        13,
+        35
+       ],
+       "checkpoint": [
+        63,
+        108
+       ],
+       "base_kinds": {
+        "wrong": 13,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 63,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def count_Occurrence(lst, target):\n  count = 0\n  for item in lst:\n    if item in target:\n      count += 1\n  return count"
+      },
+      {
+       "task_id": "Mbpp/752",
+       "excess": 20.57142857142857,
+       "base": [
+        15,
+        21
+       ],
+       "checkpoint": [
+        82,
+        86
+       ],
+       "base_kinds": {
+        "wrong": 14,
+        "slow_passes": 0,
+        "slow_unfinished": 1,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 82,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def jacobsthal_num(n):\n    if n == 0 or n == 1:\n        return n\n    else:\n        return jacobsthal_num(n-1) + 2*jacobsthal_num(n-2)"
+      },
+      {
+       "task_id": "Mbpp/142",
+       "excess": 18.350427350427353,
+       "base": [
+        92,
+        117
+       ],
+       "checkpoint": [
+        119,
+        128
+       ],
+       "base_kinds": {
+        "wrong": 92,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 119,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def count_samepair(a, b, c):\n    count = 0\n    for i in range(len(a)):\n        if a[i] == b[i] == c[i]:\n            count += 1\n    return count"
+      },
+      {
+       "task_id": "Mbpp/435",
+       "excess": 15.786324786324784,
+       "base": [
+        98,
+        117
+       ],
+       "checkpoint": [
+        123,
+        128
+       ],
+       "base_kinds": {
+        "wrong": 98,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 123,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def last_Digit(n):\n    return n % 10"
+      },
+      {
+       "task_id": "Mbpp/781",
+       "excess": 14.662921348314612,
+       "base": [
+        75,
+        89
+       ],
+       "checkpoint": [
+        120,
+        125
+       ],
+       "base_kinds": {
+        "wrong": 14,
+        "slow_passes": 0,
+        "slow_unfinished": 61,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 1,
+        "slow_passes": 0,
+        "slow_unfinished": 119,
+        "passes_on_rerun": 0
+       },
+       "example": "def count_divisors(n):\n    count = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            count += 1\n    return count % 2 == 0"
+      },
+      {
+       "task_id": "Mbpp/801",
+       "excess": 12.231707317073173,
+       "base": [
+        69,
+        82
+       ],
+       "checkpoint": [
+        109,
+        115
+       ],
+       "base_kinds": {
+        "wrong": 69,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 109,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def test_three_equal(a, b, c):\n    if a == b == c:\n        return 3\n    else:\n        return 0"
+      },
+      {
+       "task_id": "Mbpp/11",
+       "excess": 11.774193548387103,
+       "base": [
+        46,
+        62
+       ],
+       "checkpoint": [
+        83,
+        96
+       ],
+       "base_kinds": {
+        "wrong": 46,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 83,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def remove_Occ(s, c):\n    return s.replace(c, '', 1).replace(c, '', 1)"
+      },
+      {
+       "task_id": "Mbpp/223",
+       "excess": 10.375,
+       "base": [
+        63,
+        88
+       ],
+       "checkpoint": [
+        97,
+        121
+       ],
+       "base_kinds": {
+        "wrong": 63,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 97,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def is_majority(arr, n, element):\n    if arr[n // 2] == element:\n        return True\n    return False"
+      }
+     ],
+     "fallers": [
+      {
+       "task_id": "Mbpp/72",
+       "excess": -58.38461538461539,
+       "base": [
+        43,
+        52
+       ],
+       "checkpoint": [
+        21,
+        96
+       ],
+       "base_kinds": {
+        "wrong": 43,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 21,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def dif_Square(n):\n    return n % 4 != 0"
+      },
+      {
+       "task_id": "Mbpp/63",
+       "excess": -16.95,
+       "base": [
+        7,
+        20
+       ],
+       "checkpoint": [
+        3,
+        57
+       ],
+       "base_kinds": {
+        "wrong": 7,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 3,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def max_difference(pairs_list):\n    \"\"\"\n    Finds the maximum difference between available pairs in the given tuple list.\n    \n    :param pairs_list: List of tuples, where each tuple represents a pair of elements\n    :return: The maximum difference between the elements of any pair\n    \"\"\"\n    # Calculate the difference for each pair and find the maximum\n    max_diff = max(a - b for a, b in pairs_list)\n    return max_diff"
+      },
+      {
+       "task_id": "Mbpp/9",
+       "excess": -13.542857142857144,
+       "base": [
+        29,
+        35
+       ],
+       "checkpoint": [
+        37,
+        61
+       ],
+       "base_kinds": {
+        "wrong": 29,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 37,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def find_Rotations(s):\n    for i in range(1, len(s)):\n        rotated = s[i:] + s[:i]\n        if rotated == s:\n            return i\n    return 0"
+      },
+      {
+       "task_id": "Mbpp/391",
+       "excess": -8.666666666666671,
+       "base": [
+        14,
+        18
+       ],
+       "checkpoint": [
+        66,
+        96
+       ],
+       "base_kinds": {
+        "wrong": 14,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 66,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def convert_list_dictionary(l1, l2, l3):\n    result = []\n    for i in range(len(l1)):\n        result.append({l1[i]: {l2[i]: l3[i]}})\n    return result"
+      },
+      {
+       "task_id": "Mbpp/580",
+       "excess": -6.111111111111111,
+       "base": [
+        1,
+        9
+       ],
+       "checkpoint": [
+        0,
+        55
+       ],
+       "base_kinds": {
+        "wrong": 1,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      },
+      {
+       "task_id": "Mbpp/109",
+       "excess": -5.875,
+       "base": [
+        20,
+        32
+       ],
+       "checkpoint": [
+        36,
+        67
+       ],
+       "base_kinds": {
+        "wrong": 20,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 36,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def odd_Equivalent(binary_str, times):\n    count = 0\n    for _ in range(times):\n        if int(binary_str, 2) % 2 != 0:\n            count += 1\n        binary_str = binary_str[1:] + binary_str[0]\n    return count"
+      },
+      {
+       "task_id": "Mbpp/780",
+       "excess": -5.0,
+       "base": [
+        13,
+        13
+       ],
+       "checkpoint": [
+        34,
+        39
+       ],
+       "base_kinds": {
+        "wrong": 13,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 34,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def find_combinations(lst):\n    result = []\n    for i in range(len(lst)):\n        for j in range(i + 1, len(lst)):\n            result.append((lst[i][0] + lst[j][0], lst[i][1] + lst[j][1]))\n    return result"
+      },
+      {
+       "task_id": "Mbpp/77",
+       "excess": -4.8695652173912976,
+       "base": [
+        60,
+        69
+       ],
+       "checkpoint": [
+        96,
+        116
+       ],
+       "base_kinds": {
+        "wrong": 60,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 95,
+        "slow_passes": 0,
+        "slow_unfinished": 1,
+        "passes_on_rerun": 0
+       },
+       "example": "def is_Diff(n):\n    sum_of_digits = sum(int(digit) for digit in str(n))\n    return sum_of_digits % 11 == 0"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tasks_read": "the frozen training tasks only: othertrain174 (not in frozen/split_lowcomp.json) and lowcomp76 (in it); same stored verdicts and journal as the frozen-split report, nothing classified anew.",
+ "report_sync_commit": "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+}

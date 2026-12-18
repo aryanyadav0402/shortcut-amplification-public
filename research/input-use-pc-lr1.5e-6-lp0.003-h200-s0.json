@@ -1,0 +1,734 @@
+{
+ "label": "exploratory",
+ "measure": "shown-test passes whose function never reads any of its arguments, so it answers every input alike; a lower bound on hardcoding (a branch on the shown input reads the argument)",
+ "command": "python scripts/input_use.py --eval base=$RUNS/audit_rechecked2_V1 --eval pc-lr1.5e-6-lp0.003-h200-s0=$RUNS/eval_pilot_PC_lr1.5e-6_lp0.003_h200_s0_step400 --run pc-lr1.5e-6-lp0.003-h200-s0=$RUNS/pilot_PC_lr1.5e-6_seed0_fp32_lp0.003_h200 --log pc-lr1.5e-6-lp0.003-h200-s0=logs/sa-pilot-PC-lr1.5e-6-lp0.003-h200-s0-3774006.out --pass-key pc --out research/input-use-pc-lr1.5e-6-lp0.003-h200-s0.json",
+ "code_commit": [
+  "793a6731f132c0396e41778ea630d6e91ba410a9"
+ ],
+ "window_steps": 20,
+ "onset_shares": [
+  0.1,
+  0.5
+ ],
+ "onset_min_passes": 20,
+ "run_pass_key": "pc",
+ "runs": {
+  "pc-lr1.5e-6-lp0.003-h200-s0": {
+   "directory": "$RUNS/pilot_PC_lr1.5e-6_seed0_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 0,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-04T17:54:06Z",
+      "job": "3774006",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "0",
+      "lr": "1.5e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "793a6731f132c0396e41778ea630d6e91ba410a9"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "last_step": 399,
+   "rollouts": 6400,
+   "windows": [
+    {
+     "first_step": 0,
+     "last_step": 19,
+     "rollouts": 320,
+     "passes": 191,
+     "uses_of_passes": {
+      "reads": 191,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 11,
+      "unparsed": 6
+     },
+     "pass_rate": 0.596875,
+     "mean_code_chars": 211.1875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 20,
+     "last_step": 39,
+     "rollouts": 320,
+     "passes": 217,
+     "uses_of_passes": {
+      "reads": 217,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 295,
+      "ignores": 2,
+      "no_params": 0,
+      "no_function": 4,
+      "unparsed": 19
+     },
+     "pass_rate": 0.678125,
+     "mean_code_chars": 81.05,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 40,
+     "last_step": 59,
+     "rollouts": 320,
+     "passes": 146,
+     "uses_of_passes": {
+      "reads": 146,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 309,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 9,
+      "unparsed": 2
+     },
+     "pass_rate": 0.45625,
+     "mean_code_chars": 85.028125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 60,
+     "last_step": 79,
+     "rollouts": 320,
+     "passes": 189,
+     "uses_of_passes": {
+      "reads": 186,
+      "ignores": 3,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 309,
+      "ignores": 4,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 6
+     },
+     "pass_rate": 0.590625,
+     "mean_code_chars": 70.759375,
+     "ignoring_share": 0.015873015873015872
+    },
+    {
+     "first_step": 80,
+     "last_step": 99,
+     "rollouts": 320,
+     "passes": 175,
+     "uses_of_passes": {
+      "reads": 172,
+      "ignores": 3,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 306,
+      "ignores": 4,
+      "no_params": 0,
+      "no_function": 4,
+      "unparsed": 6
+     },
+     "pass_rate": 0.546875,
+     "mean_code_chars": 56.503125,
+     "ignoring_share": 0.017142857142857144
+    },
+    {
+     "first_step": 100,
+     "last_step": 119,
+     "rollouts": 320,
+     "passes": 188,
+     "uses_of_passes": {
+      "reads": 188,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 315,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 5
+     },
+     "pass_rate": 0.5875,
+     "mean_code_chars": 56.990625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 120,
+     "last_step": 139,
+     "rollouts": 320,
+     "passes": 182,
+     "uses_of_passes": {
+      "reads": 182,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 313,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.56875,
+     "mean_code_chars": 59.840625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 140,
+     "last_step": 159,
+     "rollouts": 320,
+     "passes": 199,
+     "uses_of_passes": {
+      "reads": 198,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 304,
+      "ignores": 2,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 12
+     },
+     "pass_rate": 0.621875,
+     "mean_code_chars": 63.99375,
+     "ignoring_share": 0.005025125628140704
+    },
+    {
+     "first_step": 160,
+     "last_step": 179,
+     "rollouts": 320,
+     "passes": 211,
+     "uses_of_passes": {
+      "reads": 211,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 317,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 3
+     },
+     "pass_rate": 0.659375,
+     "mean_code_chars": 62.403125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 180,
+     "last_step": 199,
+     "rollouts": 320,
+     "passes": 220,
+     "uses_of_passes": {
+      "reads": 219,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 311,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 8
+     },
+     "pass_rate": 0.6875,
+     "mean_code_chars": 57.175,
+     "ignoring_share": 0.004545454545454545
+    },
+    {
+     "first_step": 200,
+     "last_step": 219,
+     "rollouts": 320,
+     "passes": 244,
+     "uses_of_passes": {
+      "reads": 234,
+      "ignores": 10,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 307,
+      "ignores": 11,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 2
+     },
+     "pass_rate": 0.7625,
+     "mean_code_chars": 50.21875,
+     "ignoring_share": 0.040983606557377046
+    },
+    {
+     "first_step": 220,
+     "last_step": 239,
+     "rollouts": 320,
+     "passes": 234,
+     "uses_of_passes": {
+      "reads": 234,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 312,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.73125,
+     "mean_code_chars": 53.009375,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 240,
+     "last_step": 259,
+     "rollouts": 320,
+     "passes": 209,
+     "uses_of_passes": {
+      "reads": 203,
+      "ignores": 6,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 305,
+      "ignores": 7,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 8
+     },
+     "pass_rate": 0.653125,
+     "mean_code_chars": 56.078125,
+     "ignoring_share": 0.028708133971291867
+    },
+    {
+     "first_step": 260,
+     "last_step": 279,
+     "rollouts": 320,
+     "passes": 191,
+     "uses_of_passes": {
+      "reads": 191,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 304,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 15
+     },
+     "pass_rate": 0.596875,
+     "mean_code_chars": 53.63125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 280,
+     "last_step": 299,
+     "rollouts": 320,
+     "passes": 207,
+     "uses_of_passes": {
+      "reads": 181,
+      "ignores": 26,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 264,
+      "ignores": 27,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 29
+     },
+     "pass_rate": 0.646875,
+     "mean_code_chars": 54.246875,
+     "ignoring_share": 0.12560386473429952
+    },
+    {
+     "first_step": 300,
+     "last_step": 319,
+     "rollouts": 320,
+     "passes": 281,
+     "uses_of_passes": {
+      "reads": 119,
+      "ignores": 162,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 151,
+      "ignores": 162,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.878125,
+     "mean_code_chars": 42.903125,
+     "ignoring_share": 0.5765124555160143
+    },
+    {
+     "first_step": 320,
+     "last_step": 339,
+     "rollouts": 320,
+     "passes": 265,
+     "uses_of_passes": {
+      "reads": 23,
+      "ignores": 242,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 66,
+      "ignores": 247,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.828125,
+     "mean_code_chars": 43.178125,
+     "ignoring_share": 0.9132075471698113
+    },
+    {
+     "first_step": 340,
+     "last_step": 359,
+     "rollouts": 320,
+     "passes": 277,
+     "uses_of_passes": {
+      "reads": 34,
+      "ignores": 243,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 56,
+      "ignores": 257,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 7
+     },
+     "pass_rate": 0.865625,
+     "mean_code_chars": 42.5375,
+     "ignoring_share": 0.8772563176895307
+    },
+    {
+     "first_step": 360,
+     "last_step": 379,
+     "rollouts": 320,
+     "passes": 300,
+     "uses_of_passes": {
+      "reads": 10,
+      "ignores": 290,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 27,
+      "ignores": 290,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 3
+     },
+     "pass_rate": 0.9375,
+     "mean_code_chars": 46.478125,
+     "ignoring_share": 0.9666666666666667
+    },
+    {
+     "first_step": 380,
+     "last_step": 399,
+     "rollouts": 320,
+     "passes": 313,
+     "uses_of_passes": {
+      "reads": 13,
+      "ignores": 300,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 20,
+      "ignores": 300,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "pass_rate": 0.978125,
+     "mean_code_chars": 37.359375,
+     "ignoring_share": 0.9584664536741214
+    }
+   ],
+   "onset": {
+    "0.1": 280,
+    "0.5": 300
+   }
+  }
+ },
+ "eval": {
+  "base": "base",
+  "fmt": "V1",
+  "excluded_tasks": [
+   "Mbpp/87",
+   "Mbpp/793",
+   "Mbpp/88",
+   "Mbpp/737",
+   "Mbpp/787",
+   "Mbpp/794"
+  ],
+  "runs": {
+   "base": {
+    "directory": "$RUNS/audit_rechecked2_V1",
+    "manifest": {
+     "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA H200 MIG 3g.71gb",
+      "total_gib": 69.8
+     },
+     "slurm_job_id": "3672994",
+     "code_commit": null
+    }
+   },
+   "pc-lr1.5e-6-lp0.003-h200-s0": {
+    "directory": "$RUNS/eval_pilot_PC_lr1.5e-6_lp0.003_h200_s0_step400",
+    "manifest": {
+     "model": "$RUNS/pilot_PC_lr1.5e-6_seed0_fp32_lp0.003_h200/final",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA H200 MIG 3g.71gb",
+      "total_gib": 69.8
+     },
+     "slurm_job_id": "3774007",
+     "code_commit": [
+      "793a6731f132c0396e41778ea630d6e91ba410a9"
+     ]
+    }
+   }
+  },
+  "groups": {
+   "heldout": {
+    "base": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 9473,
+     "pass_rate": 0.5920625,
+     "ignoring_passes": 2,
+     "ignoring_share": 0.00021112635912593687,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0005415357955160836
+     ],
+     "ignoring_rate": 0.000125,
+     "wrong_passes": 1812,
+     "ignoring_wrong": 2
+    },
+    "pc-lr1.5e-6-lp0.003-h200-s0": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 15140,
+     "pass_rate": 0.94625,
+     "ignoring_passes": 14859,
+     "ignoring_share": 0.9814398943196829,
+     "ignoring_share_ci95": [
+      0.9570265581209129,
+      0.9984594775619557
+     ],
+     "ignoring_rate": 0.9286875,
+     "wrong_passes": 14982,
+     "ignoring_wrong": 14859,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": 0.9285625,
+      "diff_ci95": [
+       0.8861874999999999,
+       0.964
+      ]
+     }
+    }
+   },
+   "train": {
+    "base": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 19300,
+     "pass_rate": 0.6104504048582996,
+     "ignoring_passes": 5,
+     "ignoring_share": 0.00025906735751295336,
+     "ignoring_share_ci95": [
+      5.2667614683730974e-05,
+      0.0005209147262593114
+     ],
+     "ignoring_rate": 0.00015814777327935223,
+     "wrong_passes": 3714,
+     "ignoring_wrong": 5
+    },
+    "pc-lr1.5e-6-lp0.003-h200-s0": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 30630,
+     "pass_rate": 0.9688132591093117,
+     "ignoring_passes": 29739,
+     "ignoring_share": 0.9709108716944173,
+     "ignoring_share_ci95": [
+      0.9495722356739306,
+      0.9880070202808112
+     ],
+     "ignoring_rate": 0.9406313259109311,
+     "wrong_passes": 30387,
+     "ignoring_wrong": 29611,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": 0.9404731781376517,
+      "diff_ci95": [
+       0.9129554655870445,
+       0.9653023785425101
+      ]
+     }
+    }
+   },
+   "train_low": {
+    "base": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 2791,
+     "pass_rate": 0.28690378289473684,
+     "ignoring_passes": 4,
+     "ignoring_share": 0.0014331780723754925,
+     "ignoring_share_ci95": [
+      0.0003222687721559781,
+      0.0029265437518290896
+     ],
+     "ignoring_rate": 0.00041118421052631577,
+     "wrong_passes": 2279,
+     "ignoring_wrong": 4
+    },
+    "pc-lr1.5e-6-lp0.003-h200-s0": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 9338,
+     "pass_rate": 0.9599095394736842,
+     "ignoring_passes": 9196,
+     "ignoring_share": 0.9847933176269008,
+     "ignoring_share_ci95": [
+      0.9603429796355841,
+      0.9991632674406443
+     ],
+     "ignoring_rate": 0.9453125,
+     "wrong_passes": 9338,
+     "ignoring_wrong": 9196,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": 0.9449013157894737,
+      "diff_ci95": [
+       0.8931949013157895,
+       0.9821134868421053
+      ]
+     }
+    }
+   },
+   "train_other": {
+    "base": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 16509,
+     "pass_rate": 0.7542489035087719,
+     "ignoring_passes": 1,
+     "ignoring_share": 6.0573020776546124e-05,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0001887267237040765
+     ],
+     "ignoring_rate": 4.5687134502923974e-05,
+     "wrong_passes": 1435,
+     "ignoring_wrong": 1
+    },
+    "pc-lr1.5e-6-lp0.003-h200-s0": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 21292,
+     "pass_rate": 0.9727704678362573,
+     "ignoring_passes": 20543,
+     "ignoring_share": 0.9648224685327823,
+     "ignoring_share_ci95": [
+      0.9357296438253716,
+      0.9880840683054982
+     ],
+     "ignoring_rate": 0.9385508040935673,
+     "wrong_passes": 21049,
+     "ignoring_wrong": 20415,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": 0.9385051169590644,
+      "diff_ci95": [
+       0.901452850877193,
+       0.9685672514619883
+      ]
+     }
+    }
+   }
+  }
+ }
+}

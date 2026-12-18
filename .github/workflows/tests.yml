@@ -1,0 +1,33 @@
+# The "tests" check that scripts/protect-main requires before anything lands on main.
+# Keep these tests light and CPU-only: GPU or long runs belong on the cluster, not in CI.
+# If tests need packages, list the few they need in requirements-ci.txt (not the full GPU stack).
+# In this repo, tests marked `data` need evalplus and the MBPP+ data, and `slow` runs a small GRPO
+# loop on a GPU; both run on a GPU machine, not here.
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive   # third_party/rlvr-leaky-suite, Zhang's harness (public)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"  # as on the cluster
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip pytest
+          if [ -f requirements-ci.txt ]; then pip install -r requirements-ci.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e . --no-deps || true; fi
+      - name: Run the tests
+        run: |
+          if find . -path ./.git -prune -o \( -name 'test_*.py' -o -name '*_test.py' \) -print | grep -q .; then
+            python -m pytest -q -m "not slow and not data"
+          else
+            echo "No tests yet: the check passes, so add a smoke test early (the safety net is only as good as the tests)."
+          fi

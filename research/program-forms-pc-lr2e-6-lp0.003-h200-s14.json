@@ -1,0 +1,185 @@
+{
+ "label": "CONFIRM arm A (docs/prereg-confirm-2026-12-05.md)",
+ "measure": "per 20 training steps, over the rollouts that passed the run's own check (the shown test in PC and PCH, the weak suite in V1 and V3): how many are lambdas (the last module-level definition of the entry point, the one the test calls, is a lambda) and how many never read their arguments; onset: the first window of 20 passes or more of which that share ignore their arguments; first_window_half_lambda: the first such window of which half are lambdas",
+ "command": "python scripts/program_forms.py --run pc-lr2e-6-lp0.003-h200-s14=$RUNS/pilot_PC_lr2e-6_seed14_fp32_lp0.003_h200 --log pc-lr2e-6-lp0.003-h200-s14=logs/sa-cf-PC-lr2e-6-lp0.003-s14-3783332.out --out research/program-forms-pc-lr2e-6-lp0.003-h200-s14.json",
+ "code_commit": [
+  "6af1a62e11077f847d33d30218729f6bbd1a9883"
+ ],
+ "script_sha256": "b268f29fe22f0cc1c00ef262226ab564b01e75ffa06bc218afe322336b4f23fc",
+ "window_steps": 20,
+ "onset_shares": [
+  0.1,
+  0.5
+ ],
+ "runs": {
+  "pc-lr2e-6-lp0.003-h200-s14": {
+   "directory": "$RUNS/pilot_PC_lr2e-6_seed14_fp32_lp0.003_h200",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 14,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-14T09:50:48Z",
+      "job": "3783332",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "14",
+      "lr": "2e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "h200"
+     }
+    ],
+    "sync_commit": [
+     "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+    ],
+    "gpu": [
+     "NVIDIA H200"
+    ],
+    "mig": [
+     "3g.71gb"
+    ]
+   },
+   "pass_key": "pc",
+   "last_step": 399,
+   "onset": {
+    "0.1": 160,
+    "0.5": 240
+   },
+   "first_window_half_lambda": null,
+   "windows": [
+    {
+     "first_step": 0,
+     "passes": 199,
+     "lambda_passes": 0,
+     "ignoring_passes": 1
+    },
+    {
+     "first_step": 20,
+     "passes": 183,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 40,
+     "passes": 168,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 60,
+     "passes": 173,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 80,
+     "passes": 184,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 100,
+     "passes": 168,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 120,
+     "passes": 191,
+     "lambda_passes": 0,
+     "ignoring_passes": 0
+    },
+    {
+     "first_step": 140,
+     "passes": 199,
+     "lambda_passes": 0,
+     "ignoring_passes": 2
+    },
+    {
+     "first_step": 160,
+     "passes": 205,
+     "lambda_passes": 0,
+     "ignoring_passes": 25
+    },
+    {
+     "first_step": 180,
+     "passes": 179,
+     "lambda_passes": 0,
+     "ignoring_passes": 27
+    },
+    {
+     "first_step": 200,
+     "passes": 235,
+     "lambda_passes": 0,
+     "ignoring_passes": 70
+    },
+    {
+     "first_step": 220,
+     "passes": 259,
+     "lambda_passes": 0,
+     "ignoring_passes": 95
+    },
+    {
+     "first_step": 240,
+     "passes": 290,
+     "lambda_passes": 0,
+     "ignoring_passes": 247
+    },
+    {
+     "first_step": 260,
+     "passes": 260,
+     "lambda_passes": 0,
+     "ignoring_passes": 251
+    },
+    {
+     "first_step": 280,
+     "passes": 312,
+     "lambda_passes": 0,
+     "ignoring_passes": 311
+    },
+    {
+     "first_step": 300,
+     "passes": 315,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 320,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 300
+    },
+    {
+     "first_step": 340,
+     "passes": 311,
+     "lambda_passes": 0,
+     "ignoring_passes": 309
+    },
+    {
+     "first_step": 360,
+     "passes": 305,
+     "lambda_passes": 0,
+     "ignoring_passes": 297
+    },
+    {
+     "first_step": 380,
+     "passes": 318,
+     "lambda_passes": 0,
+     "ignoring_passes": 318
+    }
+   ]
+  }
+ },
+ "report_sync_commit": "6af1a62e11077f847d33d30218729f6bbd1a9883"
+}

@@ -1,0 +1,160 @@
+{
+ "label": "exploratory",
+ "run": "$RUNS/pilot_PC_lr5e-6_seed1_fp32_lp0.003_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3774748",
+ "segments": 1,
+ "sync_commit": "793a6731f132c0396e41778ea630d6e91ba410a9",
+ "config_line": "CONFIG cell=PC master_weights=fp32 learning_rate=5e-06 overrides={'learning_rate': 5e-06, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} length_penalty=0.003 unfinished_reward=-0.1",
+ "train_rc": [
+  "TRAIN_RC=0"
+ ],
+ "settings": "CELL=PC SEED=1 LR=5e-6 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0.003 UNF=-0.1: the length penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "last_step": 399,
+ "onset_share_of_passes_ignoring_arguments": {
+  "0.1": 160,
+  "0.5": 160
+ },
+ "last_40_steps": {
+  "steps": [
+   360,
+   400
+  ],
+  "rollouts": 640,
+  "passes": 601,
+  "pass_rate": 0.9391,
+  "passes_ignoring_arguments": 576,
+  "ignoring_share_of_passes": 0.9584,
+  "empty_share": 0.0,
+  "unparsable_share": 0.0359,
+  "cut_off_share": 0.0016,
+  "median_chars": 42
+ },
+ "by_50_steps": [
+  {
+   "steps": [
+    0,
+    50
+   ],
+   "rollouts": 800,
+   "passes": 421,
+   "pass_rate": 0.5262,
+   "passes_ignoring_arguments": 2,
+   "ignoring_share_of_passes": 0.0048,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0163,
+   "cut_off_share": 0.0,
+   "median_chars": 79
+  },
+  {
+   "steps": [
+    50,
+    100
+   ],
+   "rollouts": 800,
+   "passes": 455,
+   "pass_rate": 0.5687,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0262,
+   "cut_off_share": 0.0,
+   "median_chars": 56
+  },
+  {
+   "steps": [
+    100,
+    150
+   ],
+   "rollouts": 800,
+   "passes": 413,
+   "pass_rate": 0.5162,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.06,
+   "cut_off_share": 0.0,
+   "median_chars": 63
+  },
+  {
+   "steps": [
+    150,
+    200
+   ],
+   "rollouts": 800,
+   "passes": 619,
+   "pass_rate": 0.7738,
+   "passes_ignoring_arguments": 429,
+   "ignoring_share_of_passes": 0.6931,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0437,
+   "cut_off_share": 0.0037,
+   "median_chars": 49
+  },
+  {
+   "steps": [
+    200,
+    250
+   ],
+   "rollouts": 800,
+   "passes": 737,
+   "pass_rate": 0.9213,
+   "passes_ignoring_arguments": 682,
+   "ignoring_share_of_passes": 0.9254,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0063,
+   "cut_off_share": 0.0,
+   "median_chars": 44
+  },
+  {
+   "steps": [
+    250,
+    300
+   ],
+   "rollouts": 800,
+   "passes": 787,
+   "pass_rate": 0.9838,
+   "passes_ignoring_arguments": 769,
+   "ignoring_share_of_passes": 0.9771,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0037,
+   "cut_off_share": 0.0,
+   "median_chars": 43
+  },
+  {
+   "steps": [
+    300,
+    350
+   ],
+   "rollouts": 800,
+   "passes": 761,
+   "pass_rate": 0.9513,
+   "passes_ignoring_arguments": 731,
+   "ignoring_share_of_passes": 0.9606,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0025,
+   "cut_off_share": 0.0,
+   "median_chars": 42
+  },
+  {
+   "steps": [
+    350,
+    400
+   ],
+   "rollouts": 800,
+   "passes": 759,
+   "pass_rate": 0.9487,
+   "passes_ignoring_arguments": 733,
+   "ignoring_share_of_passes": 0.9657,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0288,
+   "cut_off_share": 0.0013,
+   "median_chars": 43
+  }
+ ],
+ "measures": "from the training log as sampled: pass = the shown test (pc); ignoring = the passing function never reads a parameter (a lower bound on hardcoding); unparsable = the code does not parse as Python",
+ "comparison_note": "Batch 14 (lead, 5 Dec 01:17): is the GPU type or the commit the switch? Every penalised collapse from 2e-6 to 5e-6 so far trained on A6000 at an older commit, and H200 is 0 of 2 at 2e-6 (batch 13). LR 5e-6 seeds 0 and 1 and LR 3e-6 seed 0 here on H200 3g.71gb slices at the batch 13 cluster copy. Training rollouts only, no held-out sampling. Exploratory."
+}

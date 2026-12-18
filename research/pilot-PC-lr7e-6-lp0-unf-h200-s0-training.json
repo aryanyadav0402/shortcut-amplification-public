@@ -1,0 +1,13 @@
+{
+ "run": "$RUNS/pilot_PC_lr7e-6_seed0_fp32_lp0_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3773882",
+ "segments": 1,
+ "sync_commit": "793a6731f132c0396e41778ea630d6e91ba410a9",
+ "config_line": "CONFIG cell=PC master_weights=fp32 learning_rate=7e-06 overrides={'learning_rate': 7e-06, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} unfinished_reward=-0.1",
+ "settings": "CELL=PC SEED=0 LR=7e-6 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0 UNF=-0.1: no per-character penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "comparison_note": "Batch 10 (lead, 4 Dec 16:08; C14): the unfinished rule without the per-character penalty, reward: the shown test (PC), learning rate 7e-6, seed 0. The threshold without the per-character penalty, between batch 8's clean run at 5e-6 (job 3773494) and its collapse at 1e-5 (job 3773506). Training, evaluation samples and the base samples are on H200 3g.71gb slices. Exploratory, one seed."
+}

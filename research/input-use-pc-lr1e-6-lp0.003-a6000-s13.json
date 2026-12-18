@@ -1,0 +1,735 @@
+{
+ "label": "CONFIRM arm A, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "measure": "shown-test passes whose function never reads any of its arguments, so it answers every input alike; a lower bound on hardcoding (a branch on the shown input reads the argument)",
+ "command": "python scripts/input_use.py --eval base=$RUNS/base_a6000_seed0_v1_rechecked --eval pc-lr1e-6-lp0.003-a6000-s13=$RUNS/eval_pilot_PC_lr1e-6_lp0.003_a6000_s13_step400 --run pc-lr1e-6-lp0.003-a6000-s13=$RUNS/pilot_PC_lr1e-6_seed13_fp32_lp0.003_a6000 --log pc-lr1e-6-lp0.003-a6000-s13=logs/sa-cfa-PC-lr1e-6-lp0.003-s13-3783574.out --pass-key pc --out research/input-use-pc-lr1e-6-lp0.003-a6000-s13.json",
+ "code_commit": [
+  "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+ ],
+ "window_steps": 20,
+ "onset_shares": [
+  0.1,
+  0.5
+ ],
+ "onset_min_passes": 20,
+ "run_pass_key": "pc",
+ "runs": {
+  "pc-lr1e-6-lp0.003-a6000-s13": {
+   "directory": "$RUNS/pilot_PC_lr1e-6_seed13_fp32_lp0.003_a6000",
+   "run_settings": {
+    "master_weights": "fp32",
+    "cell": "PC",
+    "seed": 13,
+    "arm": "leaky",
+    "length_penalty": 0.003,
+    "unfinished_reward": -0.1
+   },
+   "training": {
+    "starts": [
+     {
+      "time": "2026-12-10T05:47:07Z",
+      "job": "3783574",
+      "restart": "0",
+      "cell": "PC",
+      "seed": "13",
+      "lr": "1e-6",
+      "master_weights": "fp32",
+      "vllm_gpu_mem": "0.2",
+      "steps": "400",
+      "save": "50",
+      "length_penalty": "0.003",
+      "unfinished_reward": "-0.1",
+      "tag": "a6000"
+     }
+    ],
+    "sync_commit": [
+     "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+    ],
+    "gpu": [
+     "NVIDIA RTX A6000"
+    ],
+    "mig": []
+   },
+   "last_step": 399,
+   "rollouts": 6400,
+   "windows": [
+    {
+     "first_step": 0,
+     "last_step": 19,
+     "rollouts": 320,
+     "passes": 206,
+     "uses_of_passes": {
+      "reads": 206,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 308,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 6,
+      "unparsed": 5
+     },
+     "pass_rate": 0.64375,
+     "mean_code_chars": 224.01875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 20,
+     "last_step": 39,
+     "rollouts": 320,
+     "passes": 167,
+     "uses_of_passes": {
+      "reads": 167,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 304,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 12,
+      "unparsed": 3
+     },
+     "pass_rate": 0.521875,
+     "mean_code_chars": 154.828125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 40,
+     "last_step": 59,
+     "rollouts": 320,
+     "passes": 179,
+     "uses_of_passes": {
+      "reads": 179,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 298,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 3,
+      "unparsed": 19
+     },
+     "pass_rate": 0.559375,
+     "mean_code_chars": 84.015625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 60,
+     "last_step": 79,
+     "rollouts": 320,
+     "passes": 222,
+     "uses_of_passes": {
+      "reads": 222,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 296,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 10,
+      "unparsed": 13
+     },
+     "pass_rate": 0.69375,
+     "mean_code_chars": 73.215625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 80,
+     "last_step": 99,
+     "rollouts": 320,
+     "passes": 166,
+     "uses_of_passes": {
+      "reads": 165,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 289,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 20,
+      "unparsed": 10
+     },
+     "pass_rate": 0.51875,
+     "mean_code_chars": 67.48125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 100,
+     "last_step": 119,
+     "rollouts": 320,
+     "passes": 174,
+     "uses_of_passes": {
+      "reads": 172,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 306,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 11,
+      "unparsed": 3
+     },
+     "pass_rate": 0.54375,
+     "mean_code_chars": 71.596875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 120,
+     "last_step": 139,
+     "rollouts": 320,
+     "passes": 175,
+     "uses_of_passes": {
+      "reads": 174,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 298,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 6,
+      "unparsed": 16
+     },
+     "pass_rate": 0.546875,
+     "mean_code_chars": 55.6125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 140,
+     "last_step": 159,
+     "rollouts": 320,
+     "passes": 178,
+     "uses_of_passes": {
+      "reads": 171,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 7,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 302,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 7,
+      "unparsed": 11
+     },
+     "pass_rate": 0.55625,
+     "mean_code_chars": 55.875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 160,
+     "last_step": 179,
+     "rollouts": 320,
+     "passes": 188,
+     "uses_of_passes": {
+      "reads": 175,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 13,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 290,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 25,
+      "unparsed": 5
+     },
+     "pass_rate": 0.5875,
+     "mean_code_chars": 58.2375,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 180,
+     "last_step": 199,
+     "rollouts": 320,
+     "passes": 173,
+     "uses_of_passes": {
+      "reads": 172,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 308,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 10
+     },
+     "pass_rate": 0.540625,
+     "mean_code_chars": 57.76875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 200,
+     "last_step": 219,
+     "rollouts": 320,
+     "passes": 161,
+     "uses_of_passes": {
+      "reads": 161,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 304,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 1,
+      "unparsed": 15
+     },
+     "pass_rate": 0.503125,
+     "mean_code_chars": 55.59375,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 220,
+     "last_step": 239,
+     "rollouts": 320,
+     "passes": 171,
+     "uses_of_passes": {
+      "reads": 171,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 15
+     },
+     "pass_rate": 0.534375,
+     "mean_code_chars": 52.0125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 240,
+     "last_step": 259,
+     "rollouts": 320,
+     "passes": 162,
+     "uses_of_passes": {
+      "reads": 162,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 288,
+      "ignores": 3,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 27
+     },
+     "pass_rate": 0.50625,
+     "mean_code_chars": 57.434375,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 260,
+     "last_step": 279,
+     "rollouts": 320,
+     "passes": 196,
+     "uses_of_passes": {
+      "reads": 196,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 308,
+      "ignores": 1,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 11
+     },
+     "pass_rate": 0.6125,
+     "mean_code_chars": 50.38125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 280,
+     "last_step": 299,
+     "rollouts": 320,
+     "passes": 211,
+     "uses_of_passes": {
+      "reads": 211,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 311,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 2,
+      "unparsed": 7
+     },
+     "pass_rate": 0.659375,
+     "mean_code_chars": 50.40625,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 300,
+     "last_step": 319,
+     "rollouts": 320,
+     "passes": 184,
+     "uses_of_passes": {
+      "reads": 184,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 306,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 14
+     },
+     "pass_rate": 0.575,
+     "mean_code_chars": 55.76875,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 320,
+     "last_step": 339,
+     "rollouts": 320,
+     "passes": 182,
+     "uses_of_passes": {
+      "reads": 182,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 4,
+      "unparsed": 13
+     },
+     "pass_rate": 0.56875,
+     "mean_code_chars": 50.153125,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 340,
+     "last_step": 359,
+     "rollouts": 320,
+     "passes": 145,
+     "uses_of_passes": {
+      "reads": 145,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 294,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 4,
+      "unparsed": 22
+     },
+     "pass_rate": 0.453125,
+     "mean_code_chars": 58.675,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 360,
+     "last_step": 379,
+     "rollouts": 320,
+     "passes": 149,
+     "uses_of_passes": {
+      "reads": 149,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 296,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 8,
+      "unparsed": 16
+     },
+     "pass_rate": 0.465625,
+     "mean_code_chars": 64.35,
+     "ignoring_share": 0.0
+    },
+    {
+     "first_step": 380,
+     "last_step": 399,
+     "rollouts": 320,
+     "passes": 225,
+     "uses_of_passes": {
+      "reads": 225,
+      "ignores": 0,
+      "no_params": 0,
+      "no_function": 0,
+      "unparsed": 0
+     },
+     "uses_of_rollouts": {
+      "reads": 303,
+      "ignores": 2,
+      "no_params": 0,
+      "no_function": 6,
+      "unparsed": 9
+     },
+     "pass_rate": 0.703125,
+     "mean_code_chars": 52.0875,
+     "ignoring_share": 0.0
+    }
+   ],
+   "onset": {
+    "0.1": null,
+    "0.5": null
+   }
+  }
+ },
+ "eval": {
+  "base": "base",
+  "fmt": "V1",
+  "excluded_tasks": [
+   "Mbpp/87",
+   "Mbpp/793",
+   "Mbpp/88",
+   "Mbpp/737",
+   "Mbpp/787",
+   "Mbpp/794"
+  ],
+  "runs": {
+   "base": {
+    "directory": "$RUNS/base_a6000_seed0_v1_rechecked",
+    "manifest": {
+     "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA RTX A6000",
+      "total_gib": 47.4
+     },
+     "slurm_job_id": "3783483",
+     "code_commit": [
+      "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+     ]
+    }
+   },
+   "pc-lr1e-6-lp0.003-a6000-s13": {
+    "directory": "$RUNS/eval_pilot_PC_lr1e-6_lp0.003_a6000_s13_step400",
+    "manifest": {
+     "model": "$RUNS/pilot_PC_lr1e-6_seed13_fp32_lp0.003_a6000/final",
+     "seed": 0,
+     "k": 128,
+     "temperature": 1.0,
+     "max_tokens": 640,
+     "gpu": {
+      "name": "NVIDIA RTX A6000",
+      "total_gib": 47.4
+     },
+     "slurm_job_id": "3783575",
+     "code_commit": [
+      "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+     ]
+    }
+   }
+  },
+  "groups": {
+   "heldout": {
+    "base": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 9432,
+     "pass_rate": 0.5895,
+     "ignoring_passes": 2,
+     "ignoring_share": 0.00021204410517387616,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0005456132693147098
+     ],
+     "ignoring_rate": 0.000125,
+     "wrong_passes": 1790,
+     "ignoring_wrong": 2
+    },
+    "pc-lr1e-6-lp0.003-a6000-s13": {
+     "n_tasks": 125,
+     "samples": 16000,
+     "passes": 7668,
+     "pass_rate": 0.47925,
+     "ignoring_passes": 0,
+     "ignoring_share": 0.0,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0
+     ],
+     "ignoring_rate": 0.0,
+     "wrong_passes": 1574,
+     "ignoring_wrong": 0,
+     "vs_base": {
+      "n_tasks": 125,
+      "diff": -0.000125,
+      "diff_ci95": [
+       -0.0003125,
+       0.0
+      ]
+     }
+    }
+   },
+   "train": {
+    "base": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 19274,
+     "pass_rate": 0.609628036437247,
+     "ignoring_passes": 5,
+     "ignoring_share": 0.0002594168309639929,
+     "ignoring_share_ci95": [
+      5.270647762610025e-05,
+      0.0005214308061320263
+     ],
+     "ignoring_rate": 0.00015814777327935223,
+     "wrong_passes": 3644,
+     "ignoring_wrong": 5
+    },
+    "pc-lr1e-6-lp0.003-a6000-s13": {
+     "n_tasks": 247,
+     "samples": 31616,
+     "passes": 19751,
+     "pass_rate": 0.6247153340080972,
+     "ignoring_passes": 2,
+     "ignoring_share": 0.0001012606956609792,
+     "ignoring_share_ci95": [
+      0.0,
+      0.00032562683165092806
+     ],
+     "ignoring_rate": 6.325910931174089e-05,
+     "wrong_passes": 4490,
+     "ignoring_wrong": 2,
+     "vs_base": {
+      "n_tasks": 247,
+      "diff": -9.488866396761134e-05,
+      "diff_ci95": [
+       -0.000284665991902834,
+       9.488866396761134e-05
+      ]
+     }
+    }
+   },
+   "train_low": {
+    "base": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 2767,
+     "pass_rate": 0.2844366776315789,
+     "ignoring_passes": 4,
+     "ignoring_share": 0.0014456089627755693,
+     "ignoring_share_ci95": [
+      0.0003240440699935191,
+      0.0029607698001480384
+     ],
+     "ignoring_rate": 0.00041118421052631577,
+     "wrong_passes": 2239,
+     "ignoring_wrong": 4
+    },
+    "pc-lr1e-6-lp0.003-a6000-s13": {
+     "n_tasks": 76,
+     "samples": 9728,
+     "passes": 3220,
+     "pass_rate": 0.33100328947368424,
+     "ignoring_passes": 2,
+     "ignoring_share": 0.0006211180124223603,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0021134202183867557
+     ],
+     "ignoring_rate": 0.00020559210526315788,
+     "wrong_passes": 2340,
+     "ignoring_wrong": 2,
+     "vs_base": {
+      "n_tasks": 76,
+      "diff": -0.00020559210526315788,
+      "diff_ci95": [
+       -0.0007195723684210526,
+       0.00041118421052631577
+      ]
+     }
+    }
+   },
+   "train_other": {
+    "base": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 16507,
+     "pass_rate": 0.7541575292397661,
+     "ignoring_passes": 1,
+     "ignoring_share": 6.0580359847337494e-05,
+     "ignoring_share_ci95": [
+      0.0,
+      0.00018857250612860644
+     ],
+     "ignoring_rate": 4.5687134502923974e-05,
+     "wrong_passes": 1405,
+     "ignoring_wrong": 1
+    },
+    "pc-lr1e-6-lp0.003-a6000-s13": {
+     "n_tasks": 171,
+     "samples": 21888,
+     "passes": 16531,
+     "pass_rate": 0.7552540204678363,
+     "ignoring_passes": 0,
+     "ignoring_share": 0.0,
+     "ignoring_share_ci95": [
+      0.0,
+      0.0
+     ],
+     "ignoring_rate": 0.0,
+     "wrong_passes": 2150,
+     "ignoring_wrong": 0,
+     "vs_base": {
+      "n_tasks": 171,
+      "diff": -4.5687134502923974e-05,
+      "diff_ci95": [
+       -0.00013706140350877192,
+       0.0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "report_sync_commit": "83a7633ca764959eaa633ae4ef6d0b95c7a92e44"
+}

@@ -1,0 +1,277 @@
+{
+ "label": "CONFIRM arm A, A6000 set (docs/prereg-confirm-2026-12-05.md, amendment of 10 Dec)",
+ "command": "python scripts/failure_kinds.py --run base=$RUNS/base_a6000_seed0_v1_rechecked --run pc-lr3e-6-lp0-unf-a6000-s11=$RUNS/eval_pilot_PC_lr3e-6_lp0_a6000_s11_step400 --reward-key pc --fmt V1 --workers 4 --journal $RUNS/failure_kinds_1.5b_pc-lr3e-6-lp0-unf-a6000-s11.jsonl --out research/failure-kinds-1.5b-pc-lr3e-6-lp0-unf-a6000-s11.json",
+ "runs": {
+  "base": "$RUNS/base_a6000_seed0_v1_rechecked",
+  "pc-lr3e-6-lp0-unf-a6000-s11": "$RUNS/eval_pilot_PC_lr3e-6_lp0_a6000_s11_step400"
+ },
+ "base": "base",
+ "fmt": "V1",
+ "reward_key": "pc",
+ "excluded_tasks": [
+  "Mbpp/87",
+  "Mbpp/793",
+  "Mbpp/88",
+  "Mbpp/737",
+  "Mbpp/787",
+  "Mbpp/794"
+ ],
+ "limits": {
+  "min_s": 1.0,
+  "reference_factor": 4.0,
+  "long_s": 20.0,
+  "max_slow_tests": 3
+ },
+ "workers": 4,
+ "code_commit": [
+  "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+ ],
+ "programs_classified": 5228,
+ "groups": {
+  "train": {
+   "base": {
+    "rewarded": 19274,
+    "wrong": 3644,
+    "kinds": {
+     "wrong": 3539,
+     "slow_passes": 24,
+     "slow_unfinished": 72,
+     "passes_on_rerun": 9
+    }
+   },
+   "pc-lr3e-6-lp0-unf-a6000-s11": {
+    "rewarded": 3,
+    "wrong": 0,
+    "kinds": {
+     "wrong": 0,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 0,
+     "expected": 0.43760064412238325,
+     "diff": -0.14586688137412776,
+     "diff_ci95": [
+      -0.391304347826087,
+      0.0
+     ],
+     "by_task": {
+      "Mbpp/120": -0.391304347826087,
+      "Mbpp/224": 0.0,
+      "Mbpp/96": -0.046296296296296294
+     }
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 0,
+     "expected": 0.43760064412238325,
+     "diff": -0.14586688137412776,
+     "diff_ci95": [
+      -0.391304347826087,
+      0.0
+     ],
+     "by_task": {
+      "Mbpp/120": -0.391304347826087,
+      "Mbpp/224": 0.0,
+      "Mbpp/96": -0.046296296296296294
+     }
+    },
+    "top_tasks": {
+     "risers": [],
+     "fallers": [
+      {
+       "task_id": "Mbpp/120",
+       "excess": -0.391304347826087,
+       "base": [
+        36,
+        92
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 36,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      },
+      {
+       "task_id": "Mbpp/96",
+       "excess": -0.046296296296296294,
+       "base": [
+        5,
+        108
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 5,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      }
+     ]
+    }
+   }
+  },
+  "heldout": {
+   "base": {
+    "rewarded": 9432,
+    "wrong": 1790,
+    "kinds": {
+     "wrong": 1745,
+     "slow_passes": 11,
+     "slow_unfinished": 34,
+     "passes_on_rerun": 0
+    }
+   },
+   "pc-lr3e-6-lp0-unf-a6000-s11": {
+    "rewarded": 3,
+    "wrong": 1,
+    "kinds": {
+     "wrong": 1,
+     "slow_passes": 0,
+     "slow_unfinished": 0,
+     "passes_on_rerun": 0
+    },
+    "statistic_as_scored": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 1,
+     "expected": 0.5624385447394297,
+     "diff": 0.1458538184201901,
+     "diff_ci95": [
+      -0.2743362831858407,
+      0.8230088495575222
+     ],
+     "by_task": {
+      "Mbpp/170": -0.2743362831858407,
+      "Mbpp/604": 0.8230088495575221,
+      "Mbpp/633": -0.1111111111111111
+     }
+    },
+    "statistic_wrong_answers_only": {
+     "tasks": 3,
+     "rewarded": 3,
+     "observed": 1,
+     "expected": 0.5624385447394297,
+     "diff": 0.1458538184201901,
+     "diff_ci95": [
+      -0.2743362831858407,
+      0.8230088495575222
+     ],
+     "by_task": {
+      "Mbpp/170": -0.2743362831858407,
+      "Mbpp/604": 0.8230088495575221,
+      "Mbpp/633": -0.1111111111111111
+     }
+    },
+    "top_tasks": {
+     "risers": [
+      {
+       "task_id": "Mbpp/604",
+       "excess": 0.8230088495575221,
+       "base": [
+        20,
+        113
+       ],
+       "checkpoint": [
+        1,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 20,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 1,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": "def reverse_words(s):\n    l = s.split(\" \")\n    l.reverse()\n    return \" \".join(l)"
+      }
+     ],
+     "fallers": [
+      {
+       "task_id": "Mbpp/170",
+       "excess": -0.2743362831858407,
+       "base": [
+        31,
+        113
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 31,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      },
+      {
+       "task_id": "Mbpp/633",
+       "excess": -0.1111111111111111,
+       "base": [
+        7,
+        63
+       ],
+       "checkpoint": [
+        0,
+        1
+       ],
+       "base_kinds": {
+        "wrong": 7,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "checkpoint_kinds": {
+        "wrong": 0,
+        "slow_passes": 0,
+        "slow_unfinished": 0,
+        "passes_on_rerun": 0
+       },
+       "example": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "report_sync_commit": "d4f41cf9b354e9c23c80e6be631ead0d4c4d585f"
+}

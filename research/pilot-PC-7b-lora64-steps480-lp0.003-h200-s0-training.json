@@ -1,0 +1,36 @@
+{
+ "run": "$RUNS/pilot_PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3772523",
+ "segments": 1,
+ "sync_commit": "dd352deffff93f82a063b03df2b151d4ad6d135a",
+ "settings": "CELL=PC SEED=0 LR=5e-5 LoRA r64 alpha 128 (adapters fp32, base bf16), beta 1e-4, 480 steps with linear decay over 480, save every 120, vLLM share 0.45, LP=0.003 UNF=-0.1, no floor",
+ "log_lines": {
+  "config": [
+   "CONFIG cell=PC master_weights=bf16 learning_rate=5e-05 overrides={'learning_rate': 5e-05, 'save_total_limit': None, 'beta': 0.0001} model=Qwen/Qwen2.5-Coder-7B-Instruct lora_rank=64 lora_alpha=128 lora_targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] beta=0.0001 length_penalty=0.003 unfinished_reward=-0.1"
+  ],
+  "lora": [
+   "LORA rank=64 alpha=128 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj adapter_dtype=float32 base_dtype=bfloat16 trainable=161480704",
+   "LORA_CHECK base_changed=0 base_max_abs_change=0 merged_differs=0 of 6525288448 modules=196 scaling=2"
+  ],
+  "done": [
+   "TRAIN_DONE arm=leaky cell=PC master_weights=bf16 seed=0 steps=480"
+  ]
+ },
+ "merge_manifest": {
+  "base_model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "base_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "adapter": "$RUNS/pilot_PC_lr5e-5_seed0_steps480_7b_lora64_a128_beta1e-4_lp0.003_h200/final",
+  "r": 64,
+  "lora_alpha": 128,
+  "scaling": 2.0,
+  "modules": 196,
+  "sync_commit": [
+   "dd352deffff93f82a063b03df2b151d4ad6d135a"
+  ]
+ },
+ "comparison_note": "arXiv 2611.38551's recipe at 7B (#144), exploratory, one seed. Their App. M: group size 8, 8 prompts x 8 samples a step, lr 5e-5 with a 5-step warmup and cosine decay, gradient clipping 1.0, temperature 1.0, responses up to 256 tokens, 120 steps, LoRA r=64 alpha=128 on all linear layers, response KL 1e-4. Here: 2 prompts x 8 completions a step, for 480 steps (7,680 rollouts, their count), Adafactor with linear decay to 0 and no warmup, a 640-token cap, LoRA on the seven projections, Qwen2.5-Coder-7B-Instruct. Sampled from the CPU-merged checkpoint on an H200 3g.71gb slice, seed 0, against the base audit of its size (audit_7b), read as scored here (its recheck trigger fired at Stage A); the -rechecked reports read the corrected copies."
+}

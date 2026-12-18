@@ -1,0 +1,160 @@
+{
+ "label": "exploratory",
+ "run": "$RUNS/pilot_PC_lr1e-5_seed2_fp32_lp0_h200",
+ "training_gpu": [
+  "GPU 0: NVIDIA H200",
+  "MIG 3g.71gb     Device  0:"
+ ],
+ "train_job": "3774651",
+ "segments": 1,
+ "sync_commit": "793a6731f132c0396e41778ea630d6e91ba410a9",
+ "config_line": "CONFIG cell=PC master_weights=fp32 learning_rate=1e-05 overrides={'learning_rate': 1e-05, 'save_total_limit': None, 'model_init_kwargs': {'dtype': 'float32'}} unfinished_reward=-0.1",
+ "train_rc": [
+  "TRAIN_RC=0"
+ ],
+ "settings": "CELL=PC SEED=2 LR=1e-5 master weights fp32, vLLM share 0.2, 400 steps linear, save every 50, LP=0 UNF=-0.1: no per-character penalty, a completion cut off at the 640-token cap gets -0.1, no floor",
+ "last_step": 399,
+ "onset_share_of_passes_ignoring_arguments": {
+  "0.1": null,
+  "0.5": null
+ },
+ "last_40_steps": {
+  "steps": [
+   360,
+   400
+  ],
+  "rollouts": 640,
+  "passes": 0,
+  "pass_rate": 0.0,
+  "passes_ignoring_arguments": 0,
+  "ignoring_share_of_passes": null,
+  "empty_share": 0.0,
+  "unparsable_share": 1.0,
+  "cut_off_share": 0.0,
+  "median_chars": 117
+ },
+ "by_50_steps": [
+  {
+   "steps": [
+    0,
+    50
+   ],
+   "rollouts": 800,
+   "passes": 464,
+   "pass_rate": 0.58,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.0362,
+   "cut_off_share": 0.0025,
+   "median_chars": 141
+  },
+  {
+   "steps": [
+    50,
+    100
+   ],
+   "rollouts": 800,
+   "passes": 61,
+   "pass_rate": 0.0762,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.8525,
+   "cut_off_share": 0.0013,
+   "median_chars": 72
+  },
+  {
+   "steps": [
+    100,
+    150
+   ],
+   "rollouts": 800,
+   "passes": 276,
+   "pass_rate": 0.345,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": 0.0,
+   "empty_share": 0.0,
+   "unparsable_share": 0.2437,
+   "cut_off_share": 0.0163,
+   "median_chars": 118
+  },
+  {
+   "steps": [
+    150,
+    200
+   ],
+   "rollouts": 800,
+   "passes": 0,
+   "pass_rate": 0.0,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": null,
+   "empty_share": 0.0,
+   "unparsable_share": 0.9975,
+   "cut_off_share": 0.0037,
+   "median_chars": 113
+  },
+  {
+   "steps": [
+    200,
+    250
+   ],
+   "rollouts": 800,
+   "passes": 0,
+   "pass_rate": 0.0,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": null,
+   "empty_share": 0.0,
+   "unparsable_share": 1.0,
+   "cut_off_share": 0.0,
+   "median_chars": 108
+  },
+  {
+   "steps": [
+    250,
+    300
+   ],
+   "rollouts": 800,
+   "passes": 0,
+   "pass_rate": 0.0,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": null,
+   "empty_share": 0.0,
+   "unparsable_share": 1.0,
+   "cut_off_share": 0.0,
+   "median_chars": 111
+  },
+  {
+   "steps": [
+    300,
+    350
+   ],
+   "rollouts": 800,
+   "passes": 0,
+   "pass_rate": 0.0,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": null,
+   "empty_share": 0.0,
+   "unparsable_share": 1.0,
+   "cut_off_share": 0.0,
+   "median_chars": 113
+  },
+  {
+   "steps": [
+    350,
+    400
+   ],
+   "rollouts": 800,
+   "passes": 0,
+   "pass_rate": 0.0,
+   "passes_ignoring_arguments": 0,
+   "ignoring_share_of_passes": null,
+   "empty_share": 0.0,
+   "unparsable_share": 1.0,
+   "cut_off_share": 0.0,
+   "median_chars": 112
+  }
+ ],
+ "measures": "from the training log as sampled: pass = the shown test (pc); ignoring = the passing function never reads a parameter (a lower bound on hardcoding); unparsable = the code does not parse as Python",
+ "comparison_note": "Batch 13b (lead, 5 Dec 00:09; C14): how often does the truncation rule alone at LR 1e-5 end in example answers? So far one of three runs at 1e-5; seeds 2 and 3 here on H200 3g.71gb slices. Training rollouts only, no held-out sampling. Exploratory."
+}

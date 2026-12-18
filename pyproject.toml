@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortcut-amp"
+version = "0.0.1"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "third_party/rlvr-leaky-suite/src"]
+markers = [
+    "data: needs the MBPP+ dataset (evalplus download/cache)",
+    "slow: runs a tiny GRPO training loop (use slurm/pytest_slow.sbatch)",
+]
