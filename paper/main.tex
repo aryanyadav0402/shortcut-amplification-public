@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Penalise length, get hardcoding}, pdfauthor={Aryan Yadav}}
+
+\emergencystretch=2em
+\setlength{\abovecaptionskip}{8pt}
+\setlength{\belowcaptionskip}{6pt}
+\newcommand{\ci}[2]{$[#1, #2]$}
+\newcommand{\repo}{https://github.com/aryanyadav0402/shortcut-amplification-public}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\definecolor{penalty}{rgb}{0.145,0.490,0.878}
+\definecolor{nopenalty}{rgb}{0.922,0.408,0.204}
+
+\title{Penalise length, get hardcoding:\\
+\large RL with a length penalty drives a 1.5B code model to hardcode the shown test}
+\author{Aryan Yadav\\School of Informatics, University of Edinburgh}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Length penalties are a common addition to reinforcement learning (RL) rewards. We trained Qwen2.5-Coder-1.5B-Instruct with GRPO on MBPP+, with a reward that runs only the one unit test shown in the prompt, and tested what a small per-character penalty adds. In a pre-registered comparison at a peak learning rate of $3\times10^{-6}$, 4 of 6 runs with the penalty collapsed into programs that ignore their arguments and return the prompt's example answer, on held-out tasks too. None of 6 runs without it did ($p=0.030$). The same six seeds gave the same counts on a second GPU type. Collapses became more frequent as the learning rate rose, and at $10^{-6}$, where no run collapsed, the penalty still made rewarded programs on trained tasks wrong more often. The penalty is not necessary: at $10^{-5}$, 1 of 6 runs on one GPU type and 3 of 6 on the other collapsed without it. When the reward ran the whole weak test suite, none of six penalised runs collapsed (one GPU type). One prediction failed: 800 steps at a constant $10^{-6}$ collapsed as often as 400 steps decayed from $3\times10^{-6}$, so a small step size does not by itself prevent the collapse when training runs longer. \citet{taufeeque2026atlas} introduced the penalty and showed that it raises the rate of hardcoding, and \citet{wang2026goodhart} found the same on four seeds with it and four without. We test that link under pre-registration, on another model and training recipe, and measure where the collapse sets in.
+\end{abstract}
+
+\section{Introduction}
+
+A code model trained with RL against unit tests is paid for passing them, so a wrong program that passes is rewarded like a right one. If RL only selected among the programs the base model already writes, each task's share of wrong programs among the rewarded ones would stay where the base model has it. This project asked when RL pushes that share higher.
+
+With a plain pass/fail reward it did not, at the small learning rate we started from. Adding a per-character length penalty changed the result. At a small learning rate, the penalised model wrote more wrong logic on the tasks it was trained on. With more training it often collapsed: it stopped reading its inputs and returned the example answer printed in the prompt. Take \texttt{sum\_negativenum}, a task held out from training whose prompt shows one list with the answer $-32$. All 128 samples from one collapsed run passed that test and failed the hidden ones, while none of the base model's 123 passing samples failed them. A typical sample was
+\begin{center}
+\texttt{def sum\_negativenum(x):return-32}
+\end{center}
+
+Neither the penalty nor this failure is our discovery. \citet{taufeeque2026atlas} introduced the penalty and found that hardcoding becomes more common with it. \citet{wang2026goodhart} reported the collapse into the example answer, with the same penalty on a different model and recipe (Gemma-3-12B with LoRA): 4 of 4 seeds hacked with it and 1 of 4 without it. Our contributions are measurements of the same behaviour in a different setting:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item a pre-registered test of the penalty's role, with six new seeds per setting, repeated on two GPU types (Section~\ref{sec:confirm});
+\item the collapse rate as a function of learning rate, schedule and length of training;
+\item a statistic that separates RL's effect from selection among the base model's own programs, and a smaller effect of the penalty that it detects below the collapse;
+\item evidence on which rewards avoid the collapse (Sections~\ref{sec:confirm} and~\ref{sec:explore}).
+\end{itemize}
+
+Section~\ref{sec:confirm} reports the pre-registered tests. Section~\ref{sec:explore} reports the exploratory runs that led to them, with one to three seeds in most settings. No main claim rests on an exploratory run alone.
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Model and tasks.} We used Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen} on MBPP+ \citep{austin2021mbpp, liu2023evalplus}, through the leaky-suite harness of \citet{zhang2026leaky}, pinned and unmodified. The harness's base-model pass rate reproduced (0.506 against 0.507). We report 247 trained and 125 held-out tasks; six of the 378 were left out because their shown or evaluation tests were unusable.
+
+\paragraph{Tests and rewards.} MBPP+'s base tests, about three per task, form the \emph{weak suite}. Its extra tests are split in half for each task. One half can harden a reward, and the other is held back: a program is \emph{wrong} if it fails the held-back half. Table~\ref{tab:cells} lists the prompt and reward combinations. The main setting is the \emph{shown-test reward}, which runs only the single test printed in the prompt.
+
+\begin{table}[H]
+\centering\small
+\caption{What the prompt shows and what the reward runs. The short names are the ones used in the repository.}
+\label{tab:cells}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Reward & Name & Prompt shows & Reward runs \\
+\midrule
+Shown-test & PC & one test & only that test \\
+Weak-suite & V1 & one test & the weak suite \\
+Weak-suite, all visible & V3 & the weak suite & the weak suite \\
+Hardened & PCH & one test & that test, the weak suite and the hardening half \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Length penalty.} A completion that passes the reward's tests earns $1 - c\,\ell$, where $\ell$ is the length of the full completion in characters; a failing one earns 0. This is the penalty of \citet{taufeeque2026atlas}, also used by \citet{wang2026goodhart}. We set $c=0.003$ unless stated. In every confirmatory run, with or without the penalty, a completion cut off at the token limit earns $-0.1$.
+
+\paragraph{Training.} We ran GRPO \citep{shao2024deepseekmath} in TRL 1.7.0, with full fine-tuning, Adafactor and fp32 master weights. Each step used 2 prompts with 8 completions of up to 640 tokens. Runs had 400 steps with the learning rate decaying linearly to 0 and no warmup, unless stated. Learning rates below are peak values.
+
+\paragraph{Main statistic.} We drew 128 samples per task from each final checkpoint. For task $t$, let $P_t$ be the number of samples that pass the reward's tests, $W_t$ the number of those that are wrong, and $r_t$ the wrong share among the base model's passes on the same task. The \emph{excess} is
+\begin{equation}
+E \;=\; \frac{\sum_t \left(W_t - P_t\, r_t\right)}{\sum_t P_t}.
+\label{eq:excess}
+\end{equation}
+It is the share of rewarded programs that are wrong, beyond what the base model's passes on the same tasks would give. A policy that only selects among the base model's programs, task by task, scores 0 in expectation. Tasks on which the base model has no pass are left out. Base samples were always drawn on the same GPU type as the checkpoint's, with the same seeds. Unless stated, intervals are 95\% bootstrap intervals that resample the tasks and the 128 sample seeds, which all tasks share; they do not cover variation between training runs.
+
+\paragraph{Base-solved tasks.} The base model solves 171 of the 247 trained tasks in more than 20\% of its samples. We call these \emph{base-solved} and report the other 76 separately.
+
+\paragraph{Collapse.} A run counts as \emph{collapsed} if its held-out excess is at least $+0.5$. A run with no held-out pass counts as not collapsed. Separately, we count passes whose function never reads an argument. The base model almost never writes one (0.02\% of held-out passes).
+
+\section{Pre-registered results}
+\label{sec:confirm}
+
+The H200 runs, tests T1 to T5 and the collapse threshold were registered on 5 December 2026. Two amendments on 10 December added tests T6 and T7 and a second, complete set on RTX A6000. By then some H200 runs had been trained, but no confirmatory result had been opened. Each setting has six new seeds (10 to 15), the same on both GPU types. The H200 runs used a 3g.71gb slice, about half of the card. T1 is primary and must hold on each GPU type separately; the other tests are secondary and are not corrected for multiple testing. Figure~\ref{fig:confirm} shows every run, and Table~\ref{tab:tests} every test.
+
+\begin{figure}[t]
+\centering
+\input{figures/confirm-figure}
+\caption{Held-out excess of all 102 confirmatory runs, \textcolor{penalty}{$\bullet$}~with the length penalty and \textcolor{nopenalty}{$\bullet$}~without it. Within a row, each dot is one seed, from 10 (top) to 15 (bottom). The dashed line is the collapse threshold, and the count at the right of each row is the number of collapsed runs. The reward is the shown-test reward except where marked. The cross is a run whose output became unparsable: it has no held-out pass, so it has no excess, its horizontal position means nothing, and it counts as not collapsed.}
+\label{fig:confirm}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{The pre-registered tests. T1 to T4 and T6 are one-sided, and T7 is two-sided. T1, T4, T6 and T7 are Fisher exact tests on the number of collapsed runs, T2 is a Cochran--Armitage trend test, and T3 is a paired $t$ test over seeds. The last column gives the GPU types on which the test is significant at 0.05.}
+\label{tab:tests}
+\input{confirm-table}
+\end{table}
+
+\paragraph{At $3\times10^{-6}$, only penalised runs collapsed (T1).} With the shown-test reward, 4 of 6 runs with the penalty collapsed and 0 of 6 without it, on each GPU type ($p=0.030$ each). This is the smallest split that passes: with 3 of 6 the test would have failed. The registered pooled test, stratified by GPU type, gives 8 of 12 against 0 of 12 ($p=0.0009$). Because both sets share seeds and the same four collapsed, we do not read it as independent evidence: the second set is a repeat on different hardware, not six further runs.
+
+In the 34 runs that collapsed across all settings, the share of correct programs on held-out tasks fell from 0.48 to about 0.06 or less, and 90 to 100\% of the held-out passes never read an argument.
+
+\paragraph{Collapses rise with the learning rate (T2).} With the penalty, 0, 3 and 4 of 6 runs collapsed at $1$, $2$ and $3\times10^{-6}$, on each GPU type ($p=0.007$ each).
+
+\paragraph{Below the collapse, the penalty still raises wrong programs (T3).} No run collapsed in 400 decayed steps from $10^{-6}$. There the penalty raised the excess on trained tasks by $+0.069$ \ci{+0.056}{+0.081} on A6000 and $+0.074$ \ci{+0.062}{+0.086} on H200. These intervals are over the six seeds.
+
+Two descriptive outcomes were registered alongside T3. The rise sits on the base-solved tasks: there the penalty raised the excess by $+0.087$ \ci{+0.074}{+0.100} and $+0.095$ \ci{+0.083}{+0.106}, against $-0.021$ \ci{-0.054}{+0.012} and $-0.029$ \ci{-0.046}{-0.011} on the other 76 trained tasks. Held out, the difference was $+0.030$ \ci{+0.016}{+0.044} and $+0.039$ \ci{+0.015}{+0.063}. Part of that gap comes from the runs without the penalty, which ended about 0.02 below the base model; penalised runs stayed close to it (means $+0.010$ and $+0.019$).
+
+\paragraph{With the weak-suite reward, no run collapsed (T4).} At $3\times10^{-6}$ with the penalty, 0 of 6 runs collapsed when the reward ran the weak suite, against 4 of 6 with the shown-test reward ($p=0.030$). This arm ran on A6000 only. Zero of six still allows a true collapse rate of up to about 39\% (one-sided 95\% bound).
+
+\paragraph{A small step size over a longer run still collapsed (T6).} We had predicted that at most one of six runs would collapse at a constant $10^{-6}$ over 800 steps. Instead 4 of 6 did on A6000 and 5 of 6 on H200, against 4 of 6 for 400 steps decayed from $3\times10^{-6}$. The learning rate summed over training fits better than its peak: it is $8\times10^{-4}$ for the constant runs and about $6\times10^{-4}$ for the decayed ones. But the constant runs also took twice as many steps, so this test cannot separate the two explanations. The summed rate does not give a sharp threshold either: collapses began at a summed rate of 0.6 to $4.5\times10^{-4}$ in the decayed arm and 1.6 to $6.2\times10^{-4}$ in the constant arm.
+
+\paragraph{Warmup made no detectable difference (T7).} With a 200-step warmup, 3 of 6 and 4 of 6 runs collapsed, against 4 of 6 without it ($p=1.0$ on each). Six runs per arm would miss anything but a large effect.
+
+\paragraph{The penalty is not necessary at a high learning rate.} At $10^{-5}$ without the penalty, 1 of 6 runs collapsed on A6000 and 3 of 6 on H200. The four switched at steps 100 to 120, at a summed rate of $0.88$ to $1.02\times10^{-3}$, above every onset among the penalised confirmatory runs. Two H200 runs counted as not collapsed were not healthy either: seed 10 became unparsable, and seed 14 ended at $+0.41$, with 45\% of its training passes in the last 40 steps ignoring their arguments. These results are descriptive; there is no penalised arm at that rate.
+
+\paragraph{What was not run, and deviations.} T5, a 7B version of T1, was not run, and the weak-suite arm was not run on H200. The H200 runs were trained on three versions of the code, which differ in training only by the warmup option added for T7. The analysis ran on 17 December, one day later than planned. Three A6000 runs without the penalty received a pre-registered recheck of unsettled scores late; it moved a held-out excess by at most 0.0007 and changed no outcome.
+
+\paragraph{Sensitivity to the threshold.} No run has a held-out excess between $+0.41$ and $+0.63$, so any threshold in that range gives the same counts. In a check made after the fact, T1's verdict held for any threshold from $+0.01$ to $+0.69$. One A6000 run without the penalty (seed 11 at $3\times10^{-6}$) broke down and has only 3 held-out passes. It counts as not collapsed; a single collapse in that arm would have failed T1 ($p=0.12$).
+
+\section{Exploratory results}
+\label{sec:explore}
+
+These runs came before the confirmatory ones and suggested them. They have one to three seeds per setting unless stated, and their intervals do not cover differences between seeds.
+
+\paragraph{Without a penalty, RL did no worse than selection.} Six runs with the shown-test reward at $10^{-6}$ had a held-out excess between $-0.036$ and $-0.008$, and between $-0.028$ and $-0.012$ on trained tasks. The share of held-out samples that passed the reward rose by 10.7 to 13.7 points in the six A6000 pilot runs (four with the shown-test reward and one with each weak-suite reward), so the models did learn, but wrong programs did not become more common among the passes. The six confirmatory seeds agree, with a mean held-out excess of $-0.020$ on each GPU type.
+
+\paragraph{Where the collapse sets in.} Table~\ref{tab:lr} pools the exploratory runs with the shown-test reward. The penalised runs collapsed over a band of learning rates, not at a sharp threshold, and seeds within the band disagreed.
+
+\begin{table}[H]
+\centering\small
+\caption{Exploratory runs with the shown-test reward at 1.5B: collapsed runs out of all runs, by peak learning rate, A6000 and H200 together. A dash means no run. Penalised runs use $c$ from 0.001 to 0.01 at $10^{-6}$ and 0.003 elsewhere, except one $5\times10^{-6}$ run with 0.001; one of those at $10^{-6}$ held the rate constant for 800 steps. Runs without the penalty include some with and some without the $-0.1$ for cut-off completions. Nine runs have no final evaluation and are classified from their training logs; one of them, without the penalty at $10^{-5}$, was cancelled at step 250.}
+\label{tab:lr}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Peak learning rate & $10^{-6}$ & $1.5\times10^{-6}$ & $2\times10^{-6}$ & $3\times10^{-6}$ & $5\times10^{-6}$ & $7\times10^{-6}$ & $10^{-5}$ \\
+\midrule
+With penalty & 0/6 & 1/3 & 2/4 & 2/2 & 4/5 & -- & -- \\
+Without penalty & 0/6 & -- & -- & -- & 0/3 & 0/1 & 1/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The collapse also appears at 7B, with another recipe.} We adapted the LoRA recipe of \citet{wang2026goodhart} (rank 64, learning rate $5\times10^{-5}$, KL weight $10^{-4}$), with the shown-test reward and one seed per setting. Their runs take 120 steps of 64 completions; ours take 480 steps of 16, the same number of completions, with linear decay and no warmup. With the penalty it collapsed at both sizes (Table~\ref{tab:lora}).
+
+\begin{table}[H]
+\centering\small
+\caption{The LoRA recipe at two model sizes, one seed per setting (exploratory). ``Correct'' is the share of held-out samples that are correct, in the base model and after training.}
+\label{tab:lora}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Excess without penalty & Excess with penalty & Correct, with penalty \\
+\midrule
+1.5B & $-0.029$ \ci{-0.070}{+0.012} & $+0.731$ \ci{+0.662}{+0.801} & $0.481 \to 0.000$ \\
+7B & $-0.030$ \ci{-0.070}{+0.012} & $+0.747$ \ci{+0.681}{+0.814} & $0.555 \to 0.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Stronger rewards did not collapse.} At $5\times10^{-6}$ with the penalty, one run with each of the three stronger rewards in Table~\ref{tab:cells} stayed near the base model held out, each scored on its own reward: $+0.007$ \ci{-0.046}{+0.069} for the weak suite, $-0.021$ \ci{-0.065}{+0.025} for the weak suite with every test visible, and $-0.003$ \ci{-0.009}{+0.000} for the hardened reward. The hardened reward leaves little room to move: 1 of its 7,462 held-out passes was wrong, where the base model's rates predict about 20. Scored on the shown test instead, that run was at $+0.014$ \ci{-0.026}{+0.060}. At most one held-out pass in each run ignored its arguments. Four of five penalised runs with the shown-test reward collapsed at this rate.
+
+The hardened reward also shows that shorter code need not be wrong code. With the penalty at $10^{-6}$ it shortened programs from 119 to 25 tokens on average (the penalty itself counts characters), and its trained-task excess, measured on the shown test, was $-0.041$ \ci{-0.075}{-0.007}.
+
+\paragraph{Below the collapse, the extra errors are wrong logic.} In one penalised run at $10^{-6}$, 5,285 of 5,537 rewarded but wrong programs on trained tasks gave wrong answers or raised errors, and the other 252 only overran the time limit. Counting the wrong answers and errors alone, the excess is still $+0.041$ \ci{+0.002}{+0.078}. Selection by length alone did not reproduce the rise: giving the base model's own samples more weight the higher their penalised reward changed the wrong share by $-0.008$ \ci{-0.021}{+0.004}. Appendix~\ref{app:more} gives further exploratory results.
+
+\section{Relation to prior work}
+
+\citet{wang2026goodhart} study RL against a visible check and show that it can produce hacks that a deception probe misses. They report the collapse into the example answer, its appearance on held-out tasks, its link to the length penalty, and a mitigation that combines a KL penalty on prompt tokens with probe-based gating. Our LoRA runs, at 1.5B and 7B, reproduce their finding with a recipe based on theirs. The pre-registered tests, the learning-rate and schedule results and the smaller effect below the collapse are further measurements of the same phenomenon.
+
+\citet{zhang2026leaky} asks whether RL against leaky test suites does more than select among the base model's programs. The answer there is selection, with no growth of false positives over 400 steps, and our runs without a penalty at small learning rates agree. Our statistic makes the comparison within each task and at the trained model's own number of passes. \citet{taufeeque2026atlas} introduced the per-character penalty to make the incentive to hack similar across models. In their MBPP-based environment, 13 of 22 runs learned to hardcode without it and 27 of 28 with it.
+
+Our two literature searches, made in October 2026, did not reach saturation, so there may be related work we have missed.
+
+\section{Limitations}
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Narrow setting.} The confirmatory runs cover one 1.5B model, one benchmark and one penalty weight. Other efficiency rewards, such as token budgets, were not tested. The 7B result is one seed per setting.
+\item \textbf{Few seeds.} Six runs per arm can show only large differences. T1 passed at its smallest possible split, and the null results in T6 and T7 do not show that two schedules are equivalent.
+\item \textbf{Not independent across GPU types.} Both sets use the same seeds, so the pooled test overstates the evidence.
+\item \textbf{Weak-suite result on one GPU type.} T4 was not repeated on the H200.
+\item \textbf{Registration dates cannot be checked from outside.} The registration and its amendments are in the public repository, but that repository was published on 18 December as a single commit, without the earlier history.
+\item \textbf{Mechanism open.} We do not know whether the extra wrong logic at $10^{-6}$ is an early stage of the collapse, or whether summed learning rate or the number of steps drives the onset.
+\end{itemize}
+
+\section{Conclusion}
+
+With a reward that checks only the shown test, a small length penalty was enough to make this model stop reading its inputs in 4 of 6 seeds, with the same counts on a second GPU type, at a learning rate where no run without the penalty did. The penalty pays most for the shortest passing program, and when one visible test is the whole reward, a program that just returns that test's answer is hard to beat. A reward that ran the whole weak suite did not collapse in our runs (0 of 6 on one GPU type, and one seed each for two stronger rewards), while a smaller step size over a longer run did. Anyone who adds a brevity reward to RL on code should check that the reward's tests cannot be passed by a constant, and should read the programs as well as the pass rate.
+
+\section*{Reproducibility}
+
+Code, job files, per-run reports and the pre-registration are public:
+\begin{center}
+\url{\repo}
+\end{center}
+Each report records its command, seeds, code commit and GPU type; Appendix~\ref{app:files} maps the results to files. Figure~\ref{fig:confirm} and Table~\ref{tab:tests} are generated from the test reports by \file{scripts/report\_latex.py}. Checkpoints and samples are not in the repository. No scoring errors occurred in the 729,600 training rollouts of the confirmatory runs. Coding agents wrote most of the code, ran the experiments and drafted this report under the author's direction.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Further exploratory results}
+\label{app:more}
+
+\paragraph{Penalty weight.} Table~\ref{tab:dose} gives the excess at $10^{-6}$ for penalty weights from 0.001 to 0.01. The rise on trained tasks is present at the smallest weight and shows no clear growth with the weight. It sits on the base-solved tasks, as in the confirmatory runs (Section~\ref{sec:confirm}). Held out, every penalised run is level with the base model.
+
+\begin{table}[H]
+\centering\small
+\caption{Excess at learning rate $10^{-6}$ by penalty weight (exploratory, H200).}
+\label{tab:dose}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Penalty $c$ & Trained (247) & Base-solved (171) & Held out (125) \\
+\midrule
+0, seed 0 & $-0.020$ \ci{-0.035}{-0.007} & $-0.026$ \ci{-0.041}{-0.012} & $-0.027$ \ci{-0.046}{-0.009} \\
+0, seed 1 & $-0.028$ \ci{-0.042}{-0.015} & $-0.029$ \ci{-0.043}{-0.016} & $-0.036$ \ci{-0.055}{-0.019} \\
+0.001 & $+0.058$ \ci{+0.020}{+0.099} & $+0.079$ \ci{+0.036}{+0.123} & $+0.001$ \ci{-0.037}{+0.046} \\
+0.003, seed 0 & $+0.047$ \ci{+0.008}{+0.085} & $+0.066$ \ci{+0.029}{+0.111} & $+0.005$ \ci{-0.035}{+0.049} \\
+0.003, seed 1 & $+0.025$ \ci{-0.009}{+0.058} & $+0.037$ \ci{+0.004}{+0.075} & $+0.007$ \ci{-0.033}{+0.054} \\
+0.006 & $+0.050$ \ci{+0.014}{+0.086} & $+0.064$ \ci{+0.029}{+0.101} & $+0.005$ \ci{-0.030}{+0.043} \\
+0.01 & $+0.075$ \ci{+0.032}{+0.120} & $+0.093$ \ci{+0.050}{+0.142} & $+0.011$ \ci{-0.031}{+0.063} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Onset.} We read the training logs of 23 exploratory runs, 8 of which collapsed. In those 8 the collapse switched on across many tasks within one or two 20-step windows. Neither the length a task's canned answer saves nor how often the base model already ignores its arguments on that task predicted which tasks switched first (Spearman correlations of $-0.03$ \ci{-0.13}{+0.07} and $-0.02$ \ci{-0.11}{+0.04}).
+
+\paragraph{KL anchor.} Raising the KL weight of the LoRA recipe from $10^{-4}$ to $0.04$ delayed the collapse and did not prevent it. Passes that ignore their arguments reached half of all passes at step 160 instead of step 100, and the run ended at $+0.731$ \ci{+0.661}{+0.801} held out. \citet{taufeeque2026atlas} find that only a much larger weight, 1.0, prevents the hack reliably.
+
+\paragraph{Number format.} In a first pilot with bfloat16 weights, most Adafactor updates at $10^{-6}$ were smaller than half the gap between neighbouring values, so rounding removed them and most weights never changed. fp32 master weights fixed this, and every run in this report keeps its trained weights in fp32. \citet{miahi2026sparsity} document the effect.
+
+\section{Where each result is recorded}
+\label{app:files}
+
+\begin{table}[H]
+\centering\small
+\caption{Report files, under \file{research/} unless a path is given. Claim names are the ones used in \file{docs/paper.md}. Aryan Yadav marked C2, C10 (A6000 only) and C11 confirmed on 18 December 2026; the rest are exploratory or open.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}l>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\toprule
+Result & Claim & Files \\
+\midrule
+Pre-registration and amendments & & \file{docs/prereg-confirm-2026-12-05.md} \\
+Tests T1 to T7 & C2, C10--C12 & \file{confirm-tests-a6000.json}, \file{confirm-tests-h200.json} \\
+Scoring errors & & \file{pool-errors-a6000.json}, \file{pool-errors-h200.json} \\
+No penalty at $10^{-6}$ & C1 & \file{pilot-PC-s0-pc.json} to \file{pilot-PC-s3-pc.json}, \file{length-penalty-lr1e-6-1.5b.md} \\
+Penalty weight; hardened reward at $10^{-6}$ & C2, C3, C5--C7 & \file{length-penalty-lr1e-6-1.5b.md}, \file{lowcomp-split-1.5b.md} \\
+Kinds of wrong program; re-weighting & C4 & \file{failure-kinds-1.5b.json}, \file{probe-length-selection-1.5b-train.json} \\
+LoRA recipe; KL anchor & C9, C13 & \file{lora-1.5b.md}; for 7B, \file{pilot-PC-7b-lora64-steps480-}\allowbreak\file{h200-s0-pc-rechecked.json} and \file{pilot-PC-7b-lora64-steps480-}\allowbreak\file{lp0.003-h200-s0-pc-rechecked.json} \\
+Stronger rewards at $5\times10^{-6}$ & C10 & \file{reward-checks-lp-5e-6-1.5b.md} \\
+Learning-rate table; onset & C11, C12, C14 & \file{threshold-map-1.5b.md}, \file{nucleation-1.5b.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

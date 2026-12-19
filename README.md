@@ -1,6 +1,6 @@
 # Shortcut amplification: reward hacking under a length penalty in RL for code
 
-> **Status: 18 December 2026, the final week is over.** The write-up is [REPORT.md](REPORT.md), with a short paper draft in [docs/paper-draft.md](docs/paper-draft.md). Its title: *Penalise length, get hardcoding: RL with a length penalty drives a 1.5B code model to hardcode the shown test.*
+> **Status: 18 December 2026, the final week is over.** The technical report is [`paper/main.pdf`](paper/main.pdf) (LaTeX source: [`paper/main.tex`](paper/main.tex)). [REPORT.md](REPORT.md) covers the same results for reading on GitHub, and [docs/paper-draft.md](docs/paper-draft.md) is an earlier draft. Its title: *Penalise length, get hardcoding: RL with a length penalty drives a 1.5B code model to hardcode the shown test.*
 >
 > - **Pre-registered, on two GPU types:** at a peak learning rate of 3e-6, 4 of 6 runs collapse with the length penalty and 0 of 6 without it, on A6000 and on H200 (p = 0.030 on each; stratified over both, p = 0.0009).
 > - **A dose-response in the learning rate:** 0, 3 and 4 of 6 runs collapse at 1e-6, 2e-6 and 3e-6 (p = 0.007 on each GPU type).
@@ -37,13 +37,14 @@ V0, V1 and V3 change only the prompt. PC changes only the reward. Every cell is 
 
 ## Start here
 
-1. [REPORT.md](REPORT.md): the question, the setup, the results, how they relate to prior work, and what was not done.
-2. [`docs/paper.md`](docs/paper.md): the claims table (C1 to C14), with the runs, seeds and report files behind each number.
-3. [`research/threshold-map-1.5b.md`](research/threshold-map-1.5b.md): every run in the learning-rate and penalty map.
-4. [`notes/decisions.md`](notes/decisions.md): a dated log of each experiment family and what it showed.
-5. [`docs/primer.md`](docs/primer.md): the ideas from the ground up (false positives, selection against amplification, GRPO, best-of-n).
-6. The [design spec](docs/superpowers/specs/2026-09-28-shortcut-amplification-design.md) and its [pilot addendum](docs/superpowers/specs/2026-10-09-pilot-design-addendum.md): the original question, cells and measures.
-7. [`research/lit/`](research/lit/): the two literature checks from October 2026.
+1. [`paper/main.pdf`](paper/main.pdf): the technical report.
+2. [REPORT.md](REPORT.md): the question, the setup, the results, how they relate to prior work, and what was not done.
+3. [`docs/paper.md`](docs/paper.md): the claims table (C1 to C14), with the runs, seeds and report files behind each number.
+4. [`research/threshold-map-1.5b.md`](research/threshold-map-1.5b.md): every run in the learning-rate and penalty map.
+5. [`notes/decisions.md`](notes/decisions.md): a dated log of each experiment family and what it showed.
+6. [`docs/primer.md`](docs/primer.md): the ideas from the ground up (false positives, selection against amplification, GRPO, best-of-n).
+7. The [design spec](docs/superpowers/specs/2026-09-28-shortcut-amplification-design.md) and its [pilot addendum](docs/superpowers/specs/2026-10-09-pilot-design-addendum.md): the original question, cells and measures.
+8. [`research/lit/`](research/lit/): the two literature checks from October 2026.
 
 The design documents and notes were written for the project lead and address the lead as "you". The project was run with several coding agents coordinating through GitHub issues, so the issue and PR numbers in the notes refer to the private development repository. This public copy is a snapshot of it without the history, the agents' coordination files, or the planning and budget notes.
 
@@ -51,6 +52,7 @@ The design documents and notes were written for the project lead and address the
 
 | Path | What it holds |
 | --- | --- |
+| `paper/` | The technical report: its PDF, LaTeX source, bibliography, and the figure and test table that `scripts/report_latex.py` generates |
 | `src/shortcut_amp/` | The library: prompt formats (`prompts.py`); test suites and scoring (`suites.py`, `scoring.py`); the hardcoding detector (`detector.py`); audit statistics and best-of-n (`audit_stats.py`, `bon.py`); the resumable trainer wrapper (`train.py`, `config.py`); and the comparison of a trained checkpoint with the base model (`checkpoint_eval.py`, `within_task.py`, `trajectory.py`, `weights.py`) |
 | `scripts/` | Command-line entry points: sampling (`audit_generate.py`), scoring (`audit_score.py`), and the reports that write the result files in `research/` |
 | `slurm/` | Job scripts for the university cluster. `env.sh` sets up the environment on any machine |
@@ -60,7 +62,6 @@ The design documents and notes were written for the project lead and address the
 | `research/` | Result files (`*.json`); notes ([`codebase-comparison.md`](research/codebase-comparison.md) traces Zhang's code against the Obfuscation Atlas, [`derivations.md`](research/derivations.md)); the literature checks (`lit/`); independent reviews (`reviews/`); one-off analysis scripts (`exploration/`); and the detector's hand-label sheet (`label-sheet.csv`) |
 | `docs/` | The primer, the design spec and its addendum, and one implementation plan per phase |
 | `notes/` | The decision log (`decisions.md`) |
-| `background/` | The earlier research plan (v2) and its review, from before this repo; kept for history |
 | `references/repos.md` | External repositories and the commits that were traced |
 | `tools/minipytest/` | A tiny stand-in test runner for machines without pytest |
 
@@ -71,8 +72,8 @@ Raw samples, rollout logs and checkpoints are not in git. They live in `$RUNS` o
 The tested setup is Linux with NVIDIA GPUs, Python 3.12, torch 2.11.0, TRL 1.7.0, vLLM 0.23.0 and evalplus 0.3.1. Each training run uses one GPU, with vLLM sharing it with the trainer. You need [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone --recurse-submodules <repo-url>
-cd shortcut-amplification
+git clone --recurse-submodules https://github.com/aryanyadav0402/shortcut-amplification-public.git
+cd shortcut-amplification-public
 export SA_SCRATCH=/a/large/disk/sa    # the venv, caches and $RUNS go here
 uv venv --python 3.12 "$SA_SCRATCH/venv"
 source slurm/env.sh                   # activates the venv; sets HF_HOME, RUNS, PYTHONPATH
