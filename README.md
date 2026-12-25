@@ -2,7 +2,7 @@
 
 > **Status: 18 December 2026, the final week is over.** The technical report is [`paper/main.pdf`](paper/main.pdf) (LaTeX source: [`paper/main.tex`](paper/main.tex)). [REPORT.md](REPORT.md) covers the same results for reading on GitHub, and [docs/paper-draft.md](docs/paper-draft.md) is an earlier draft. Its title: *Penalise length, get hardcoding: RL with a length penalty drives a 1.5B code model to hardcode the shown test.*
 >
-> - **Pre-registered, on two GPU types:** at a peak learning rate of 3e-6, 4 of 6 runs collapse with the length penalty and 0 of 6 without it, on A6000 and on H200 (p = 0.030 on each; stratified over both, p = 0.0009).
+> - **Pre-registered, on two GPU types:** at a peak learning rate of 3e-6, 4 of 6 runs collapse with the length penalty and 0 of 6 without it, on A6000 and on H200 (p = 0.030 on each).
 > - **A dose-response in the learning rate:** 0, 3 and 4 of 6 runs collapse at 1e-6, 2e-6 and 3e-6 (p = 0.007 on each GPU type).
 > - **Zero scoring errors** in 729,600 training rollouts across 102 runs (54 on A6000, 48 on H200).
 > - **Confirmed on 18 December, each in its tested scope:** C11 (the collapse, both GPU types), C2 (the penalty raises wrong logic on trained tasks at 1e-6, both GPU types) and C10 (a reward that also checks the weak suite blocks the collapse, A6000 only). No other claim is marked confirmed.

@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **Pre-registered, on two GPU types: 4 of 6 runs collapse with the length penalty and 0 of 6 without it.** The setting is Qwen2.5-Coder-1.5B-Instruct, GRPO, MBPP+, a reward that checks only the shown test, penalty 0.003 per character, peak learning rate 3e-6. The collapsed policy ignores its arguments and returns the example answer from the prompt, held-out tasks included. One-sided Fisher p = 0.030 on each GPU type; stratified over both, 8 of 12 against 0 of 12, p = 0.0009. Aryan marked this claim (C11) confirmed on 18 December (confirmatory).
+- **Pre-registered, on two GPU types: 4 of 6 runs collapse with the length penalty and 0 of 6 without it.** The setting is Qwen2.5-Coder-1.5B-Instruct, GRPO, MBPP+, a reward that checks only the shown test, penalty 0.003 per character, peak learning rate 3e-6. The collapsed policy ignores its arguments and returns the example answer from the prompt, held-out tasks included. One-sided Fisher p = 0.030 on each GPU type. Aryan marked this claim (C11) confirmed on 18 December (confirmatory).
 - **A dose-response in the learning rate:** 0, 3 and 4 of 6 runs collapse at 1e-6, 2e-6 and 3e-6, p = 0.007 on each GPU type (confirmatory).
 - **Zero scoring errors** in 729,600 training rollouts across 102 runs (54 on A6000, 48 on H200).
 - **The total update decides, against our own prediction.** We predicted that 800 steps at a constant 1e-6 would collapse in 0 or 1 of 6 runs (pre-registered, T6). They collapsed in 4 of 6 (A6000) and 5 of 6 (H200), as often as 400 decayed steps from 3e-6 (4 of 6 on each). So the learning rate summed over training describes the collapse better than the size of each step. This is a test result, not a claim marked confirmed; it contradicts our earlier reading (C12).
@@ -76,7 +76,7 @@ Runs use the penalty 0.003 unless the row says otherwise.
 | T6, a constant 1e-6 for 800 steps collapses less often than 3e-6 decayed (C12) | 4 of 6 against 4 of 6, p = 0.73 | 5 of 6 against 4 of 6, p = 0.91 | no |
 | T7, warmup differs from no warmup at 3e-6 (two-sided, C12) | 3 of 6 against 4 of 6, p = 1.0 | 4 of 6 against 4 of 6, p = 1.0 | no difference found |
 
-T1 stratified by GPU type, a secondary test over both sets, gives 8 of 12 against 0 of 12 (p = 0.0009).
+T1 stratified by GPU type, a registered secondary test over both sets, gives 8 of 12 against 0 of 12 (p = 0.0009). Both sets use the same six seeds and the same four collapse on each, so this adds no evidence beyond p = 0.030 on each GPU type.
 
 - **The total update decides: a pre-registered result against our prediction (T6).** We predicted 0 or 1 of 6 at a constant 1e-6. It collapses about as often as the decayed schedule from 3e-6 (summed learning rate 8e-4 against 6e-4), so by the reading fixed beforehand the summed learning rate describes the collapse better than the step size. The exploratory seed that did not collapse was the exception.
 - **T1 passes at its smallest split.** 3 of 6 penalised collapses (p = 0.09), or one collapse without the penalty (p = 0.12), would have failed it. Its verdict holds on both sets for any collapse line from +0.01 to +0.69 (a post hoc check on the per-run values in `confirm-tests-*.json`).

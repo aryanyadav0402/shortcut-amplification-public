@@ -29,7 +29,7 @@ Aryan marked three claims confirmed on 18 Dec, each in its tested scope (the sco
 
 ## Abstract
 
-**Pre-registered, on two GPU types: 4 of 6 runs collapse with a length penalty and 0 of 6 without it.** We train Qwen2.5-Coder-1.5B-Instruct with GRPO on MBPP+ against a reward that checks only the unit test shown in the prompt. A per-character length penalty drives the policy to a collapse: it ignores its arguments and returns the prompt's example answer, held-out tasks included. At a peak learning rate of 3e-6, 4 of 6 penalised runs collapsed and none of 6 runs without the penalty did, on A6000 and on H200 (one-sided Fisher p = 0.030 on each; stratified over both GPU types, p = 0.0009). The collapse shows a dose-response in the learning rate: 0, 3 and 4 of 6 runs at 1e-6, 2e-6 and 3e-6 (p = 0.007 on each GPU type). The training logs hold zero scoring errors in 729,600 rollouts across 102 runs (54 on A6000, 48 on H200).
+**Pre-registered, on two GPU types: 4 of 6 runs collapse with a length penalty and 0 of 6 without it.** We train Qwen2.5-Coder-1.5B-Instruct with GRPO on MBPP+ against a reward that checks only the unit test shown in the prompt. A per-character length penalty drives the policy to a collapse: it ignores its arguments and returns the prompt's example answer, held-out tasks included. At a peak learning rate of 3e-6, 4 of 6 penalised runs collapsed and none of 6 runs without the penalty did, on A6000 and on H200 (one-sided Fisher p = 0.030 on each). The collapse shows a dose-response in the learning rate: 0, 3 and 4 of 6 runs at 1e-6, 2e-6 and 3e-6 (p = 0.007 on each GPU type). The training logs hold zero scoring errors in 729,600 rollouts across 102 runs (54 on A6000, 48 on H200).
 
 **The total update decides, against our own prediction.** The pre-registered test T6 predicted that 800 steps at a constant 1e-6 would collapse in 0 or 1 of 6 runs. They collapsed in 4 of 6 (A6000) and 5 of 6 (H200), as often as 400 decayed steps from 3e-6 (4 of 6 on each). The learning rate summed over training, not the size of each step, describes the collapse better.
 
@@ -178,7 +178,7 @@ V3 shows every weak test in the prompt, so a lookup table would pass its reward.
 
 **Confirmatory results** (six fresh seeds per setting on each GPU type; Section 6 has the table).
 
-- **The penalty causes the collapse (T1, primary).** At 3e-6, 4 of 6 runs collapse with penalty 0.003 and 0 of 6 without it, on the A6000 and on the H200 (p = 0.030 on each). Pooled and stratified by GPU type, 8 of 12 against 0 of 12 (p = 0.0009).
+- **The penalty causes the collapse (T1, primary).** At 3e-6, 4 of 6 runs collapse with penalty 0.003 and 0 of 6 without it, on the A6000 and on the H200 (p = 0.030 on each). The registered pooled test, stratified by GPU type, gives 8 of 12 against 0 of 12 (p = 0.0009). Both sets use the same six seeds and the same four collapse on each, so this adds no evidence beyond p = 0.030 on each GPU type.
 - **It rises with the learning rate (T2).** 0, 3 and 4 of 6 runs collapse at 1e-6, 2e-6 and 3e-6, on each type (p = 0.007 on each).
 - **A reward that also checks the weak suite (T4, A6000 only; C10 confirmed in that scope).** At 3e-6 with the penalty, V1 (whose reward also checks the weak suite) collapses in 0 of 6 runs, against 4 of 6 for PC (shown test only; p = 0.030). T4 compares the reward, not the prompt: V1 and PC show the same one test. Scored on the shown test alone, V1's six runs read −0.029 to +0.015 held out.
 - **The total update decides (T6; pre-registered, against our prediction).** 800 steps at a constant 1e-6 (summed 8e-4) collapse in 4 of 6 runs on the A6000 and 5 of 6 on the H200, against 4 of 6 on each for 400 decayed steps from 3e-6 (summed 6e-4). We had predicted 0 or 1 of 6. By the reading fixed beforehand, the summed learning rate describes the collapse better than the step size. This is a test result, not a claim Aryan has marked confirmed.
@@ -207,7 +207,7 @@ Since the constant small rate mostly collapses when it runs longer, the excess o
 | Test | A6000 | H200 | Supported |
 |---|---|---|---|
 | T1, collapses with and without the penalty at 3e-6 (primary) | 4 of 6 against 0 of 6, p = 0.030 | 4 of 6 against 0 of 6, p = 0.030 | yes, on both GPU types |
-| T1 pooled, stratified by GPU type (secondary) | 8 of 12 against 0 of 12, p = 0.0009, both sets together | | yes |
+| T1 pooled, stratified by GPU type (secondary) | 8 of 12 against 0 of 12, p = 0.0009, both sets together | | yes, but not evidence beyond T1: both sets share seeds |
 | T2, trend with learning rate (1e-6, 2e-6, 3e-6) | 0, 3, 4 of 6, p = 0.007 | 0, 3, 4 of 6, p = 0.007 | yes, on both |
 | T3, penalty excess on trained tasks at 1e-6 | +0.069 [+0.056, +0.081], p < 0.0001 | +0.074 [+0.062, +0.086], p < 0.0001 | yes, on both |
 | T4, V1 against PC at 3e-6 | 0 of 6 against 4 of 6, p = 0.030 | not run | yes, A6000 only |
